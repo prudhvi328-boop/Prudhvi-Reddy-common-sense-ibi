@@ -20,9 +20,15 @@ from config.settings import BASE_DIR, BRIEFING_JSON_PATH, DATA_DIR
 from stage1_discovery.greyoak_movers import (
     GREYOAK_UNUSUAL_URL,
     fetch_greyoak_unusual_volume,
-    greyoak_stock_url,
+)
+from stage1_discovery.nse_unusual_scanner import (
+    nse_quote_url,
+    scan_nse_s1_unusual_volume,
+    screener_url,
+    tradingview_url,
 )
 from stage3_decision.alpha_hunter import AlphaHuntCandidate, hunt_best_daily_stocks
+from stage3_decision.tve_framework import get_current_session_window_guidance
 
 DECISIONS_CSV = DATA_DIR / "common_sense_decisions.csv"
 LATEST_IBI_MD = DATA_DIR / "latest_ibi_briefing.md"
@@ -49,9 +55,14 @@ def _esc(val: Any) -> str:
     return html.escape(str(val if val is not None else ""), quote=True)
 
 
-def _sym_anchor(symbol: str) -> str:
+def _sym_anchor(symbol: str, with_links: bool = False) -> str:
     clean = symbol.strip().upper()
-    return f'<a href="{greyoak_stock_url(clean)}">{_esc(clean)}</a>'
+    sc = screener_url(clean)
+    if not with_links:
+        return f'<a href="{sc}">{_esc(clean)}</a>'
+    tv = tradingview_url(clean)
+    ns = nse_quote_url(clean)
+    return f'<a href="{sc}">{_esc(clean)}</a> (<a href="{tv}">TV</a> · <a href="{ns}">NSE</a>)'
 
 
 def format_telegram_briefing_html(
@@ -75,6 +86,7 @@ def format_telegram_briefing_html(
     lines: List[str] = [
         f"<b>🧠 Common Sense Strategy × IBI — {b_date}</b>",
         f"<b>Regime:</b> <code>{regime_lbl}</code> | <b>Gate:</b> <code>{gate_lbl}</code> | <i>{session_lbl}</i>",
+        f"<i>{_esc(get_current_session_window_guidance())}</i>",
     ]
 
     fii_net = fl.get("fii_net_cr")
@@ -88,13 +100,13 @@ def format_telegram_briefing_html(
 
     if hunts:
         lines.append("")
-        lines.append("<b>🎯 Today's Alpha Hunt (Tap Symbol → GreyOak):</b>")
+        lines.append("<b>🎯 Today's Alpha Hunt (Tap → Screener / TV / NSE):</b>")
         for h in hunts[:6]:
             r1 = f"{h.ret_1d_pct:+.2f}%" if h.ret_1d_pct is not None else "N/A"
             rv = f"{h.rvol_1d:.1f}x" if h.rvol_1d is not None else "N/A"
             dl = f" | Deliv {h.delivery_pct:.0f}%" if h.delivery_pct is not None else ""
             lines.append(
-                f"{h.rank}. {_sym_anchor(h.symbol)} ({_esc(h.cap_tier)}) — "
+                f"{h.rank}. {_sym_anchor(h.symbol, with_links=True)} ({_esc(h.cap_tier)}) — "
                 f"<b>{r1}</b> | RVOL {rv}{dl}\n"
                 f"   <i>{_esc(h.hunt_archetype)}</i>: {_esc(h.why_hunt_today[:110])}"
             )
@@ -176,7 +188,7 @@ def build_and_send_from_saved_state(
     attach_briefing: bool = True,
     dry_run: bool = False,
 ) -> Dict[str, Any]:
-    """Load latest_briefing.json + decisions CSV + GreyOak Unusual Volume and push to Telegram."""
+    """Load latest_briefing.json + decisions CSV + Primary NSE S1 Unusual Volume (GreyOak backup) and push."""
     _load_local_env()
     briefing_data = (
         json.loads(BRIEFING_JSON_PATH.read_text(encoding="utf-8"))
@@ -184,7 +196,12 @@ def build_and_send_from_saved_state(
         else {}
     )
     decisions_df = pd.read_csv(DECISIONS_CSV) if DECISIONS_CSV.exists() else pd.DataFrame()
-    go_payload = fetch_greyoak_unusual_volume(enable_live=enable_live_greyoak)
+
+    # Primary S1: NSE Official Full Bhavcopy Unusual Volume + Delivery
+    s1_payload = scan_nse_s1_unusual_volume(enable_live=enable_live_greyoak)
+    s1_items = s1_payload.get("items") or []
+    # Secondary backup: GreyOak Unusual Volume only when S1 NSE bhavcopies unavailable (e.g. cloud IP block)
+    go_payload = fetch_greyoak_unusual_volume(enable_live=enable_live_greyoak) if not s1_items else {"items": []}
 
     mr = briefing_data.get("macro_regime") or {}
     nifty_bm = next((b for b in mr.get("benchmarks", []) if b.get("name") == "NIFTY 50"), {})
@@ -192,6 +209,7 @@ def build_and_send_from_saved_state(
         footprints=briefing_data.get("footprints") or [],
         decisions_df=decisions_df,
         greyoak_items=go_payload.get("items") or [],
+        nse_s1_items=s1_items,
         nifty_1d_pct=nifty_bm.get("change_1d_pct"),
     )
     dashboard_url = os.getenv("STREAMLIT_APP_URL", "").strip() or None

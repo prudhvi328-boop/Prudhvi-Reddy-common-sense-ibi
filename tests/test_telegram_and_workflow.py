@@ -64,7 +64,9 @@ def test_telegram_formatter_escapes_html_and_adds_greyoak_links():
     )
     assert len(msg) <= 4096
     assert "ARE&amp;M" in msg
-    assert "https://greyoakcapital.com/stocks/DATAPATTNS" in msg
+    assert "https://www.screener.in/company/DATAPATTNS/consolidated/" in msg
+    assert "https://www.tradingview.com/chart/?symbol=NSE%3AARE%26M" in msg
+    assert "https://www.nseindia.com/get-quotes/equity?symbol=ARE%26M" in msg
     assert "https://example.streamlit.app" in msg
 
 
@@ -108,6 +110,7 @@ def test_dry_run_from_saved_state_and_workflow_files_exist():
     assert wf_path.exists()
     wf_txt = wf_path.read_text(encoding="utf-8")
     assert 'cron: "20 3 * * 1-5"' in wf_txt
+    assert 'cron: "0 9 * * 1-5"' in wf_txt
     assert 'cron: "25 10 * * 1-5"' in wf_txt
     assert "TELEGRAM_BOT_TOKEN" in wf_txt
     assert "TELEGRAM_CHAT_ID" in wf_txt

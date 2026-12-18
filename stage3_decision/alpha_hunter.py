@@ -2,7 +2,8 @@
 
 Synthesizes:
   - Multi-horizon IBI Footprints (volume, delivery, RS, 200 DMA distance, chronology)
-  - Live GreyOak Capital NSE Unusual Volume Movers
+  - Primary S1 NSE Full-Market Unusual Volume & Delivery (sec_bhavdata_full)
+  - Optional Secondary GreyOak Unusual Volume (cloud backup when NSE blocks datacenter IP)
   - Existing Catalyst & Trade Plan Risk/Reward
 
 Goal: Hunt the best daily asymmetric opportunities with explicit invalidation & defined risk
@@ -18,6 +19,12 @@ from typing import Any, Dict, List, Optional
 import pandas as pd
 
 from stage1_discovery.greyoak_movers import GreyOakMoverItem, greyoak_stock_url
+from stage1_discovery.nse_unusual_scanner import (
+    NSEUnusualItem,
+    nse_quote_url,
+    screener_url,
+    tradingview_url,
+)
 
 
 @dataclass
@@ -40,7 +47,18 @@ class AlphaHuntCandidate:
     why_hunt_today: str
     asymmetric_edge: str
     what_could_go_wrong: str
-    source_origin: str  # IBI Footprint | GreyOak Unusual Volume | Both
+    source_origin: str  # IBI Footprint | NSE S1 Unusual + Delivery | GreyOak Backup | Combined
+    screener_url: str = ""
+    tradingview_url: str = ""
+    nse_url: str = ""
+
+    def __post_init__(self) -> None:
+        if not self.screener_url:
+            self.screener_url = screener_url(self.symbol)
+        if not self.tradingview_url:
+            self.tradingview_url = tradingview_url(self.symbol)
+        if not self.nse_url:
+            self.nse_url = nse_quote_url(self.symbol)
 
 
 def _num(val: Any) -> Optional[float]:
@@ -56,14 +74,20 @@ def hunt_best_daily_stocks(
     footprints: List[Dict[str, Any]],
     decisions_df: Optional[pd.DataFrame] = None,
     greyoak_items: Optional[List[GreyOakMoverItem]] = None,
+    nse_s1_items: Optional[List[NSEUnusualItem]] = None,
     nifty_1d_pct: Optional[float] = None,
     top_n: int = 12,
 ) -> List[AlphaHuntCandidate]:
-    """Identify today's highest-asymmetry daily hunt candidates across IBI + GreyOak Unusual Volume."""
+    """Identify today's highest-asymmetry daily hunt candidates across IBI + NSE S1 + GreyOak backup."""
     dec_map: Dict[str, Dict[str, Any]] = {}
     if decisions_df is not None and not decisions_df.empty and "Stock" in decisions_df.columns:
         for _, row in decisions_df.iterrows():
             dec_map[str(row["Stock"]).upper()] = row.to_dict()
+
+    s1_map: Dict[str, NSEUnusualItem] = {}
+    for item in nse_s1_items or []:
+        if item.is_quality_eligible:
+            s1_map[item.symbol.upper()] = item
 
     go_map: Dict[str, GreyOakMoverItem] = {}
     for item in greyoak_items or []:
@@ -74,42 +98,45 @@ def hunt_best_daily_stocks(
         str(fp.get("symbol", "")).upper(): fp for fp in footprints if fp.get("symbol")
     }
 
-    all_symbols = sorted(set(fp_map.keys()) | set(go_map.keys()))
+    all_symbols = sorted(set(fp_map.keys()) | set(s1_map.keys()) | set(go_map.keys()))
     scored_candidates: List[tuple[float, AlphaHuntCandidate]] = []
 
     for sym in all_symbols:
         fp = fp_map.get(sym, {})
+        s1 = s1_map.get(sym)
         go = go_map.get(sym)
         dec = dec_map.get(sym, {})
 
         cls = str(fp.get("classification", "")).upper()
-        # Filter out traps: distribution warnings, fading post-reaction, and negative catalysts
         if cls in ("DISTRIBUTION WARNING", "POST-REACTION / FADING"):
             continue
         if str(dec.get("Decision", "")).upper() == "AVOID" and cls == "LATE DISCOVERY":
             continue
 
-        price = _num(fp.get("latest_price")) or (go.price if go else None)
+        price = _num(fp.get("latest_price")) or (s1.close_price if s1 else None) or (go.price if go else None)
         if price is not None and price < 50.0:
             continue
 
-        r1 = _num(fp.get("ret_1d_pct")) if fp else (go.change_1d_pct if go else None)
+        r1 = _num(fp.get("ret_1d_pct")) if fp else (s1.change_1d_pct if s1 else (go.change_1d_pct if go else None))
         r3 = _num(fp.get("ret_3d_pct"))
         r5 = _num(fp.get("ret_5d_pct"))
-        rvol = _num(fp.get("vol_ratio_1d")) or (go.rvol_ratio if go else None)
-        deliv = _num(fp.get("delivery_pct"))
+        rvol = _num(fp.get("vol_ratio_1d")) or (s1.rvol if s1 else None) or (go.rvol_ratio if go else None)
+        deliv = _num(fp.get("delivery_pct")) or (s1.delivery_pct if s1 else None)
         rs_n5 = _num(fp.get("rs_nifty_5d"))
-        rs_s5 = _num(fp.get("rs_sector_5d"))
         dma200 = _num(fp.get("dist_200dma_pct"))
-        clv = _num(fp.get("close_location_in_range"))
+        clv = _num(fp.get("close_location_in_range")) or (s1.clv if s1 else None)
         rr = _num(dec.get("RR"))
         cap_tier = str(fp.get("cap_tier") or dec.get("Cap_Tier") or "NSE")
-        sector = str(fp.get("sector_name") or (go.sector if go else "Unknown"))
+        sector = str(fp.get("sector_name") or (go.sector if go else "NSE EQ"))
 
-        if (rvol is None or rvol < 1.35) and go is None and cls not in ("EARLY ACCUMULATION", "POSSIBLE ABSORPTION", "CONFIRMED MOMENTUM"):
+        if (
+            (rvol is None or rvol < 1.35)
+            and s1 is None
+            and go is None
+            and cls not in ("EARLY ACCUMULATION", "POSSIBLE ABSORPTION", "CONFIRMED MOMENTUM")
+        ):
             continue
 
-        # Reject extreme 5D overextension (> +18% in 5 sessions = chasing)
         if r5 is not None and r5 > 18.0:
             continue
 
@@ -130,22 +157,42 @@ def hunt_best_daily_stocks(
                 edge_score += 1.2
                 reasons.append("Volume/delivery preceded news catalyst")
 
-        # 2. GreyOak Live Unusual Volume Surge
-        if go is not None:
-            archetypes.append("GreyOak Unusual Volume Discovery")
-            edge_score += 2.5
-            if go.rvol_ratio is not None and go.rvol_ratio >= 3.0:
+        # 2. Primary S1 NSE Bhavcopy Unusual Volume + Delivery
+        if s1 is not None:
+            archetypes.append("NSE S1 Unusual Vol + Delivery")
+            edge_score += 3.2
+            if s1.delivery_pct is not None and s1.delivery_pct >= 50.0:
                 edge_score += 1.5
-            reasons.append(f"Live NSE Unusual Vol {go.rvol_display} ({go.change_1d_pct:+.2f}%)" if go.change_1d_pct is not None else f"Live NSE Unusual Vol {go.rvol_display}")
+            if s1.turnover_cr >= 20.0:
+                edge_score += 0.8
+            del_note = f", Deliv {s1.delivery_pct:.1f}%" if s1.delivery_pct is not None else ""
+            rv_note = f"{s1.rvol:.2f}x" if s1.rvol is not None else "Active"
+            reasons.append(f"NSE S1: RVOL {rv_note}{del_note}, Turnover Rs {s1.turnover_cr:.1f} Cr ({s1.change_1d_pct:+.2f}%)")
+        elif go is not None:
+            archetypes.append("GreyOak Unusual Vol (Backup)")
+            edge_score += 2.2
+            if go.rvol_ratio is not None and go.rvol_ratio >= 3.0:
+                edge_score += 1.2
+            reasons.append(
+                f"GreyOak Backup Unusual Vol {go.rvol_display} ({go.change_1d_pct:+.2f}%)"
+                if go.change_1d_pct is not None
+                else f"GreyOak Backup Unusual Vol {go.rvol_display}"
+            )
 
         # 3. Red-Tape Resilience (Contrarian RS Leader)
         if (nifty_1d_pct is not None and nifty_1d_pct < 0 and (r1 or 0) > 0.5) or ((rs_n5 or 0) >= 2.5):
             archetypes.append("Contrarian RS Leader")
             edge_score += 2.0
-            reasons.append(f"Outperforming broad tape (5D RS vs Nifty {rs_n5:+.2f}%)" if rs_n5 is not None else "Positive on negative market tape")
+            reasons.append(
+                f"Outperforming broad tape (5D RS vs Nifty {rs_n5:+.2f}%)"
+                if rs_n5 is not None
+                else "Positive on negative market tape"
+            )
 
         # 4. Asymmetric Catalyst + R:R Setup
-        if cls == "CONFIRMED MOMENTUM" or (rr is not None and rr >= 1.8 and str(dec.get("Catalyst_Quality", "")) in ("High", "Moderate")):
+        if cls == "CONFIRMED MOMENTUM" or (
+            rr is not None and rr >= 1.8 and str(dec.get("Catalyst_Quality", "")) in ("High", "Moderate")
+        ):
             archetypes.append("Asymmetric Catalyst R:R")
             edge_score += 2.2
             if rr is not None:
@@ -155,10 +202,9 @@ def hunt_best_daily_stocks(
             archetypes.append("Unusual Participation Watch")
             edge_score += 1.0
 
-        # Quality & structural bonuses / penalties
         if rvol is not None and rvol >= 2.0:
             edge_score += 1.2
-            reasons.append(f"RVOL {rvol:.2f}x 20D avg")
+            reasons.append(f"RVOL {rvol:.2f}x")
         if clv is not None and clv >= 0.35:
             edge_score += 0.8
             reasons.append("Strong candle close in upper range")
@@ -170,9 +216,8 @@ def hunt_best_daily_stocks(
                 edge_score -= 1.0
 
         if not reasons:
-            reasons.append("Elevated participation relative to recent 20-session baseline")
+            reasons.append("Elevated participation relative to recent baseline")
 
-        # Determine conviction tier & source origin
         if edge_score >= 5.5:
             tier = "HIGH CONVICTION HUNT"
         elif edge_score >= 3.5:
@@ -180,12 +225,14 @@ def hunt_best_daily_stocks(
         else:
             tier = "WATCHLIST DISCOVERY"
 
-        if fp and go:
-            origin = "IBI Footprint + GreyOak Unusual"
-        elif go:
-            origin = "GreyOak Unusual Volume"
-        else:
-            origin = "IBI Footprint"
+        origins: List[str] = []
+        if fp:
+            origins.append("IBI Footprint")
+        if s1:
+            origins.append("NSE S1 Bhavcopy")
+        if go and not s1:
+            origins.append("GreyOak Backup")
+        origin = " + ".join(origins) or "IBI Footprint"
 
         risk_notes: List[str] = []
         if deliv is None:
@@ -193,7 +240,7 @@ def hunt_best_daily_stocks(
         if dma200 is not None and dma200 < 0:
             risk_notes.append(f"Below 200 DMA ({dma200:+.1f}%) — overhead supply risk")
         if r1 is not None and r1 >= 10.0:
-            risk_notes.append(f"Large 1D spike ({r1:+.1f}%) — wait for intraday pullback/VWAP hold, do not chase open")
+            risk_notes.append(f"Large 1D spike ({r1:+.1f}%) — wait for pullback/VWAP hold")
         if fp.get("contradicting_evidence"):
             risk_notes.append(str(fp["contradicting_evidence"][0]))
         if not risk_notes:
@@ -229,6 +276,9 @@ def hunt_best_daily_stocks(
             asymmetric_edge=asymm_txt,
             what_could_go_wrong="; ".join(risk_notes[:2]),
             source_origin=origin,
+            screener_url=screener_url(sym),
+            tradingview_url=tradingview_url(sym),
+            nse_url=nse_quote_url(sym),
         )
         scored_candidates.append((edge_score, cand))
 

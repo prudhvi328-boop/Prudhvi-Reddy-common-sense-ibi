@@ -79,6 +79,7 @@ class DataFetcher:
         data = result[0]
         timestamps = data.get("timestamp", [])
         quote = data.get("indicators", {}).get("quote", [{}])[0]
+        meta = data.get("meta") or {}
         if not timestamps or not quote:
             return pd.DataFrame()
         df = pd.DataFrame(
@@ -91,6 +92,23 @@ class DataFetcher:
                 "Volume": quote.get("volume", []),
             }
         )
+        # Yahoo Finance often leaves today's final daily bar Close as None after market close
+        # while populating meta.regularMarketPrice and meta.regularMarketTime for the exact same date.
+        reg_px = meta.get("regularMarketPrice")
+        reg_ts = meta.get("regularMarketTime")
+        if not df.empty and reg_px is not None and reg_ts is not None:
+            last_idx = df.index[-1]
+            last_bar_date = (pd.Timestamp(df.loc[last_idx, "Date"]) + pd.Timedelta(hours=5, minutes=30)).date()
+            reg_date = (pd.to_datetime(int(reg_ts), unit="s") + pd.Timedelta(hours=5, minutes=30)).date()
+            if (
+                pd.isna(df.loc[last_idx, "Close"])
+                and pd.notna(df.loc[last_idx, "Open"])
+                and pd.notna(df.loc[last_idx, "High"])
+                and pd.notna(df.loc[last_idx, "Low"])
+                and last_bar_date == reg_date
+                and float(reg_px) > 0
+            ):
+                df.loc[last_idx, "Close"] = float(reg_px)
         df = df.dropna(subset=["Open", "High", "Low", "Close"]).set_index("Date").sort_index()
         df["Volume"] = pd.to_numeric(df["Volume"], errors="coerce").fillna(0.0)
         return df

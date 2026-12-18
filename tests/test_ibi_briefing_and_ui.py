@@ -118,9 +118,18 @@ def test_6_step_ibi_briefing_sections_present():
         "## STEP 5 — COMMON SENSE VALIDATION",
         "## STEP 6 — PRIORITY WATCHLIST",
         "### Early Accumulation (1)",
-        "[DATAPATTNS](https://greyoakcapital.com/stocks/DATAPATTNS)",
+        "### Strongest Research Candidates",
+        "### Next-Session Research Watchlist",
+        "### Top 5 to Investigate Further",
+        "### Execution Limitations & Non-Negotiable Principles",
+        "[DATAPATTNS](https://www.screener.in/company/DATAPATTNS/consolidated/)",
+        "[TV](https://www.tradingview.com/chart/?symbol=NSE%3ADATAPATTNS)",
+        "[NSE](https://www.nseindia.com/get-quotes/equity?symbol=DATAPATTNS)",
     ):
         assert heading in md
+    # Verify every Markdown table row in STEP 3 has exact expected column pipe count (no shifted cells)
+    step3_rows = [ln for ln in md.splitlines() if "DATAPATTNS" in ln and ln.startswith("|")]
+    assert step3_rows and step3_rows[0].count("|") == 12
 
 
 def test_greyoak_unusual_volume_parser_and_alpha_hunter():

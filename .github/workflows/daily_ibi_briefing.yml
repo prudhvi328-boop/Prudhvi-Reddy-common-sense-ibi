@@ -2,9 +2,11 @@ name: Daily Common Sense IBI Briefing & Telegram Alert
 
 on:
   schedule:
-    # 08:50 IST Mon-Fri (03:20 UTC) — Pre-Open Briefing
+    # 08:50 IST Mon-Fri (03:20 UTC) — Discovery Briefing
     - cron: "20 3 * * 1-5"
-    # 15:55 IST Mon-Fri (10:25 UTC) — Post-Close Briefing & Journal
+    # 14:30 IST Mon-Fri (09:00 UTC) — Intraday Validation Briefing
+    - cron: "0 9 * * 1-5"
+    # 15:55 IST Mon-Fri (10:25 UTC) — Post-Close Learning & Journal
     - cron: "25 10 * * 1-5"
   workflow_dispatch:
     inputs:
@@ -56,6 +58,9 @@ jobs:
             HOUR_UTC=$(date -u +%H)
             if [ "$HOUR_UTC" -lt 6 ]; then
               SESSION_ARG="--session pre_open"
+              JOURNAL_ARG=""
+            elif [ "$HOUR_UTC" -lt 10 ]; then
+              SESSION_ARG="--session intraday"
               JOURNAL_ARG=""
             else
               SESSION_ARG="--session post_close"

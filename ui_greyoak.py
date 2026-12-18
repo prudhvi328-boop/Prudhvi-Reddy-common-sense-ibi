@@ -16,6 +16,8 @@ from plotly.subplots import make_subplots
 import streamlit as st
 
 from stage1_discovery.greyoak_movers import GREYOAK_UNUSUAL_URL, greyoak_stock_url
+from stage1_discovery.nse_unusual_scanner import nse_quote_url, screener_url, tradingview_url
+from stage3_decision.tve_framework import assess_tve_for_stock
 
 
 def greyoak_link_column(label: str = "GreyOak") -> Any:
@@ -25,6 +27,43 @@ def greyoak_link_column(label: str = "GreyOak") -> Any:
         help="Open stock details on GreyOak Capital",
         display_text=r"https://greyoakcapital\.com/stocks/(.+)",
     )
+
+
+def research_link_columns() -> Dict[str, Any]:
+    """Return Streamlit LinkColumn configurations for Screener, TradingView, NSE, and GreyOak."""
+    return {
+        "Screener": st.column_config.LinkColumn(
+            "Screener",
+            help="Fundamentals, ROCE & Quarterly Shareholding on Screener.in",
+            display_text=r"https://www\.screener\.in/company/([^/]+)/.*",
+        ),
+        "Chart": st.column_config.LinkColumn(
+            "Chart",
+            help="Multi-timeframe chart on TradingView",
+            display_text="TV ↗",
+        ),
+        "NSE": st.column_config.LinkColumn(
+            "NSE",
+            help="Official NSE quote, delivery & corporate filings",
+            display_text="NSE ↗",
+        ),
+        "GreyOak": greyoak_link_column("GreyOak"),
+    }
+
+
+def attach_research_links(df: pd.DataFrame, symbol_col: str = "symbol") -> pd.DataFrame:
+    """Attach Screener, TradingView Chart, and NSE Official hyperlink columns."""
+    if df.empty or symbol_col not in df.columns:
+        return df
+    out = df.copy()
+    syms = out[symbol_col].astype(str)
+    if "Screener" not in out.columns:
+        out.insert(1, "Screener", syms.map(screener_url))
+    if "Chart" not in out.columns:
+        out.insert(2, "Chart", syms.map(tradingview_url))
+    if "NSE" not in out.columns:
+        out.insert(3, "NSE", syms.map(nse_quote_url))
+    return out
 
 
 def attach_greyoak_links(df: pd.DataFrame, symbol_col: str = "symbol") -> pd.DataFrame:
@@ -296,8 +335,11 @@ def columns_for_view(fp_df: pd.DataFrame, view: str = "Overview") -> List[str]:
     }
     cols = mapping.get(view, mapping["Overview"])
     avail = [c for c in cols if c in fp_df.columns]
+    for extra in ("NSE", "Chart", "Screener"):
+        if extra in fp_df.columns and extra not in avail:
+            avail.insert(1, extra)
     if "GreyOak" in fp_df.columns and "GreyOak" not in avail:
-        avail.insert(1, "GreyOak")
+        avail.append("GreyOak")
     return avail
 
 
@@ -326,18 +368,23 @@ def render_quick_research_card(
     dma_s = f"{float(dma200):+.1f}%" if dma200 is not None and not pd.isna(dma200) else "N/A"
 
     go_url = greyoak_stock_url(sym)
+    sc_url = screener_url(sym)
+    tv_url = tradingview_url(sym)
+    ns_url = nse_quote_url(sym)
 
     st.markdown(
         f"""
         <div class="go-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <div>
-              <a href="{go_url}" target="_blank" style="font-size:1.25rem; font-weight:700; text-decoration:none; color:inherit;">{sym} ↗</a>
+              <a href="{sc_url}" target="_blank" style="font-size:1.25rem; font-weight:700; text-decoration:none; color:inherit;">{sym} ↗</a>
               <span class="go-pill go-pill-slate">{cap_tier}</span>
               <span class="go-pill go-pill-slate">{sector}</span>
               <span class="go-pill {tone}">{cls_val}</span>
-              <a href="{go_url}" target="_blank" class="go-brand-tag" style="text-decoration:none;">GreyOak Details ↗</a>
-              <a href="{GREYOAK_UNUSUAL_URL}" target="_blank" class="go-brand-tag" style="text-decoration:none;">NSE Unusual Vol ↗</a>
+              <a href="{sc_url}" target="_blank" class="go-brand-tag" style="text-decoration:none;">Screener ↗</a>
+              <a href="{tv_url}" target="_blank" class="go-brand-tag" style="text-decoration:none;">TradingView ↗</a>
+              <a href="{ns_url}" target="_blank" class="go-brand-tag" style="text-decoration:none;">NSE Official ↗</a>
+              <a href="{go_url}" target="_blank" class="go-brand-tag" style="text-decoration:none;">GreyOak ↗</a>
             </div>
             <div class="go-mono" style="font-size:1.1rem; font-weight:600;">
               {px_s} &nbsp;|&nbsp; 1D {r1_s} &nbsp;|&nbsp; RVOL {vr_s} &nbsp;|&nbsp; Deliv {del_s} &nbsp;|&nbsp; 200DMA {dma_s}
@@ -403,3 +450,20 @@ def render_quick_research_card(
     if session_bars:
         st.markdown("**Last 3 Sessions Tape**")
         st.dataframe(pd.DataFrame([vars(b) for b in session_bars]), width="stretch", hide_index=True)
+
+    if daily_df is not None and len(daily_df) >= 10:
+        tve = assess_tve_for_stock(sym, daily_df, footprint=fp_row, decision_row=decision_row)
+        if tve is not None:
+            st.markdown("**TVE Swing Rules (Trend, Value Area, Liquidity & Position Size)**")
+            tc1, tc2, tc3, tc4 = st.columns(4)
+            tc1.caption(f"**TVE Class:** {tve.tve_classification}")
+            tc2.caption(f"**Readiness:** {tve.entry_readiness}")
+            tc3.caption(f"**HTF Trend:** M:{tve.monthly_trend} | W:{tve.weekly_trend}")
+            tc4.caption(f"**Liquidity:** {tve.liquidity_status} (20D Avg Rs {tve.avg_turnover_20d_cr:.2f} Cr)")
+            vz_txt = ", ".join(tve.value_zones_nearby) if tve.value_zones_nearby else "None nearby (Wait for pullback)"
+            ps_txt = (
+                f" | **1% Risk Size (Rs 1L):** {tve.position_plan.quantity} sh (Rs {tve.position_plan.investment_inr:,.0f}, SL Rs {tve.position_plan.stop_loss:.2f})"
+                if tve.position_plan
+                else ""
+            )
+            st.caption(f"**Value Zones:** {vz_txt}{ps_txt}")

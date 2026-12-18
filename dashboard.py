@@ -12,12 +12,15 @@ from config.settings import BRIEFING_JSON_PATH, DATA_DIR, JOURNAL_PATH
 from main import run_workflow
 from reports.ibi_briefing import build_ibi_briefing_from_dict
 from stage1_discovery.greyoak_movers import GREYOAK_UNUSUAL_URL, fetch_greyoak_unusual_volume
+from stage1_discovery.nse_unusual_scanner import scan_nse_s1_unusual_volume
 from stage1_discovery.pre_news_scanner import extract_last_3_sessions
 from stage2_confirmation.market_confirm import MANDATORY_OPEN_CHECKS
 from stage3_decision.alpha_hunter import hunt_best_daily_stocks
+from stage3_decision.tve_framework import assess_tve_for_stock, get_current_session_window_guidance
 from ui_greyoak import (
     MOVER_MODES,
     attach_greyoak_links,
+    attach_research_links,
     columns_for_view,
     compute_mover_counts,
     filter_movers_dataframe,
@@ -25,6 +28,7 @@ from ui_greyoak import (
     inject_greyoak_css,
     pill_tone_for_classification,
     render_quick_research_card,
+    research_link_columns,
 )
 from utils.data_fetcher import DataFetcher
 
@@ -157,12 +161,12 @@ if section == "1. Regime Gate & Macro Transmission":
 
 elif section == "2. Intelligence & Catalysts":
     st.subheader("STEP 4 — Company Catalysts & News (Quality vs Regime Alignment)")
-    st.info("Strong fundamental disclosures retain High Catalyst Quality even when near-term Regime Alignment is Adverse. Click any GreyOak link for full company details.")
+    st.info("Strong fundamental disclosures retain High Catalyst Quality even when near-term Regime Alignment is Adverse. Click Screener, TV, or NSE for company details.")
     desc_col = "Catalyst_Description" if "Catalyst_Description" in df.columns else "Catalyst"
-    cat_view = attach_greyoak_links(df[["Stock", "Cap_Tier", "Contract_Type", desc_col, "Catalyst_Quality", "Regime_Alignment", "Verification", "Opening_Stance"]], symbol_col="Stock")
+    cat_view = attach_research_links(df[["Stock", "Cap_Tier", "Contract_Type", desc_col, "Catalyst_Quality", "Regime_Alignment", "Verification", "Opening_Stance"]], symbol_col="Stock")
     st.dataframe(
         cat_view,
-        column_config={"GreyOak": greyoak_link_column("GreyOak Details")},
+        column_config=research_link_columns(),
         width="stretch",
         hide_index=True,
     )
@@ -224,39 +228,66 @@ elif section == "4. Early Accumulation & Delivery":
         view = p4.selectbox("View", ["Overview", "Performance", "Activity & Delivery", "Technical & 200 DMA"], index=0)
 
         filtered_fp = filter_movers_dataframe(fp_df, mode=selected_mode, period=period, universe=universe, sector=sector)
-        st.caption(f"Showing **{len(filtered_fp)}** instrument(s) | Mode: **{selected_mode}** | View: **{view}** | Click any symbol under GreyOak to open full research")
+        st.caption(f"Showing **{len(filtered_fp)}** instrument(s) | Mode: **{selected_mode}** | View: **{view}** | Links open Screener, TradingView, and NSE")
         if not filtered_fp.empty:
-            linked_fp = attach_greyoak_links(filtered_fp, symbol_col="symbol")
+            linked_fp = attach_research_links(filtered_fp, symbol_col="symbol")
             show_cols = columns_for_view(linked_fp, view=view)
             st.dataframe(
                 linked_fp[show_cols],
-                column_config={"GreyOak": greyoak_link_column("GreyOak")},
+                column_config=research_link_columns(),
                 width="stretch",
                 hide_index=True,
             )
         else:
             st.info("No instruments matched the selected Mover Mode / Universe / Sector filter.")
 
-    # Live GreyOak NSE Unusual Volume Feed (https://greyoakcapital.com/movers?asset=equities&market=NSE&mode=unusual&period=1d&view=overview)
-    with st.expander(f"🔥 Live GreyOak NSE Unusual Volume Scanner ({GREYOAK_UNUSUAL_URL})", expanded=True):
+    # Primary S1 NSE Full-Market Unusual Volume & Delivery Scanner (with GreyOak Cloud Backup)
+    with st.expander("🔥 NSE Full-Market Unusual Volume & Delivery Scanner (Primary S1 Bhavcopy + GreyOak Backup)", expanded=True):
         u_col1, u_col2 = st.columns([3, 1])
         u_col1.markdown(
-            f"Pulls NSE Unusual Volume movers from **[GreyOak Capital Unusual Volume]({GREYOAK_UNUSUAL_URL})** "
-            "and separates quality-eligible mainboard setups from `-BZ`/`-BE` & sub-Rs 50 traps."
+            "Scans **all ~2,800 NSE securities** from official `sec_bhavdata_full` (S1: RVOL + Delivery % + Turnover Cr), "
+            f"falling back to **[GreyOak Unusual Volume]({GREYOAK_UNUSUAL_URL})** if NSE archives are rate-limited."
         )
-        fetch_live_go = u_col2.checkbox("Refresh Live Feed", value=False, key="go_unusual_live_toggle")
-        go_payload = fetch_greyoak_unusual_volume(enable_live=fetch_live_go)
+        fetch_live_u = u_col2.checkbox("Refresh Live S1 + Backup", value=False, key="nse_s1_live_toggle")
+        s1_payload = scan_nse_s1_unusual_volume(enable_live=fetch_live_u)
+        s1_items = s1_payload.get("items", [])
+        go_payload = fetch_greyoak_unusual_volume(enable_live=fetch_live_u)
         go_items = go_payload.get("items", [])
-        st.caption(f"Source: {go_payload.get('source')} | Fetched: {go_payload.get('fetched_at') or 'Not yet fetched (toggle Refresh Live Feed)'}")
-        if go_items:
+
+        show_eligible_only = st.checkbox("Hide Penny / Non-EQ / Illiquid Traps", value=True, key="go_hide_traps")
+        if s1_items:
+            st.caption(f"Primary Source: **{s1_payload.get('source')}** | Trade Date: `{s1_payload.get('trade_date')}` | Securities scanned: `{s1_payload.get('total_securities')}`")
+            s1_rows = [
+                {
+                    "Symbol": it.symbol,
+                    "Screener": it.screener_url,
+                    "Chart": it.tradingview_url,
+                    "NSE": it.nse_url,
+                    "Close": it.close_price,
+                    "1D %": it.change_1d_pct,
+                    "RVOL": it.rvol,
+                    "Deliv %": it.delivery_pct,
+                    "Deliv Ratio": it.delivery_ratio,
+                    "Turnover (Cr)": it.turnover_cr,
+                    "CLV": it.clv,
+                    "Eligible?": "Yes" if it.is_quality_eligible else f"Excluded ({it.exclusion_reason})",
+                }
+                for it in s1_items
+            ]
+            s1_df = pd.DataFrame(s1_rows)
+            view_s1_df = s1_df[s1_df["Eligible?"] == "Yes"] if show_eligible_only else s1_df
+            st.dataframe(view_s1_df, column_config=research_link_columns(), width="stretch", hide_index=True)
+        elif go_items:
+            st.caption(f"Backup Source: {go_payload.get('source')} | Fetched: {go_payload.get('fetched_at') or 'Cached'}")
             go_rows = [
                 {
                     "Symbol": it.symbol,
+                    "Screener": f"https://www.screener.in/company/{it.symbol}/consolidated/",
+                    "Chart": f"https://www.tradingview.com/chart/?symbol=NSE%3A{it.symbol}",
+                    "NSE": f"https://www.nseindia.com/get-quotes/equity?symbol={it.symbol}",
                     "GreyOak": it.greyoak_url,
-                    "Company": it.company_name,
                     "Price": it.price,
                     "1D %": it.change_1d_pct,
-                    "Volume": it.volume_display,
                     "RVOL": it.rvol_display,
                     "Sector": it.sector,
                     "Eligible?": "Yes" if it.is_quality_eligible else f"Excluded ({it.exclusion_reason})",
@@ -264,19 +295,16 @@ elif section == "4. Early Accumulation & Delivery":
                 for it in go_items
             ]
             go_df = pd.DataFrame(go_rows)
-            show_eligible_only = st.checkbox("Hide Penny / -BZ Surveillance Traps", value=True, key="go_hide_traps")
             view_go_df = go_df[go_df["Eligible?"] == "Yes"] if show_eligible_only else go_df
-            st.dataframe(
-                view_go_df,
-                column_config={"GreyOak": greyoak_link_column("GreyOak Details")},
-                width="stretch",
-                hide_index=True,
-            )
+            st.dataframe(view_go_df, column_config=research_link_columns(), width="stretch", hide_index=True)
+        else:
+            st.info("No cached NSE bhavcopy or GreyOak feed yet — toggle 'Refresh Live S1 + Backup' above.")
 
     st.markdown("### Quick Research Card")
-    go_syms = [it.symbol for it in (go_payload.get("items", []) if "go_payload" in locals() else []) if it.is_quality_eligible]
+    s1_syms = [it.symbol for it in (s1_items if "s1_items" in locals() else []) if it.is_quality_eligible]
+    go_syms = [it.symbol for it in (go_items if "go_items" in locals() else []) if it.is_quality_eligible]
     base_choices = filtered_fp["symbol"].tolist() if (not filtered_fp.empty and "symbol" in filtered_fp.columns) else df["Stock"].tolist()
-    sym_choices = list(dict.fromkeys(base_choices + go_syms))
+    sym_choices = list(dict.fromkeys(base_choices + s1_syms + go_syms))
     sym = st.selectbox("Inspect Stock Quick Research Card & 30-Day Tape", sym_choices)
     daily = fetcher.fetch_daily(sym, range_str="1y")
     bars = extract_last_3_sessions(daily) if not daily.empty else []
@@ -322,6 +350,7 @@ elif section == "7. Opening Watchlist & Decisions":
         bucket_tabs = st.tabs(
             [
                 "🎯 Today's Alpha Hunt (Beyond Rulebook)",
+                "📐 TVE Swing Rules (Trend, Value & Execution)",
                 "All Watchlist",
                 "Early Accumulation",
                 "Pre-Catalyst & Absorption",
@@ -331,19 +360,21 @@ elif section == "7. Opening Watchlist & Decisions":
                 "6-Step IBI Briefing",
             ]
         )
-        cols = ["Rank", "Stock", "GreyOak", "Cap_Tier", "Candidate_Group", "Catalyst_Quality", "Regime_Alignment", "Signal_Classification", "Opening_Stance", "Decision", "Entry_Trigger", "Stop_Loss", "Target", "RR", "Reason"]
-        linked_df = attach_greyoak_links(df, symbol_col="Stock")
+        cols = ["Rank", "Stock", "Screener", "Chart", "NSE", "Cap_Tier", "Candidate_Group", "Catalyst_Quality", "Regime_Alignment", "Signal_Classification", "Opening_Stance", "Decision", "Entry_Trigger", "Stop_Loss", "Target", "RR", "Reason"]
+        linked_df = attach_research_links(df, symbol_col="Stock")
         with bucket_tabs[0]:
             st.info(
                 "**Common Sense Alpha Hunter ('No Risk, No Return' with Defined Invalidation):** "
-                "Combines IBI Stealth Footprints, Live GreyOak Unusual Volume, Red-Tape RS Leaders, and Asymmetric Catalyst R:R setups."
+                "Prioritizes Primary NSE S1 Bhavcopy Unusual Volume + Delivery & IBI Stealth Footprints (with GreyOak as backup)."
             )
+            s1_cached = scan_nse_s1_unusual_volume(enable_live=False)
             go_cached = fetch_greyoak_unusual_volume(enable_live=False)
             nifty_bm = next((b for b in mr.get("benchmarks", []) if b.get("name") == "NIFTY 50"), {})
             hunts = hunt_best_daily_stocks(
                 footprints=footprints,
                 decisions_df=df,
                 greyoak_items=go_cached.get("items", []),
+                nse_s1_items=s1_cached.get("items", []),
                 nifty_1d_pct=nifty_bm.get("change_1d_pct"),
             )
             if hunts:
@@ -352,7 +383,9 @@ elif section == "7. Opening Watchlist & Decisions":
                         {
                             "Rank": h.rank,
                             "Symbol": h.symbol,
-                            "GreyOak": h.greyoak_url,
+                            "Screener": h.screener_url,
+                            "Chart": h.tradingview_url,
+                            "NSE": h.nse_url,
                             "Conviction": h.conviction_tier,
                             "Archetype": h.hunt_archetype,
                             "Origin": h.source_origin,
@@ -370,25 +403,83 @@ elif section == "7. Opening Watchlist & Decisions":
                 )
                 st.dataframe(
                     hunt_df,
-                    column_config={"GreyOak": greyoak_link_column("GreyOak Details")},
+                    column_config=research_link_columns(),
                     width="stretch",
                     hide_index=True,
                 )
             else:
                 st.warning("No high-asymmetry hunt setups qualified today. Refresh live feed or inspect Early Accumulation.")
         with bucket_tabs[1]:
-            st.dataframe(linked_df[cols], column_config={"GreyOak": greyoak_link_column("GreyOak")}, width="stretch", hide_index=True)
+            st.info(
+                "**Common Sense Strategy – Trend, Value & Execution (TVE) Layer:** Separates **Research Interest** from **Trade Readiness** "
+                "(A: Early Accumulation, B: Trend Continuation, C: Value Entry Ready, D: Breakout Ready) without forcing rigid filters."
+            )
+            st.caption(f"**Session Confirmation Focus:** {get_current_session_window_guidance()}")
+            pc1, pc2, pc3 = st.columns(3)
+            tve_capital = pc1.number_input("Trading Capital (Rs)", min_value=10_000.0, max_value=100_000_000.0, value=100_000.0, step=25_000.0, key="tve_cap")
+            tve_risk_pct = pc2.selectbox("Max Risk per Trade (%)", [0.5, 1.0, 1.5, 2.0], index=1, key="tve_risk")
+            tve_max_rows = pc3.slider("Stocks to Evaluate (Cached Daily)", 5, 30, 15, key="tve_n")
+
+            fp_lookup = {str(fp.get("symbol", "")).upper(): fp for fp in footprints if fp.get("symbol")}
+            tve_rows = []
+            for _, drow in df.head(tve_max_rows).iterrows():
+                sym = str(drow["Stock"]).upper()
+                cache_csv = DATA_DIR / "cache" / f"daily_{sym}.csv"
+                d_df = pd.read_csv(cache_csv, index_col=0, parse_dates=True) if cache_csv.exists() else pd.DataFrame()
+                if d_df.empty:
+                    d_df = fetcher.fetch_daily(sym, range_str="1y")
+                tve = assess_tve_for_stock(
+                    symbol=sym,
+                    daily_df=d_df,
+                    footprint=fp_lookup.get(sym),
+                    decision_row=drow.to_dict(),
+                    capital_inr=float(tve_capital),
+                    risk_pct=float(tve_risk_pct),
+                )
+                if tve is None:
+                    continue
+                tve_rows.append(
+                    {
+                        "Stock": tve.symbol,
+                        "Screener": f"https://www.screener.in/company/{tve.symbol}/consolidated/",
+                        "Chart": f"https://www.tradingview.com/chart/?symbol=NSE%3A{tve.symbol}",
+                        "NSE": f"https://www.nseindia.com/get-quotes/equity?symbol={tve.symbol}",
+                        "TVE Class": tve.tve_classification,
+                        "Entry Readiness": tve.entry_readiness,
+                        "Monthly / Weekly / Daily": f"{tve.monthly_trend} / {tve.weekly_trend} / {tve.daily_trend}",
+                        "Value Zones": ", ".join(tve.value_zones_nearby) or "Extended",
+                        "CPR (BC-TC)": f"{tve.cpr_bc}-{tve.cpr_tc}" if tve.cpr_bc and tve.cpr_tc else "N/A",
+                        "Liquidity": f"{tve.liquidity_status} ({tve.avg_turnover_20d_cr:.1f} Cr)",
+                        "Entry": tve.position_plan.entry_price if tve.position_plan else tve.price,
+                        "SL": tve.position_plan.stop_loss if tve.position_plan else None,
+                        "Qty (Shares)": tve.position_plan.quantity if tve.position_plan else 0,
+                        "Investment (Rs)": tve.position_plan.investment_inr if tve.position_plan else 0.0,
+                        "Max Loss (Rs)": tve.position_plan.max_risk_inr if tve.position_plan else 0.0,
+                    }
+                )
+            if tve_rows:
+                st.dataframe(
+                    pd.DataFrame(tve_rows),
+                    column_config=research_link_columns(),
+                    width="stretch",
+                    hide_index=True,
+                )
+                st.caption("Position Size = floor(Max Risk Rs / (Entry - Stop Loss)) — before brokerage, STT/taxes & slippage; overnight gaps can exceed planned risk.")
+            else:
+                st.info("No cached daily OHLCV found for TVE evaluation yet.")
         with bucket_tabs[2]:
-            st.dataframe(linked_df[linked_df["Signal_Classification"] == "EARLY ACCUMULATION"][cols], column_config={"GreyOak": greyoak_link_column("GreyOak")}, width="stretch", hide_index=True)
+            st.dataframe(linked_df[cols], column_config=research_link_columns(), width="stretch", hide_index=True)
         with bucket_tabs[3]:
-            st.dataframe(linked_df[linked_df["Signal_Classification"].isin(["PRE-CATALYST WATCH", "POSSIBLE ABSORPTION"])][cols], column_config={"GreyOak": greyoak_link_column("GreyOak")}, width="stretch", hide_index=True)
+            st.dataframe(linked_df[linked_df["Signal_Classification"] == "EARLY ACCUMULATION"][cols], column_config=research_link_columns(), width="stretch", hide_index=True)
         with bucket_tabs[4]:
-            st.dataframe(linked_df[linked_df["Signal_Classification"] == "CONFIRMED MOMENTUM"][cols], column_config={"GreyOak": greyoak_link_column("GreyOak")}, width="stretch", hide_index=True)
+            st.dataframe(linked_df[linked_df["Signal_Classification"].isin(["PRE-CATALYST WATCH", "POSSIBLE ABSORPTION"])][cols], column_config=research_link_columns(), width="stretch", hide_index=True)
         with bucket_tabs[5]:
-            st.dataframe(linked_df[linked_df["Signal_Classification"] == "LATE DISCOVERY"][cols], column_config={"GreyOak": greyoak_link_column("GreyOak")}, width="stretch", hide_index=True)
+            st.dataframe(linked_df[linked_df["Signal_Classification"] == "CONFIRMED MOMENTUM"][cols], column_config=research_link_columns(), width="stretch", hide_index=True)
         with bucket_tabs[6]:
-            st.dataframe(linked_df[linked_df["Signal_Classification"].isin(["POST-REACTION / FADING", "DISTRIBUTION WARNING"])][cols], column_config={"GreyOak": greyoak_link_column("GreyOak")}, width="stretch", hide_index=True)
+            st.dataframe(linked_df[linked_df["Signal_Classification"] == "LATE DISCOVERY"][cols], column_config=research_link_columns(), width="stretch", hide_index=True)
         with bucket_tabs[7]:
+            st.dataframe(linked_df[linked_df["Signal_Classification"].isin(["POST-REACTION / FADING", "DISTRIBUTION WARNING"])][cols], column_config=research_link_columns(), width="stretch", hide_index=True)
+        with bucket_tabs[8]:
             if briefing_data:
                 ibi_md = LATEST_IBI_MD.read_text(encoding="utf-8") if LATEST_IBI_MD.exists() else build_ibi_briefing_from_dict(briefing_data, df)
                 st.download_button(
