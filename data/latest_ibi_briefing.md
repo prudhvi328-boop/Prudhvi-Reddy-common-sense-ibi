@@ -1,6 +1,6 @@
 # Comprehensive Indian Equity News, Institutional Flows & Early Accumulation Intelligence Briefing — 2026-12-18
 **Workflow:** Macro Regime -> Sector Transmission -> IBI Detection Engine -> News & Catalyst Investigation -> Common Sense Validation -> Priority Watchlist  
-**Market Regime:** `SELECTIVE / MIXED` (Confidence: High) | **Long-Setup Gate:** `SELECTIVE` | **Session:** `pre_open` | **Latest NSE Date:** `2026-12-18` | **Generated:** 2026-12-19 01:04 IST
+**Market Regime:** `SELECTIVE / MIXED` (Confidence: High) | **Long-Setup Gate:** `SELECTIVE` | **Session:** `pre_open` | **Latest NSE Date:** `2026-12-18` | **Generated:** 2026-12-19 01:21 IST
 
 ---
 
