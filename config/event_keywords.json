@@ -1,0 +1,46 @@
+{
+  "company_orders": [
+    "order win", "new order", "bags order", "awarded contract", "purchase order", "work order",
+    "letter of award", "letter of acceptance", "letter of intent", "loi", "loa", "l1 bidder",
+    "order book", "mou", "memorandum of understanding"
+  ],
+  "financial_results": [
+    "quarterly results", "q1", "q2", "q3", "q4", "net profit", "ebitda", "margin expansion",
+    "debt reduction", "guidance", "revenue growth"
+  ],
+  "corporate_developments": [
+    "acquisition", "merger", "joint venture", "capacity expansion", "capex", "new plant",
+    "stake purchase", "investment", "management change", "ceo", "cfo", "md"
+  ],
+  "government_decisions": [
+    "policy", "cabinet approval", "subsidy", "pli scheme", "tender", "regulatory approval",
+    "duty", "tariff", "loan waiver", "budget", "gst"
+  ],
+  "global_developments": [
+    "cepa", "fta", "trade deal", "trade agreement", "us fed", "rate hike", "ppi",
+    "china", "crude oil", "supply chain", "export", "ai capex", "semiconductor"
+  ],
+  "institutional_activity": [
+    "bulk deal", "block deal", "fii", "dii", "promoter buying", "preferential allotment",
+    "institutional", "qip"
+  ],
+  "sector_developments": [
+    "defence spending", "infra push", "power demand", "ev adoption", "battery",
+    "energy storage", "bess", "fertilizer", "sugar", "pharma", "railway", "microfinance"
+  ],
+  "corporate_actions": [
+    "buyback", "dividend", "bonus", "stock split", "fund raising", "rights issue", "board meeting"
+  ],
+  "negative_triggers": [
+    "fraud", "sebi ban", "sebi action", "penalty", "raid", "insolvency", "cirp",
+    "default", "order cancelled", "results miss", "profit slump", "deteriorating asset quality",
+    "pledge invoked", "litigation"
+  ],
+  "executable_contract_terms": [
+    "purchase order", "work order", "awarded contract", "executed contract", "definitive agreement"
+  ],
+  "contingent_contract_terms": [
+    "letter of award", "loa", "letter of acceptance", "letter of intent", "loi", "l1", "mou",
+    "memorandum of understanding", "proposal"
+  ]
+}

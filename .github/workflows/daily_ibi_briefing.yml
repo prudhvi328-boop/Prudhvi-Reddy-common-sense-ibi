@@ -1,0 +1,102 @@
+name: Daily Common Sense IBI Briefing & Telegram Alert
+
+on:
+  schedule:
+    # 08:50 IST Mon-Fri (03:20 UTC) — Pre-Open Briefing
+    - cron: "20 3 * * 1-5"
+    # 15:55 IST Mon-Fri (10:25 UTC) — Post-Close Briefing & Journal
+    - cron: "25 10 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      session:
+        description: "Market session context"
+        required: false
+        default: "auto"
+        type: choice
+        options: ["auto", "pre_open", "intraday", "post_close"]
+      universe:
+        description: "NSE universe scan mode"
+        required: false
+        default: "broad"
+        type: choice
+        options: ["broad", "watchlist"]
+
+permissions:
+  contents: write
+
+jobs:
+  run-ibi-and-notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run regression tests
+        run: pytest -v
+
+      - name: Determine effective session & run Common Sense IBI workflow
+        env:
+          INPUT_SESSION: ${{ github.event.inputs.session }}
+          INPUT_UNIVERSE: ${{ github.event.inputs.universe }}
+        run: |
+          UNIVERSE="${INPUT_UNIVERSE:-broad}"
+          if [ "${INPUT_SESSION:-auto}" = "auto" ]; then
+            HOUR_UTC=$(date -u +%H)
+            if [ "$HOUR_UTC" -lt 6 ]; then
+              SESSION_ARG="--session pre_open"
+              JOURNAL_ARG=""
+            else
+              SESSION_ARG="--session post_close"
+              JOURNAL_ARG="--log-journal"
+            fi
+          else
+            SESSION_ARG="--session ${INPUT_SESSION}"
+            if [ "${INPUT_SESSION}" = "post_close" ]; then
+              JOURNAL_ARG="--log-journal"
+            else
+              JOURNAL_ARG=""
+            fi
+          fi
+          echo "Running: python main.py $SESSION_ARG --universe $UNIVERSE $JOURNAL_ARG"
+          python main.py $SESSION_ARG --universe "$UNIVERSE" $JOURNAL_ARG
+
+      - name: Send IBI Alpha Hunt & Briefing to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STREAMLIT_APP_URL: ${{ vars.STREAMLIT_APP_URL }}
+        run: python -m utils.telegram_notifier
+
+      - name: Upload IBI Briefing artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibi-briefing-outputs
+          path: |
+            data/latest_ibi_briefing.md
+            data/latest_briefing.json
+            data/common_sense_decisions.csv
+            reports/output/
+
+      - name: Commit updated briefings & journal for Streamlit Cloud sync
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest_ibi_briefing.md data/latest_briefing.json data/common_sense_decisions.csv data/investigation_checklist.csv data/trade_journal.csv reports/output/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: automated IBI briefing update [skip ci]"
+            git push
+          else
+            echo "No briefing changes to commit."
+          fi

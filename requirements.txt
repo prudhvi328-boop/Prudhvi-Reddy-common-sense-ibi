@@ -1,0 +1,17 @@
+# Prudhvi Reddy – Common Sense Strategy
+# Information-First, Market-Confirmed Trading Strategy (2-5 Day Horizon)
+
+pandas>=2.2.0
+numpy>=1.26.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+python-dotenv>=1.0.0
+streamlit>=1.35.0
+plotly>=5.20.0
+pytest>=8.0.0
+yfinance>=0.2.40
+# Optional data providers:
+# apify-client
+# nselite
+# bharatstock
+# finfetch
