@@ -1,4 +1,4 @@
-# Comprehensive Indian Equity News, Institutional Flows & Early Accumulation Intelligence Briefing — 2026-12-18
+# Comprehensive Indian Equity News, Institutional Flows & Early Accumulation Intelligence Briefing — 2026-12-17
 **Workflow:** Macro Regime -> Sector Transmission -> IBI Detection Engine -> News & Catalyst Investigation -> Common Sense Validation -> Priority Watchlist  
 **Market Regime:** `SELECTIVE / MIXED` (Confidence: High) | **Long-Setup Gate:** `SELECTIVE` | **Session:** `post_close` | **Latest NSE Date:** `2026-12-18` | **Generated:** 2026-12-19 18:41 IST
 
@@ -6,7 +6,7 @@
 
 ## STEP 1 — MACRO & MARKET REGIME
 
-**Market & Institutional Backdrop:** NIFTY 50 stands at **25,728.55** (+0.27% 1D, -0.75% 5D) under a `SELECTIVE / MIXED` regime (`SELECTIVE` long-setup gate). FIIs recorded **4,126.17 Cr** and DIIs **-150.79 Cr** on `18-Dec-2026` (Provisional (NSE)). 
+**Market & Institutional Backdrop:** NIFTY 50 stands at **25,660.25** (-0.03% 1D, -0.23% 5D) under a `SELECTIVE / MIXED` regime (`SELECTIVE` long-setup gate). FIIs recorded **4,126.17 Cr** and DIIs **-150.79 Cr** on `18-Dec-2026` (Provisional (NSE)). 
 
 | Benchmark | Close | 1D % | 5D % | Source |
 |---|---:|---:|---:|---|
@@ -14,8 +14,8 @@
 | SENSEX | 83,654.40 | +0.08% | -1.12% | NSE / Yahoo |
 | NIFTY BANK | 63,909.60 | +0.52% | -1.00% | NSE / Yahoo |
 | NIFTY SMALLCAP 100 | 20,004.20 | N/A | N/A | NSE / Yahoo |
-| India VIX | 13.39 | — | — | Market / NSE |
-| Sector-Index Breadth | 6 Adv / 3 Dec (33.3% declining) | — | — | Sector Indices |
+| India VIX | 14.16 | — | — | Market / NSE |
+| Sector-Index Breadth | 5 Adv / 4 Dec (44.4% declining) | — | — | Sector Indices |
 
 **FII / DII Daily Cash Activity** (Date: `18-Dec-2026`, Status: `Provisional (NSE)`):
 
@@ -53,15 +53,15 @@ Identify sectors showing leadership and relative strength versus sectors facing 
 
 | Sector Index | 1D % | 5D % | Relative Transmission Posture |
 |---|---:|---:|---|
-| NIFTY PHARMA | +1.48% | +4.86% | Strengthening / Resilient |
-| NIFTY METAL | +0.41% | -0.03% | Mixed / Flat |
-| NIFTY FMCG | +0.45% | -0.09% | Mixed / Flat |
-| NIFTY ENERGY | +0.31% | -0.37% | Mixed / Flat |
-| NIFTY INFRA | -0.14% | -0.56% | Weakness |
-| NIFTY AUTO | -0.14% | -1.06% | Weakness |
-| NIFTY REALTY | -1.83% | -1.78% | Weakness |
-| NIFTY PSU BANK | +3.13% | -2.78% | Weakness |
-| NIFTY IT | +1.35% | -4.38% | Weakness |
+| NIFTY PHARMA | +1.37% | +3.21% | Strengthening / Resilient |
+| NIFTY REALTY | -0.28% | +1.18% | Strengthening / Resilient |
+| NIFTY AUTO | -0.36% | +0.71% | Strengthening / Resilient |
+| NIFTY INFRA | +0.23% | +0.26% | Strengthening / Resilient |
+| NIFTY FMCG | +0.35% | -0.31% | Mixed / Flat |
+| NIFTY ENERGY | +0.78% | -0.77% | Weakness |
+| NIFTY METAL | -0.48% | -1.31% | Weakness |
+| NIFTY PSU BANK | +0.58% | -5.16% | Weakness |
+| NIFTY IT | -2.10% | -6.48% | Weakness |
 | NIFTY MEDIA | N/A | N/A | Mixed / Flat |
 
 **Active Sector / Theme Clusters (2+ Participating Stocks):**
@@ -340,7 +340,10 @@ Identify sectors showing leadership and relative strength versus sectors facing 
 | [AEROFLEX](https://www.screener.in/company/AEROFLEX/consolidated/) ([GoChart](https://gocharting.com/terminal?ticker=NSE:AEROFLEX) · [NSE](https://www.nseindia.com/get-quotes/equity?symbol=AEROFLEX)) | UNVERIFIED | Unverified | Supportive | **WAIT** | WAIT | 501.15 | 478.42 | 613.70 | 4.95 | Wait on AEROFLEX: reaction is PARTLY PRICED-IN, market confirmation is Deferred |
 | [DSKULKARNI](https://www.screener.in/company/DSKULKARNI/consolidated/) ([GoChart](https://gocharting.com/terminal?ticker=NSE:DSKULKARNI) · [NSE](https://www.nseindia.com/get-quotes/equity?symbol=DSKULKARNI)) | UNVERIFIED | Unverified | Supportive | **REJECT** | AVOID | 68.87 | 67.11 | 72.39 | 2.00 | Avoid DSKULKARNI for immediate long setup: Institutional selling: are institutions reducing exposure? (Disclos |
 
-### Late Discovery (Extended — Do Not Chase) (4)
+### Post-Reaction / Fading (0)
+- None flagged in current scan.
+
+### Distribution Warnings (3)
 | Stock | Cap | Catalyst Quality | Regime Alignment | Opening Stance | Decision | Entry | SL | Target | R:R | Reason |
 |---|---|---|---|---|---|---:|---:|---:|---:|---|
 | [POLYMED](https://www.screener.in/company/POLYMED/consolidated/) ([GoChart](https://gocharting.com/terminal?ticker=NSE:POLYMED) · [NSE](https://www.nseindia.com/get-quotes/equity?symbol=POLYMED)) | MID | Speculative | Supportive | **WATCH** | WATCH | 1,834.20 | 1,754.86 | 1,992.88 | 2.00 | Investigate further (Participation Detector): classification LATE DISCOVERY; no official exchange filing yet.  |
