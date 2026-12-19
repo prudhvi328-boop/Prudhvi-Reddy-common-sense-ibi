@@ -20,10 +20,10 @@ import pandas as pd
 from config.settings import CACHE_DIR
 from stage1_discovery.nse_unusual_scanner import (
     NSEUnusualItem,
+    gocharting_url,
     nse_quote_url,
     scan_nse_s1_unusual_volume,
     screener_url,
-    tradingview_url,
 )
 from stage3_decision.tve_framework import (
     TVEAssessment,
@@ -37,7 +37,7 @@ def _sym_link(symbol: Any) -> str:
     if not s:
         return "N/A"
     # Never use '|' inside Markdown table cells; use middle dot '·' so columns never shift.
-    return f"[{s}]({screener_url(s)}) ([TV]({tradingview_url(s)}) · [NSE]({nse_quote_url(s)}))"
+    return f"[{s}]({screener_url(s)}) ([GoChart]({gocharting_url(s)}) · [NSE]({nse_quote_url(s)}))"
 
 
 def _fmt_pct(val: Optional[float]) -> str:

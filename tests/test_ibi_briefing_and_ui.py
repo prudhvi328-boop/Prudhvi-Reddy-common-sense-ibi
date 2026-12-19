@@ -123,7 +123,7 @@ def test_6_step_ibi_briefing_sections_present():
         "### Top 5 to Investigate Further",
         "### Execution Limitations & Non-Negotiable Principles",
         "[DATAPATTNS](https://www.screener.in/company/DATAPATTNS/consolidated/)",
-        "[TV](https://www.tradingview.com/chart/?symbol=NSE%3ADATAPATTNS)",
+        "[GoChart](https://gocharting.com/terminal?ticker=NSE:DATAPATTNS)",
         "[NSE](https://www.nseindia.com/get-quotes/equity?symbol=DATAPATTNS)",
     ):
         assert heading in md
@@ -224,5 +224,34 @@ def test_dashboard_greyoak_sections_render_cleanly():
     assert not at.exception
     at.sidebar.radio[0].set_value("4. Early Accumulation & Delivery").run()
     assert not at.exception
+    at.sidebar.radio[0].set_value("6. Intraday VWAP & Open Checks").run()
+    assert not at.exception
     at.sidebar.radio[0].set_value("7. Opening Watchlist & Decisions").run()
     assert not at.exception
+
+
+def test_gocharting_floor_pivots_and_figure():
+    import numpy as np
+    from ui_greyoak import build_gocharting_pivot_figure, compute_floor_pivots
+
+    dates = pd.bdate_range("2026-12-01", periods=10)
+    df = pd.DataFrame(
+        {
+            "Open": np.full(10, 540.0),
+            "High": np.concatenate([np.full(8, 550.0), [572.0, 580.0]]),
+            "Low": np.concatenate([np.full(8, 520.0), [530.0, 570.0]]),
+            "Close": np.concatenate([np.full(8, 535.0), [559.0, 576.7]]),
+            "Volume": np.full(10, 430_000),
+        },
+        index=dates,
+    )
+    pivs = compute_floor_pivots(df, pivot_tf="Daily")
+    assert pivs
+    last_piv = pivs[-1]
+    assert last_piv["P"] == 553.67
+    assert last_piv["R1"] == 577.33
+    assert last_piv["S1"] == 535.33
+
+    fig = build_gocharting_pivot_figure("HONASA", df, pivot_tf="Daily")
+    assert len(fig.data) == 2
+    assert len(fig.layout.shapes) >= 7

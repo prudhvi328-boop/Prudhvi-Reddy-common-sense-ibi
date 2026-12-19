@@ -14,6 +14,7 @@ import pandas as pd
 from config.settings import BRIEFING_JSON_PATH, DATA_DIR, JOURNAL_PATH, REPORTS_DIR
 from stage1_discovery.accumulation_detector import AccumulationFootprint, UniverseScanCoverage
 from stage1_discovery.macro_regime import MacroRegimeAssessment
+from stage1_discovery.nse_unusual_scanner import gocharting_url
 from stage2_confirmation.market_confirm import MANDATORY_OPEN_CHECKS
 from stage3_decision.decision_engine import CandidateDecision
 from stage3_decision.follow_through import FollowThroughRecord, ReassessedHypothesis
@@ -154,6 +155,7 @@ class ReportGenerator:
                 f"- Reason: {d.plain_reason}",
                 f"- Plan ({p.horizon}): Entry Rs {p.entry_trigger:.2f} (Max Rs {p.max_acceptable_entry:.2f}) | SL Rs {p.stop_loss:.2f} (-{p.risk_pct:.2f}%) | Target Rs {p.target_price:.2f} (+{p.reward_pct:.2f}%) | R:R {p.reward_risk_ratio:.2f}",
                 f"- Invalidation: {p.invalidation_condition}",
+                f"- Chart (Support/Resistance & Pivots): [GoCharting ({d.symbol})]({gocharting_url(d.symbol)})",
                 f"- Source: {c.source_url or c.source}",
             ]
         )

@@ -22,10 +22,10 @@ from stage1_discovery.greyoak_movers import (
     fetch_greyoak_unusual_volume,
 )
 from stage1_discovery.nse_unusual_scanner import (
+    gocharting_url,
     nse_quote_url,
     scan_nse_s1_unusual_volume,
     screener_url,
-    tradingview_url,
 )
 from stage3_decision.alpha_hunter import AlphaHuntCandidate, hunt_best_daily_stocks
 from stage3_decision.tve_framework import get_current_session_window_guidance
@@ -60,9 +60,9 @@ def _sym_anchor(symbol: str, with_links: bool = False) -> str:
     sc = screener_url(clean)
     if not with_links:
         return f'<a href="{sc}">{_esc(clean)}</a>'
-    tv = tradingview_url(clean)
+    gc = gocharting_url(clean)
     ns = nse_quote_url(clean)
-    return f'<a href="{sc}">{_esc(clean)}</a> (<a href="{tv}">TV</a> · <a href="{ns}">NSE</a>)'
+    return f'<a href="{sc}">{_esc(clean)}</a> (<a href="{gc}">GoChart</a> · <a href="{ns}">NSE</a>)'
 
 
 def format_telegram_briefing_html(
@@ -100,7 +100,7 @@ def format_telegram_briefing_html(
 
     if hunts:
         lines.append("")
-        lines.append("<b>🎯 Today's Alpha Hunt (Tap → Screener / TV / NSE):</b>")
+        lines.append("<b>🎯 Today's Alpha Hunt (Tap → Screener / GoChart / NSE):</b>")
         for h in hunts[:6]:
             r1 = f"{h.ret_1d_pct:+.2f}%" if h.ret_1d_pct is not None else "N/A"
             rv = f"{h.rvol_1d:.1f}x" if h.rvol_1d is not None else "N/A"

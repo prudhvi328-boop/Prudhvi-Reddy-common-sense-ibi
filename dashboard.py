@@ -12,7 +12,7 @@ from config.settings import BRIEFING_JSON_PATH, DATA_DIR, JOURNAL_PATH
 from main import run_workflow
 from reports.ibi_briefing import build_ibi_briefing_from_dict
 from stage1_discovery.greyoak_movers import GREYOAK_UNUSUAL_URL, fetch_greyoak_unusual_volume
-from stage1_discovery.nse_unusual_scanner import scan_nse_s1_unusual_volume
+from stage1_discovery.nse_unusual_scanner import gocharting_url, nse_quote_url, scan_nse_s1_unusual_volume, screener_url
 from stage1_discovery.pre_news_scanner import extract_last_3_sessions
 from stage2_confirmation.market_confirm import MANDATORY_OPEN_CHECKS
 from stage3_decision.alpha_hunter import hunt_best_daily_stocks
@@ -21,6 +21,7 @@ from ui_greyoak import (
     MOVER_MODES,
     attach_greyoak_links,
     attach_research_links,
+    build_gocharting_pivot_figure,
     columns_for_view,
     compute_mover_counts,
     filter_movers_dataframe,
@@ -261,7 +262,7 @@ elif section == "4. Early Accumulation & Delivery":
                 {
                     "Symbol": it.symbol,
                     "Screener": it.screener_url,
-                    "Chart": it.tradingview_url,
+                    "Chart": it.gocharting_url,
                     "NSE": it.nse_url,
                     "Close": it.close_price,
                     "1D %": it.change_1d_pct,
@@ -282,10 +283,9 @@ elif section == "4. Early Accumulation & Delivery":
             go_rows = [
                 {
                     "Symbol": it.symbol,
-                    "Screener": f"https://www.screener.in/company/{it.symbol}/consolidated/",
-                    "Chart": f"https://www.tradingview.com/chart/?symbol=NSE%3A{it.symbol}",
-                    "NSE": f"https://www.nseindia.com/get-quotes/equity?symbol={it.symbol}",
-                    "GreyOak": it.greyoak_url,
+                    "Screener": screener_url(it.symbol),
+                    "Chart": gocharting_url(it.symbol),
+                    "NSE": nse_quote_url(it.symbol),
                     "Price": it.price,
                     "1D %": it.change_1d_pct,
                     "RVOL": it.rvol_display,
@@ -343,6 +343,11 @@ elif section == "6. Intraday VWAP & Open Checks":
     st.markdown("**7 Mandatory Open Checks Before Any Long Setup:**")
     for chk in MANDATORY_OPEN_CHECKS:
         st.write(f"- {chk}")
+    with st.expander("📊 GoCharting-Style Pivot & Support/Resistance Chart (Additional Reference)"):
+        daily_ref = fetcher.fetch_daily(sym, range_str="1y")
+        if not daily_ref.empty:
+            piv_tf_s6 = st.radio("Pivot Period", ["Weekly", "Daily"], horizontal=True, key="s6_piv_tf")
+            st.plotly_chart(build_gocharting_pivot_figure(sym, daily_ref, pivot_tf=piv_tf_s6), width="stretch")
 
 elif section == "7. Opening Watchlist & Decisions":
     st.subheader("STEP 6 — Priority Watchlist, Alpha Hunter & Regime-Gated Decisions")
@@ -384,7 +389,7 @@ elif section == "7. Opening Watchlist & Decisions":
                             "Rank": h.rank,
                             "Symbol": h.symbol,
                             "Screener": h.screener_url,
-                            "Chart": h.tradingview_url,
+                            "Chart": h.gocharting_url,
                             "NSE": h.nse_url,
                             "Conviction": h.conviction_tier,
                             "Archetype": h.hunt_archetype,
@@ -441,9 +446,9 @@ elif section == "7. Opening Watchlist & Decisions":
                 tve_rows.append(
                     {
                         "Stock": tve.symbol,
-                        "Screener": f"https://www.screener.in/company/{tve.symbol}/consolidated/",
-                        "Chart": f"https://www.tradingview.com/chart/?symbol=NSE%3A{tve.symbol}",
-                        "NSE": f"https://www.nseindia.com/get-quotes/equity?symbol={tve.symbol}",
+                        "Screener": screener_url(tve.symbol),
+                        "Chart": gocharting_url(tve.symbol),
+                        "NSE": nse_quote_url(tve.symbol),
                         "TVE Class": tve.tve_classification,
                         "Entry Readiness": tve.entry_readiness,
                         "Monthly / Weekly / Daily": f"{tve.monthly_trend} / {tve.weekly_trend} / {tve.daily_trend}",

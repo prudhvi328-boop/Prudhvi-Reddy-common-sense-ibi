@@ -21,6 +21,7 @@ import pandas as pd
 from stage1_discovery.greyoak_movers import GreyOakMoverItem, greyoak_stock_url
 from stage1_discovery.nse_unusual_scanner import (
     NSEUnusualItem,
+    gocharting_url,
     nse_quote_url,
     screener_url,
     tradingview_url,
@@ -51,6 +52,7 @@ class AlphaHuntCandidate:
     screener_url: str = ""
     tradingview_url: str = ""
     nse_url: str = ""
+    gocharting_url: str = ""
 
     def __post_init__(self) -> None:
         if not self.screener_url:
@@ -59,6 +61,8 @@ class AlphaHuntCandidate:
             self.tradingview_url = tradingview_url(self.symbol)
         if not self.nse_url:
             self.nse_url = nse_quote_url(self.symbol)
+        if not self.gocharting_url:
+            self.gocharting_url = gocharting_url(self.symbol)
 
 
 def _num(val: Any) -> Optional[float]:

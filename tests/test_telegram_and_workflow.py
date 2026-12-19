@@ -65,7 +65,7 @@ def test_telegram_formatter_escapes_html_and_adds_greyoak_links():
     assert len(msg) <= 4096
     assert "ARE&amp;M" in msg
     assert "https://www.screener.in/company/DATAPATTNS/consolidated/" in msg
-    assert "https://www.tradingview.com/chart/?symbol=NSE%3AARE%26M" in msg
+    assert "https://gocharting.com/terminal?ticker=NSE:ARE%26M" in msg
     assert "https://www.nseindia.com/get-quotes/equity?symbol=ARE%26M" in msg
     assert "https://example.streamlit.app" in msg
 

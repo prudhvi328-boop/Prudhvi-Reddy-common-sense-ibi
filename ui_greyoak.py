@@ -16,7 +16,12 @@ from plotly.subplots import make_subplots
 import streamlit as st
 
 from stage1_discovery.greyoak_movers import GREYOAK_UNUSUAL_URL, greyoak_stock_url
-from stage1_discovery.nse_unusual_scanner import nse_quote_url, screener_url, tradingview_url
+from stage1_discovery.nse_unusual_scanner import (
+    gocharting_url,
+    nse_quote_url,
+    screener_url,
+    tradingview_url,
+)
 from stage3_decision.tve_framework import assess_tve_for_stock
 
 
@@ -30,7 +35,7 @@ def greyoak_link_column(label: str = "GreyOak") -> Any:
 
 
 def research_link_columns() -> Dict[str, Any]:
-    """Return Streamlit LinkColumn configurations for Screener, TradingView, NSE, and GreyOak."""
+    """Return Streamlit LinkColumn configurations for Screener, GoCharting, NSE, and GreyOak."""
     return {
         "Screener": st.column_config.LinkColumn(
             "Screener",
@@ -38,9 +43,9 @@ def research_link_columns() -> Dict[str, Any]:
             display_text=r"https://www\.screener\.in/company/([^/]+)/.*",
         ),
         "Chart": st.column_config.LinkColumn(
-            "Chart",
-            help="Multi-timeframe chart on TradingView",
-            display_text="TV ↗",
+            "GoChart",
+            help="Interactive Pivot & Support/Resistance chart on GoCharting",
+            display_text="GoChart ↗",
         ),
         "NSE": st.column_config.LinkColumn(
             "NSE",
@@ -52,7 +57,7 @@ def research_link_columns() -> Dict[str, Any]:
 
 
 def attach_research_links(df: pd.DataFrame, symbol_col: str = "symbol") -> pd.DataFrame:
-    """Attach Screener, TradingView Chart, and NSE Official hyperlink columns."""
+    """Attach Screener, GoCharting Chart, and NSE Official hyperlink columns."""
     if df.empty or symbol_col not in df.columns:
         return df
     out = df.copy()
@@ -60,7 +65,7 @@ def attach_research_links(df: pd.DataFrame, symbol_col: str = "symbol") -> pd.Da
     if "Screener" not in out.columns:
         out.insert(1, "Screener", syms.map(screener_url))
     if "Chart" not in out.columns:
-        out.insert(2, "Chart", syms.map(tradingview_url))
+        out.insert(2, "Chart", syms.map(gocharting_url))
     if "NSE" not in out.columns:
         out.insert(3, "NSE", syms.map(nse_quote_url))
     return out
@@ -343,6 +348,208 @@ def columns_for_view(fp_df: pd.DataFrame, view: str = "Overview") -> List[str]:
     return avail
 
 
+def compute_floor_pivots(ohlcv_df: pd.DataFrame, pivot_tf: str = "Weekly") -> List[Dict[str, Any]]:
+    """Compute stepped Standard Floor Pivot levels (P, R1..R3, S1..S3) per Weekly or Daily bucket."""
+    if ohlcv_df is None or len(ohlcv_df) < 2:
+        return []
+    df = ohlcv_df.copy()
+    if not isinstance(df.index, pd.DatetimeIndex):
+        df.index = pd.to_datetime(df.index)
+    df = df.sort_index()
+
+    if pivot_tf.lower().startswith("week"):
+        periods = df.index.to_period("W-FRI")
+    else:
+        periods = df.index.to_period("D")
+
+    df["_period"] = periods
+    grouped = (
+        df.groupby("_period", sort=True)
+        .agg(
+            start_dt=("Open", lambda s: s.index[0]),
+            end_dt=("Close", lambda s: s.index[-1]),
+            High=("High", "max"),
+            Low=("Low", "min"),
+            Close=("Close", "last"),
+        )
+        .reset_index()
+    )
+    if len(grouped) < 2:
+        return []
+
+    segments: List[Dict[str, Any]] = []
+    for i in range(1, len(grouped)):
+        prev = grouped.iloc[i - 1]
+        cur = grouped.iloc[i]
+        h = float(prev["High"])
+        l = float(prev["Low"])
+        c = float(prev["Close"])
+        rng = h - l
+        p = (h + l + c) / 3.0
+        r1 = 2.0 * p - l
+        s1 = 2.0 * p - h
+        r2 = p + rng
+        s2 = p - rng
+        r3 = h + 2.0 * (p - l)
+        s3 = l - 2.0 * (h - p)
+        segments.append(
+            {
+                "x0": cur["start_dt"],
+                "x1": cur["end_dt"],
+                "P": round(p, 2),
+                "R1": round(r1, 2),
+                "R2": round(r2, 2),
+                "R3": round(r3, 2),
+                "S1": round(s1, 2),
+                "S2": round(s2, 2),
+                "S3": round(s3, 2),
+            }
+        )
+    return segments
+
+
+def build_gocharting_pivot_figure(
+    symbol: str,
+    ohlcv_df: pd.DataFrame,
+    pivot_tf: str = "Weekly",
+    lookback_bars: int = 45,
+) -> go.Figure:
+    """Build a clean GoCharting-style chart with stepped Magenta Pivot (P), Amber R1-R3/S1-S3, and Volume."""
+    df = ohlcv_df.copy()
+    if not isinstance(df.index, pd.DatetimeIndex):
+        df.index = pd.to_datetime(df.index)
+    df = df.sort_index()
+    tail = df.tail(lookback_bars)
+
+    pivots = compute_floor_pivots(df, pivot_tf=pivot_tf)
+    min_x = tail.index[0]
+    vis_pivots = [seg for seg in pivots if seg["x1"] >= min_x]
+
+    last = tail.iloc[-1]
+    prev_c = float(tail["Close"].iloc[-2]) if len(tail) >= 2 else float(last["Open"])
+    chg = float(last["Close"]) - prev_c
+    chg_pct = (chg / prev_c * 100.0) if prev_c > 0 else 0.0
+    vol_val = float(last["Volume"])
+    vol_lbl = f"{vol_val / 1e5:.2f}L" if vol_val >= 1e5 else f"{vol_val:,.0f}"
+
+    fig = make_subplots(
+        rows=2,
+        cols=1,
+        shared_xaxes=True,
+        row_heights=[0.78, 0.22],
+        vertical_spacing=0.02,
+    )
+
+    fig.add_trace(
+        go.Candlestick(
+            x=tail.index,
+            open=tail["Open"],
+            high=tail["High"],
+            low=tail["Low"],
+            close=tail["Close"],
+            name=symbol,
+            increasing_line_color="#089981",
+            increasing_fillcolor="#089981",
+            decreasing_line_color="#f23645",
+            decreasing_fillcolor="#f23645",
+        ),
+        row=1,
+        col=1,
+    )
+
+    bar_colors = [
+        "rgba(8, 153, 129, 0.40)" if float(c) >= float(o) else "rgba(242, 54, 69, 0.40)"
+        for o, c in zip(tail["Open"], tail["Close"])
+    ]
+    fig.add_trace(
+        go.Bar(x=tail.index, y=tail["Volume"], name="Volume", marker_color=bar_colors),
+        row=2,
+        col=1,
+    )
+
+    # Stepped horizontal Pivot (Magenta) and Support/Resistance (Amber) lines
+    for seg in vis_pivots:
+        x0 = max(seg["x0"], min_x)
+        x1 = seg["x1"]
+        # Central Pivot P in bold magenta
+        fig.add_shape(
+            type="line",
+            x0=x0,
+            x1=x1,
+            y0=seg["P"],
+            y1=seg["P"],
+            line=dict(color="#e600e6", width=2.2),
+            row=1,
+            col=1,
+        )
+        for lvl in ("R1", "R2", "R3", "S1", "S2", "S3"):
+            val = seg[lvl]
+            fig.add_shape(
+                type="line",
+                x0=x0,
+                x1=x1,
+                y0=val,
+                y1=val,
+                line=dict(color="#d97706", width=1.1),
+                row=1,
+                col=1,
+            )
+            fig.add_annotation(
+                x=x0,
+                y=val,
+                text=lvl,
+                showarrow=False,
+                xanchor="left",
+                yanchor="bottom",
+                font=dict(size=9, color="#b45309"),
+                row=1,
+                col=1,
+            )
+
+    # Current close dotted green reference line + right-axis price callouts
+    cur_c = float(last["Close"])
+    fig.add_hline(y=cur_c, line_dash="dot", line_color="#089981", line_width=1.2, row=1, col=1)
+    if vis_pivots:
+        cur_p = vis_pivots[-1]
+        for lbl, val, bg in (
+            (f"{cur_c:.2f}", cur_c, "#089981"),
+            (f"P {cur_p['P']:.2f}", cur_p["P"], "#d946ef"),
+            (f"R1 {cur_p['R1']:.2f}", cur_p["R1"], "#d97706"),
+            (f"S1 {cur_p['S1']:.2f}", cur_p["S1"], "#b45309"),
+        ):
+            fig.add_annotation(
+                x=1.0,
+                xref="x domain",
+                y=val,
+                text=lbl,
+                showarrow=False,
+                xanchor="left",
+                font=dict(size=10, color="#ffffff"),
+                bgcolor=bg,
+                borderpad=2,
+                row=1,
+                col=1,
+            )
+
+    title_txt = (
+        f"<b>{symbol}</b> ({pivot_tf} Floor Pivots) &nbsp; "
+        f"O:{float(last['Open']):.2f} H:{float(last['High']):.2f} L:{float(last['Low']):.2f} C:{cur_c:.2f} "
+        f"V:{vol_lbl} ({chg:+.2f}, {chg_pct:+.2f}%)"
+    )
+    fig.update_layout(
+        title=dict(text=title_txt, font=dict(size=12, color="#0f172b"), x=0.01),
+        height=440,
+        margin=dict(l=12, r=72, t=40, b=14),
+        plot_bgcolor="#ffffff",
+        paper_bgcolor="#ffffff",
+        xaxis_rangeslider_visible=False,
+        showlegend=False,
+    )
+    fig.update_xaxes(showgrid=True, gridcolor="#f1f5f9")
+    fig.update_yaxes(side="right", showgrid=True, gridcolor="#f1f5f9")
+    return fig
+
+
 def render_quick_research_card(
     fp_row: Dict[str, Any],
     decision_row: Optional[Dict[str, Any]] = None,
@@ -369,6 +576,7 @@ def render_quick_research_card(
 
     go_url = greyoak_stock_url(sym)
     sc_url = screener_url(sym)
+    gc_url = gocharting_url(sym)
     tv_url = tradingview_url(sym)
     ns_url = nse_quote_url(sym)
 
@@ -377,14 +585,14 @@ def render_quick_research_card(
         <div class="go-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <div>
-              <a href="{sc_url}" target="_blank" style="font-size:1.25rem; font-weight:700; text-decoration:none; color:inherit;">{sym} ↗</a>
+              <a href="{gc_url}" target="_blank" style="font-size:1.25rem; font-weight:700; text-decoration:none; color:inherit;">{sym} ↗</a>
               <span class="go-pill go-pill-slate">{cap_tier}</span>
               <span class="go-pill go-pill-slate">{sector}</span>
               <span class="go-pill {tone}">{cls_val}</span>
+              <a href="{gc_url}" target="_blank" class="go-brand-tag" style="text-decoration:none;">GoCharting ↗</a>
               <a href="{sc_url}" target="_blank" class="go-brand-tag" style="text-decoration:none;">Screener ↗</a>
-              <a href="{tv_url}" target="_blank" class="go-brand-tag" style="text-decoration:none;">TradingView ↗</a>
               <a href="{ns_url}" target="_blank" class="go-brand-tag" style="text-decoration:none;">NSE Official ↗</a>
-              <a href="{go_url}" target="_blank" class="go-brand-tag" style="text-decoration:none;">GreyOak ↗</a>
+              <a href="{tv_url}" target="_blank" class="go-brand-tag" style="text-decoration:none;">TradingView ↗</a>
             </div>
             <div class="go-mono" style="font-size:1.1rem; font-weight:600;">
               {px_s} &nbsp;|&nbsp; 1D {r1_s} &nbsp;|&nbsp; RVOL {vr_s} &nbsp;|&nbsp; Deliv {del_s} &nbsp;|&nbsp; 200DMA {dma_s}
@@ -398,29 +606,40 @@ def render_quick_research_card(
     c_left, c_right = st.columns([3, 2])
     with c_left:
         if daily_df is not None and not daily_df.empty:
-            fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.68, 0.32], vertical_spacing=0.04)
-            tail = daily_df.tail(35)
-            fig.add_trace(
-                go.Candlestick(
-                    x=tail.index,
-                    open=tail["Open"],
-                    high=tail["High"],
-                    low=tail["Low"],
-                    close=tail["Close"],
-                    name=sym,
-                    increasing_line_color="#00bb7f",
-                    decreasing_line_color="#e40014",
-                ),
-                row=1,
-                col=1,
-            )
-            fig.add_trace(
-                go.Bar(x=tail.index, y=tail["Volume"], name="Volume", marker_color="#54a2ff"),
-                row=2,
-                col=1,
-            )
-            fig.update_layout(height=360, margin=dict(l=10, r=10, t=24, b=10), xaxis_rangeslider_visible=False, showlegend=False)
-            st.plotly_chart(fig, width="stretch")
+            chart_tabs = st.tabs(["35D Candlestick & Volume (Existing)", "📊 GoCharting-Style Pivot & S/R Chart"])
+            with chart_tabs[0]:
+                fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.68, 0.32], vertical_spacing=0.04)
+                tail = daily_df.tail(35)
+                fig.add_trace(
+                    go.Candlestick(
+                        x=tail.index,
+                        open=tail["Open"],
+                        high=tail["High"],
+                        low=tail["Low"],
+                        close=tail["Close"],
+                        name=sym,
+                        increasing_line_color="#00bb7f",
+                        decreasing_line_color="#e40014",
+                    ),
+                    row=1,
+                    col=1,
+                )
+                fig.add_trace(
+                    go.Bar(x=tail.index, y=tail["Volume"], name="Volume", marker_color="#54a2ff"),
+                    row=2,
+                    col=1,
+                )
+                fig.update_layout(height=360, margin=dict(l=10, r=10, t=24, b=10), xaxis_rangeslider_visible=False, showlegend=False)
+                st.plotly_chart(fig, width="stretch")
+            with chart_tabs[1]:
+                piv_tf = st.radio(
+                    "Pivot Timeframe",
+                    ["Weekly", "Daily"],
+                    horizontal=True,
+                    key=f"gochart_piv_tf_{sym}",
+                )
+                piv_fig = build_gocharting_pivot_figure(sym, daily_df, pivot_tf=piv_tf, lookback_bars=45)
+                st.plotly_chart(piv_fig, width="stretch")
 
     with c_right:
         st.markdown("**Earliest-Signal Chronology**")

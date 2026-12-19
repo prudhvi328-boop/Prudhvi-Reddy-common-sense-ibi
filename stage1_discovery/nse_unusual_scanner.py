@@ -39,6 +39,10 @@ def tradingview_url(symbol: str) -> str:
     return f"https://www.tradingview.com/chart/?symbol={quote('NSE:' + symbol.strip().upper(), safe='')}"
 
 
+def gocharting_url(symbol: str) -> str:
+    return f"https://gocharting.com/terminal?ticker={quote('NSE:' + symbol.strip().upper(), safe=':')}"
+
+
 def nse_quote_url(symbol: str) -> str:
     return f"https://www.nseindia.com/get-quotes/equity?symbol={quote(symbol.strip().upper(), safe='')}"
 
@@ -64,6 +68,11 @@ class NSEUnusualItem:
     is_quality_eligible: bool
     exclusion_reason: str = ""
     source: str = "NSE Official Bhavcopy (S1)"
+    gocharting_url: str = ""
+
+    def __post_init__(self) -> None:
+        if not self.gocharting_url:
+            self.gocharting_url = gocharting_url(self.symbol)
 
 
 def parse_bhavcopy_eq_rows(csv_text: str, trade_date_iso: str) -> Dict[str, dict]:
