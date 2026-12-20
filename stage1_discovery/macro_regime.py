@@ -86,6 +86,52 @@ class MacroRegimeAssessment:
         "and it materially outperforms both its sector and the broad market with credible participation."
     )
     data_limitations: List[str] = field(default_factory=list)
+    market_session_state: str = ""
+    data_as_of: str = ""
+    generated_at: str = ""
+
+
+def detect_market_session_state(
+    latest_nse_trade_date: str = "",
+    now_ist: Optional[datetime] = None,
+) -> tuple[str, str]:
+    """Derive explicit trading session state from IST calendar + latest completed exchange date.
+
+    Returns `(market_session_state, normalized_session_type)`:
+      - Weekends (Sat/Sun) -> `("WEEKEND", "weekend")`
+      - Weekday before 09:15 IST -> `("PRE_OPEN", "pre_open")`
+      - Weekday >= 15:30 IST -> `("POST_CLOSE", "post_close")`
+      - Weekday 09:15-15:30 IST when latest_nse_trade_date indicates holiday/closed -> `("CLOSED", "closed")`, else `("INTRADAY", "intraday")`
+    """
+    dt = now_ist or datetime.now(IST)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=IST)
+    else:
+        dt = dt.astimezone(IST)
+
+    if dt.weekday() >= 5:
+        return "WEEKEND", "weekend"
+
+    hhmm = dt.hour * 100 + dt.minute
+    if hhmm < 915:
+        return "PRE_OPEN", "pre_open"
+    if hhmm > 1530:
+        return "POST_CLOSE", "post_close"
+
+    # During 09:15-15:30 on Mon-Fri: check if latest exchange date matches today (weekday holiday guard)
+    today_iso = dt.strftime("%Y-%m-%d")
+    if latest_nse_trade_date and len(latest_nse_trade_date) >= 10:
+        td = latest_nse_trade_date[:10]
+        # Before EOD update finishes, latest_nse_trade_date may be prior trading day while live intraday is open;
+        # only mark CLOSED if an explicit holiday flag isn't overridden or if it's > 3 calendar days old (e.g., long holiday shutdown).
+        try:
+            gap_days = (dt.date() - datetime.strptime(td, "%Y-%m-%d").date()).days
+            if gap_days >= 4:
+                return "CLOSED", "closed"
+        except ValueError:
+            pass
+    _ = today_iso
+    return "INTRADAY", "intraday"
 
 
 def _pct_change(series: pd.Series, bars: int) -> Optional[float]:
@@ -154,7 +200,7 @@ def assess_macro_regime(
     flows: Optional[dict] = None,
     global_indices: Optional[Dict[str, pd.DataFrame]] = None,
     market_context: Optional[dict] = None,
-    session_type: str = "post_close",
+    session_type: Optional[str] = None,
     cfg: Settings = settings,
 ) -> MacroRegimeAssessment:
     """
@@ -163,7 +209,8 @@ def assess_macro_regime(
     """
     fl = flows or {}
     ctx = dict(market_context or {})
-    now_ist = datetime.now(IST).strftime("%Y-%m-%d %H:%M IST")
+    now_dt = datetime.now(IST)
+    now_ist = now_dt.strftime("%Y-%m-%d %H:%M IST")
 
     nifty_df = indices.get("NIFTY 50", pd.DataFrame())
     latest_date = ctx.get("latest_nse_trade_date") or ""
@@ -171,7 +218,20 @@ def assess_macro_regime(
         dt = nifty_df.index[-1]
         latest_date = dt.strftime("%Y-%m-%d") if hasattr(dt, "strftime") else str(dt)[:10]
     if not latest_date:
-        latest_date = datetime.now(IST).strftime("%Y-%m-%d")
+        # Roll back off weekend if no index dataframe was supplied
+        d_probe = now_dt.date()
+        while d_probe.weekday() >= 5:
+            d_probe -= timedelta(days=1)
+        latest_date = d_probe.strftime("%Y-%m-%d")
+
+    auto_state, auto_sess = detect_market_session_state(latest_nse_trade_date=latest_date, now_ist=now_dt)
+    if ctx.get("market_session_state"):
+        session_state = str(ctx["market_session_state"]).upper()
+    elif session_type:
+        session_state = str(session_type).upper()
+    else:
+        session_state = auto_state
+    effective_session_type = session_type or auto_sess
 
     nifty_vs_200dma: Optional[float] = None
     if not nifty_df.empty and len(nifty_df) >= 180:
@@ -338,7 +398,7 @@ def assess_macro_regime(
     return MacroRegimeAssessment(
         regime_label=regime_label,
         regime_gate_status=gate,
-        session_type=session_type,
+        session_type=effective_session_type,
         latest_nse_trade_date=latest_date,
         report_timestamp=now_ist,
         confidence=confidence,
@@ -361,4 +421,7 @@ def assess_macro_regime(
         gate_lift_conditions=gate_lift_conditions,
         nifty_vs_200dma_pct=nifty_vs_200dma,
         data_limitations=data_limitations,
+        market_session_state=session_state,
+        data_as_of=latest_date,
+        generated_at=now_ist,
     )

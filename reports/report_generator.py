@@ -59,6 +59,14 @@ class ReportGenerator:
                 "Signal_Classification": d.signal_classification,
                 "Candidate_Group": d.candidate_group,
                 "Source_Type": d.catalyst.source_type,
+                "Provenance_Tier": d.catalyst.provenance_tier,
+                "Materiality": d.catalyst.materiality,
+                "Procedural_Notice": d.catalyst.is_procedural_notice,
+                "Research_Stage": d.research_stage,
+                "Execution_Stance": d.execution_stance,
+                "Liquidity_Gate_OK": d.liquidity_gate_ok,
+                "Cap_Verified": d.catalyst.cap_verified,
+                "Claim_Summary": d.catalyst.claim_summary,
                 "Verification": d.catalyst.verification_status,
                 "Investigation_Status": d.investigation.investigation_status,
                 "Reaction status": d.catalyst.reaction_status.value,
@@ -569,14 +577,33 @@ class ReportGenerator:
     @staticmethod
     def save_briefing_json(b: DailyBriefing, path: Path = BRIEFING_JSON_PATH) -> Path:
         """Persist structured briefing metadata for the Streamlit dashboard."""
+        stage_buckets: Dict[str, List[str]] = {}
+        index_memberships_by_symbol: Dict[str, List[str]] = {}
+        for fp in b.footprints:
+            if getattr(fp, "index_memberships", None):
+                index_memberships_by_symbol[fp.symbol] = list(fp.index_memberships)
+        for d in b.decisions:
+            st = getattr(d, "research_stage", "CATALYST_EMERGING")
+            stage_buckets.setdefault(st, []).append(d.symbol)
+
+        data_as_of = b.macro_regime.data_as_of or b.macro_regime.latest_nse_trade_date
+        generated_at = b.macro_regime.generated_at or b.macro_regime.report_timestamp
+        session_state = b.macro_regime.market_session_state or str(b.macro_regime.session_type or "").upper()
+
         payload = {
             "briefing_date": b.briefing_date,
+            "data_as_of": data_as_of,
+            "generated_at": generated_at,
+            "market_session_state": session_state,
             "macro_regime": {
                 "regime_label": b.macro_regime.regime_label.value,
                 "regime_gate_status": b.macro_regime.regime_gate_status.value,
                 "session_type": b.macro_regime.session_type,
+                "market_session_state": session_state,
                 "latest_nse_trade_date": b.macro_regime.latest_nse_trade_date,
+                "data_as_of": data_as_of,
                 "report_timestamp": b.macro_regime.report_timestamp,
+                "generated_at": generated_at,
                 "confidence": b.macro_regime.confidence,
                 "india_vix_display": b.macro_regime.india_vix_display,
                 "vix_discrepancy": b.macro_regime.vix_discrepancy,
@@ -603,6 +630,8 @@ class ReportGenerator:
                 {**asdict(fp), "classification": fp.classification.value}
                 for fp in b.footprints
             ],
+            "stage_buckets": stage_buckets,
+            "index_memberships": index_memberships_by_symbol,
             "reassessed_hypotheses": [asdict(r) for r in b.reassessed_hypotheses],
             "follow_through": [asdict(f) for f in b.follow_through],
         }

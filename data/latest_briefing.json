@@ -1,11 +1,17 @@
 {
   "briefing_date": "2026-12-18",
+  "data_as_of": "2026-12-18",
+  "generated_at": "2026-12-21 00:29 IST",
+  "market_session_state": "PRE_OPEN",
   "macro_regime": {
     "regime_label": "SELECTIVE / MIXED",
     "regime_gate_status": "SELECTIVE",
-    "session_type": "intraday",
+    "session_type": "pre_open",
+    "market_session_state": "PRE_OPEN",
     "latest_nse_trade_date": "2026-12-18",
-    "report_timestamp": "2026-12-20 14:52 IST",
+    "data_as_of": "2026-12-18",
+    "report_timestamp": "2026-12-21 00:29 IST",
+    "generated_at": "2026-12-21 00:29 IST",
     "confidence": "High",
     "india_vix_display": "13.39",
     "vix_discrepancy": "",
@@ -3591,8 +3597,8 @@
   },
   "coverage": {
     "universe_name": "Configured Multi-Sector NSE Watchlist (78 symbols)",
-    "total_targeted": 92,
-    "total_scanned": 91,
+    "total_targeted": 90,
+    "total_scanned": 89,
     "excluded_count": 0,
     "is_full_universe_scan": false,
     "data_source": "Yahoo Finance (1Y OHLCV + Market Cap) + NSE Public Filings/Delivery",
@@ -3655,10 +3661,18 @@
       "consecutive_vol_rising": false,
       "supporting_evidence": [],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 51.9% is below MID tier threshold (55%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 394.90 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 394.90 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY BANK"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "ACC",
@@ -3715,14 +3729,21 @@
         "Delivery 56.1% >= 55% MID threshold (indirect indicator only)."
       ],
       "contradicting_evidence": [
-        "High-volume weakness: 1D -2.94% on 2.47x volume."
+        "High-volume weakness / distribution signature: 1D -2.94%, Vol 2.47x."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1066.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1066.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DISTRIBUTION",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "AEROFLEX",
       "cap_tier": "UNVERIFIED",
-      "sector_name": "NIFTY 50",
+      "sector_name": "UNMAPPED / NSE CASH",
       "classification": "CONFIRMED MOMENTUM",
       "evidence_quality": "Moderate",
       "latest_price": 501.15,
@@ -3750,9 +3771,9 @@
       "rs_nifty_1d": 5.14,
       "rs_nifty_5d": 7.51,
       "rs_nifty_10d": -0.98,
-      "rs_sector_1d": 5.14,
-      "rs_sector_5d": 7.51,
-      "rs_sector_10d": -0.98,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
       "support_20d": 452.75,
       "resistance_20d": 519.4,
       "fno_oi_buildup": "N/A (F&O OI unavailable)",
@@ -3772,16 +3793,22 @@
       "supporting_evidence": [
         "Volume 2.45x 20D avg (Turnover Rs 134.42 Cr vs avg Rs 52.71 Cr).",
         "Volume rose over 2-3 consecutive sessions.",
-        "5D Relative Strength vs NIFTY: +7.51%."
+        "5D Relative Strength vs NIFTY: +7.51%.",
+        "Constructive demand hypothesis: 2.45x volume, positive close (+5.41%), 3D 8.13%."
       ],
       "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 452.75 on rising volume, RS breakdown vs NIFTY/NIFTY 50, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 452.75 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DEMAND",
+      "cap_verified": false,
+      "index_memberships": [],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "AFFLE",
       "cap_tier": "MID",
       "sector_name": "NIFTY IT",
-      "classification": "INSUFFICIENT EVIDENCE",
+      "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "Low",
       "latest_price": 1444.9,
       "latest_date": "2026-12-18",
@@ -3820,25 +3847,31 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-09",
       "first_deal_date": "",
-      "first_news_date": "",
+      "first_news_date": "2026-12-20",
       "earliest_signal_date": "2026-12-09",
       "sessions_observed": 8,
       "move_since_first_signal_pct": -11.3,
-      "participation_preceded_news": null,
+      "participation_preceded_news": true,
       "dist_200dma_pct": -3.86,
       "consecutive_vol_rising": false,
       "supporting_evidence": [],
       "contradicting_evidence": [
-        "Delivery 45.2% is below MID tier threshold (55%).",
-        "No 2-3 session consecutive rising volume buildup."
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1415.00 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1415.00 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY IT"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "AMBUJACEM",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY INFRA",
-      "classification": "INSUFFICIENT EVIDENCE",
+      "classification": "DISTRIBUTION WARNING",
       "evidence_quality": "Low",
       "latest_price": 341.0,
       "latest_date": "2026-12-18",
@@ -3888,15 +3921,21 @@
         "Volume 1.68x 20D avg (Turnover Rs 143.11 Cr vs avg Rs 94.60 Cr)."
       ],
       "contradicting_evidence": [
-        "Delivery 49.1% is below LARGE tier threshold (50%).",
-        "No 2-3 session consecutive rising volume buildup."
+        "High-volume weakness / distribution signature: 1D -1.12%, Vol 1.68x."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 339.10 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 339.10 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DISTRIBUTION",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "ANSALAPI",
       "cap_tier": "SMALL",
-      "sector_name": "NIFTY 50",
+      "sector_name": "UNMAPPED / NSE CASH",
       "classification": "LATE DISCOVERY",
       "evidence_quality": "Low",
       "latest_price": 3.8,
@@ -3924,9 +3963,9 @@
       "rs_nifty_1d": 1.61,
       "rs_nifty_5d": 10.58,
       "rs_nifty_10d": 20.13,
-      "rs_sector_1d": 1.61,
-      "rs_sector_5d": 10.58,
-      "rs_sector_10d": 20.13,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
       "support_20d": 2.94,
       "resistance_20d": 3.8,
       "fno_oi_buildup": "N/A (F&O OI unavailable)",
@@ -3947,10 +3986,16 @@
         "5D Relative Strength vs NIFTY: +10.58%."
       ],
       "contradicting_evidence": [
+        "20D avg turnover Rs 0.01 Cr < SMALL gate (Rs 2.0 Cr).",
         "Substantial prior expansion already occurred (5D 9.83%, 10D 20.25%).",
         "Official daily delivery % unavailable in current feed."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 2.94 on rising volume, RS breakdown vs NIFTY/NIFTY 50, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 2.94 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": false
     },
     {
       "symbol": "APLAPOLLO",
@@ -4007,9 +4052,17 @@
         "5D Relative Strength vs NIFTY: +4.11%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1342.20 on rising volume, RS breakdown vs NIFTY/NIFTY METAL, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1342.20 on rising volume, RS breakdown vs NIFTY/NIFTY METAL, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY METAL"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "ARE&M",
@@ -4065,9 +4118,17 @@
         "Volume rose over 2-3 consecutive sessions."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 54.3% is below MID tier threshold (55%)."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 706.00 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 706.00 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY AUTO"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "AUROPHARMA",
@@ -4127,7 +4188,14 @@
         "Delivery 49.2% is below LARGE tier threshold (50%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1782.40 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1782.40 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY PHARMA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "AXISBANK",
@@ -4186,12 +4254,19 @@
         "Price is +8.8% above 200 DMA (> +6% extension limit).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1368.80 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1368.80 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY BANK"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "AZAD",
       "cap_tier": "UNVERIFIED",
-      "sector_name": "NIFTY 50",
+      "sector_name": "UNMAPPED / NSE CASH",
       "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "Low",
       "latest_price": 2719.9,
@@ -4219,9 +4294,9 @@
       "rs_nifty_1d": -0.32,
       "rs_nifty_5d": 1.23,
       "rs_nifty_10d": 4.39,
-      "rs_sector_1d": -0.32,
-      "rs_sector_5d": 1.23,
-      "rs_sector_10d": 4.39,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
       "support_20d": 2254.1,
       "resistance_20d": 2792.0,
       "fno_oi_buildup": "N/A (F&O OI unavailable)",
@@ -4241,8 +4316,15 @@
       "supporting_evidence": [
         "5D Relative Strength vs NIFTY: +1.23%."
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 2254.10 on rising volume, RS breakdown vs NIFTY/NIFTY 50, or negative catalyst contradiction."
+      "contradicting_evidence": [
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 2254.10 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": false,
+      "index_memberships": [],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "BAJAJ-AUTO",
@@ -4300,7 +4382,14 @@
       "contradicting_evidence": [
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 9967.00 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 9967.00 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY AUTO"
+      ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "BEL",
@@ -4359,7 +4448,14 @@
       "contradicting_evidence": [
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 395.80 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 395.80 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "BELRISE",
@@ -4419,7 +4515,14 @@
         "Delivery 41.8% is below MID tier threshold (55%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 231.50 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 231.50 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY AUTO"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "BLS",
@@ -4473,12 +4576,20 @@
       "consecutive_vol_rising": false,
       "supporting_evidence": [
         "Volume 5.59x 20D avg (Turnover Rs 780.36 Cr vs avg Rs 125.05 Cr).",
-        "5D Relative Strength vs NIFTY: +23.21%."
+        "5D Relative Strength vs NIFTY: +23.21%.",
+        "Intraday churn hypothesis: 5.59x volume with only 10.1% delivery (<25%)."
       ],
       "contradicting_evidence": [
         "Substantial prior expansion already occurred (5D 22.46%, 10D 24.43%)."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 214.05 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 214.05 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "CHURN",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY IT"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "CARTRADE",
@@ -4538,7 +4649,14 @@
         "Delivery 48.5% is below MID tier threshold (55%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 2470.00 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 2470.00 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY IT"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "CENTURYPLY",
@@ -4594,10 +4712,18 @@
         "5D Relative Strength vs NIFTY: +2.43%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 53.8% is below MID tier threshold (55%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 607.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 607.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "CIPLA",
@@ -4652,10 +4778,20 @@
       "supporting_evidence": [
         "Volume 2.44x 20D avg (Turnover Rs 737.31 Cr vs avg Rs 278.73 Cr).",
         "Delivery 55.1% >= 50% LARGE threshold (indirect indicator only).",
-        "5D Relative Strength vs NIFTY: +7.00%."
+        "5D Relative Strength vs NIFTY: +7.00%.",
+        "Constructive demand hypothesis: 2.44x volume, positive close (+4.54%), 3D 4.37%."
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1397.30 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction."
+      "contradicting_evidence": [
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1397.30 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DEMAND",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY PHARMA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "CONCOR",
@@ -4712,9 +4848,17 @@
         "5D Relative Strength vs NIFTY: +0.21%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 398.35 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 398.35 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "CREDITACC",
@@ -4768,10 +4912,18 @@
       "consecutive_vol_rising": false,
       "supporting_evidence": [],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 45.8% is below MID tier threshold (55%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 923.30 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 923.30 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY BANK"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "CRISIL",
@@ -4827,10 +4979,18 @@
         "5D Relative Strength vs NIFTY: +4.21%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 46.3% is below LARGE tier threshold (50%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 3815.20 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 3815.20 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY BANK"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "DATAPATTNS",
@@ -4890,7 +5050,14 @@
         "Delivery 20.2% is below MID tier threshold (55%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 4040.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 4040.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "DEEPINDS",
@@ -4946,9 +5113,16 @@
         "5D Relative Strength vs NIFTY: +1.99%."
       ],
       "contradicting_evidence": [
-        "High-volume weakness: 1D -2.34% on 1.81x volume."
+        "High-volume weakness / distribution signature: 1D -2.34%, Vol 1.81x."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 599.00 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 599.00 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DISTRIBUTION",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY ENERGY"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "DIVISLAB",
@@ -5008,7 +5182,14 @@
         "Price is +53.8% above 200 DMA (> +6% extension limit).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 11025.00 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 11025.00 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY PHARMA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "DRREDDY",
@@ -5064,13 +5245,22 @@
         "Delivery 50.9% >= 50% LARGE threshold (indirect indicator only).",
         "5D Relative Strength vs NIFTY: +2.06%."
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1348.20 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction."
+      "contradicting_evidence": [
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1348.20 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY PHARMA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "DSKULKARNI",
       "cap_tier": "UNVERIFIED",
-      "sector_name": "NIFTY 50",
+      "sector_name": "UNMAPPED / NSE CASH",
       "classification": "CONFIRMED MOMENTUM",
       "evidence_quality": "Moderate",
       "latest_price": 68.87,
@@ -5098,9 +5288,9 @@
       "rs_nifty_1d": 1.73,
       "rs_nifty_5d": 7.59,
       "rs_nifty_10d": 17.79,
-      "rs_sector_1d": 1.73,
-      "rs_sector_5d": 7.59,
-      "rs_sector_10d": 17.79,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
       "support_20d": 48.93,
       "resistance_20d": 68.87,
       "fno_oi_buildup": "N/A (F&O OI unavailable)",
@@ -5120,12 +5310,19 @@
       "supporting_evidence": [
         "Volume 11.27x 20D avg (Turnover Rs 0.56 Cr vs avg Rs 0.05 Cr).",
         "5D Relative Strength vs NIFTY: +7.59%.",
-        "Disclosed deal check: STATSOL RESEARCH LLP bought 2,801 @ Rs 68.87 (~Rs 0.02 Cr) and sold 72,222 @ Rs 68.87 (~Rs 0.50 Cr) (Two-sided activity with net sell tilt (-69,421 shares))"
+        "Disclosed deal check: STATSOL RESEARCH LLP bought 2,801 @ Rs 68.87 (~Rs 0.02 Cr) and sold 72,222 @ Rs 68.87 (~Rs 0.50 Cr) (Two-sided activity with net sell tilt (-69,421 shares))",
+        "Possible portfolio/block transfer hypothesis: 11.27x volume coinciding with disclosed deal without multi-day buildup."
       ],
       "contradicting_evidence": [
+        "20D avg turnover Rs 0.05 Cr < UNVERIFIED gate (Rs 3.0 Cr).",
         "Official daily delivery % unavailable in current feed."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 48.93 on rising volume, RS breakdown vs NIFTY/NIFTY 50, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 48.93 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "TRANSFER",
+      "cap_verified": false,
+      "index_memberships": [],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": false
     },
     {
       "symbol": "EIDPARRY",
@@ -5179,68 +5376,18 @@
       "consecutive_vol_rising": false,
       "supporting_evidence": [],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 45.1% is below MID tier threshold (55%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 633.15 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction."
-    },
-    {
-      "symbol": "EPL",
-      "cap_tier": "UNVERIFIED",
-      "sector_name": "NIFTY 50",
-      "classification": "PRE-CATALYST WATCH",
-      "evidence_quality": "High",
-      "latest_price": 214.25,
-      "latest_date": "2026-12-18",
-      "ret_1d_pct": 0.36,
-      "ret_3d_pct": 2.08,
-      "ret_5d_pct": -3.1,
-      "ret_10d_pct": -7.56,
-      "vol_ratio_1d": 8.48,
-      "vol_ratio_3d": 3.66,
-      "vol_ratio_5d": 2.85,
-      "vol_ratio_10d": 2.02,
-      "turnover_1d_cr": 136.25,
-      "avg_turnover_20d_cr": 16.85,
-      "participation_tier": "3x+",
-      "delivery_pct": 62.77,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-18",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 3.37,
-      "close_location_in_range": 0.21,
-      "gap_pct": 0.57,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": 0.09,
-      "rs_nifty_5d": -2.35,
-      "rs_nifty_10d": -7.68,
-      "rs_sector_1d": 0.09,
-      "rs_sector_5d": -2.35,
-      "rs_sector_10d": -7.68,
-      "support_20d": 208.1,
-      "resistance_20d": 239.8,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "2026-12-09",
-      "first_delivery_signal_date": "2026-12-18",
-      "first_rs_signal_date": "2026-12-11",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-19",
-      "earliest_signal_date": "2026-12-09",
-      "sessions_observed": 8,
-      "move_since_first_signal_pct": -3.78,
-      "participation_preceded_news": true,
-      "dist_200dma_pct": -5.83,
-      "consecutive_vol_rising": true,
-      "supporting_evidence": [
-        "Volume 8.48x 20D avg (Turnover Rs 136.25 Cr vs avg Rs 16.85 Cr).",
-        "Volume rose over 2-3 consecutive sessions.",
-        "Delivery 62.8% >= 55% UNVERIFIED threshold (indirect indicator only)."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 633.15 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY FMCG"
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 208.10 on rising volume, RS breakdown vs NIFTY/NIFTY 50, or negative catalyst contradiction."
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "EXIDEIND",
@@ -5299,7 +5446,14 @@
       "contradicting_evidence": [
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 366.65 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 366.65 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY AUTO"
+      ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "FACT",
@@ -5355,8 +5509,17 @@
         "Volume 3.67x 20D avg (Turnover Rs 97.26 Cr vs avg Rs 25.56 Cr).",
         "5D Relative Strength vs NIFTY: +5.47%."
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 739.10 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "contradicting_evidence": [
+        "Intraday churn hypothesis: 3.67x volume with only 12.1% delivery (<25%)."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 739.10 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "CHURN",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "FSL",
@@ -5416,7 +5579,14 @@
         "Delivery 41.3% is below MID tier threshold (55%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 272.00 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 272.00 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY IT"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "GILLETTE",
@@ -5473,9 +5643,143 @@
         "5D Relative Strength vs NIFTY: +2.38%."
       ],
       "contradicting_evidence": [
+        "20D avg turnover Rs 12.28 Cr < LARGE gate (Rs 15.0 Cr).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 7055.00 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 7055.00 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY FMCG"
+      ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": false
+    },
+    {
+      "symbol": "GMMPFAUDLR",
+      "cap_tier": "UNVERIFIED",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "PRE-CATALYST WATCH",
+      "evidence_quality": "Low",
+      "latest_price": 1598.6,
+      "latest_date": "2026-12-18",
+      "ret_1d_pct": -0.71,
+      "ret_3d_pct": -0.18,
+      "ret_5d_pct": 5.66,
+      "ret_10d_pct": 11.06,
+      "vol_ratio_1d": 0.76,
+      "vol_ratio_3d": 0.64,
+      "vol_ratio_5d": 1.02,
+      "vol_ratio_10d": 0.81,
+      "turnover_1d_cr": 54.6,
+      "avg_turnover_20d_cr": 65.48,
+      "participation_tier": "Normal",
+      "delivery_pct": 35.94,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "2026-12-18",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 2.69,
+      "close_location_in_range": 0.38,
+      "gap_pct": 0.16,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": -0.98,
+      "rs_nifty_5d": 6.41,
+      "rs_nifty_10d": 10.94,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 1138.0,
+      "resistance_20d": 1643.6,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "2026-12-07",
+      "first_delivery_signal_date": "",
+      "first_rs_signal_date": "2026-12-07",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-20",
+      "earliest_signal_date": "2026-12-07",
+      "sessions_observed": 10,
+      "move_since_first_signal_pct": 4.49,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": 53.74,
+      "consecutive_vol_rising": false,
+      "supporting_evidence": [
+        "5D Relative Strength vs NIFTY: +6.41%."
+      ],
+      "contradicting_evidence": [
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1138.00 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": false,
+      "index_memberships": [],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
+    },
+    {
+      "symbol": "GOKEX",
+      "cap_tier": "SMALL",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "LATE DISCOVERY",
+      "evidence_quality": "Low",
+      "latest_price": 933.75,
+      "latest_date": "2026-12-18",
+      "ret_1d_pct": -1.34,
+      "ret_3d_pct": 0.63,
+      "ret_5d_pct": 5.19,
+      "ret_10d_pct": 20.02,
+      "vol_ratio_1d": 0.37,
+      "vol_ratio_3d": 0.7,
+      "vol_ratio_5d": 1.77,
+      "vol_ratio_10d": 1.41,
+      "turnover_1d_cr": 55.96,
+      "avg_turnover_20d_cr": 140.88,
+      "participation_tier": "Normal",
+      "delivery_pct": 31.62,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "2026-12-18",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 23.08,
+      "close_location_in_range": 0.21,
+      "gap_pct": 0.06,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": -1.61,
+      "rs_nifty_5d": 5.94,
+      "rs_nifty_10d": 19.9,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 726.0,
+      "resistance_20d": 985.0,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "2026-12-08",
+      "first_delivery_signal_date": "",
+      "first_rs_signal_date": "2026-12-08",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-20",
+      "earliest_signal_date": "2026-12-08",
+      "sessions_observed": 9,
+      "move_since_first_signal_pct": 14.77,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": 27.4,
+      "consecutive_vol_rising": false,
+      "supporting_evidence": [
+        "5D Relative Strength vs NIFTY: +5.94%."
+      ],
+      "contradicting_evidence": [
+        "Substantial prior expansion already occurred (5D 5.19%, 10D 20.02%)."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 726.00 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "GPTINFRA",
@@ -5532,9 +5836,17 @@
         "Delivery 65.3% >= 60% SMALL threshold (indirect indicator only)."
       ],
       "contradicting_evidence": [
-        "High-volume weakness: 1D -3.10% on 3.72x volume."
+        "20D avg turnover Rs 0.72 Cr < SMALL gate (Rs 2.0 Cr).",
+        "High-volume weakness / distribution signature: 1D -3.1%, Vol 3.72x."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 107.60 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 107.60 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DISTRIBUTION",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": false
     },
     {
       "symbol": "GREAVESCOT",
@@ -5594,7 +5906,14 @@
         "Delivery 31.0% is below SMALL tier threshold (60%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 258.20 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 258.20 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY AUTO"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "HAL",
@@ -5654,7 +5973,14 @@
         "Delivery 45.2% is below LARGE tier threshold (50%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 4742.40 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 4742.40 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "HCLTECH",
@@ -5713,13 +6039,20 @@
         "Price is +11.5% above 200 DMA (> +6% extension limit).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1317.50 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1317.50 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY IT"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "HDFCBANK",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY BANK",
-      "classification": "INSUFFICIENT EVIDENCE",
+      "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "Moderate",
       "latest_price": 876.45,
       "latest_date": "2026-12-18",
@@ -5758,11 +6091,11 @@
       "first_delivery_signal_date": "2026-12-18",
       "first_rs_signal_date": "2026-12-16",
       "first_deal_date": "",
-      "first_news_date": "",
+      "first_news_date": "2026-12-20",
       "earliest_signal_date": "2026-12-16",
       "sessions_observed": 3,
       "move_since_first_signal_pct": -0.29,
-      "participation_preceded_news": null,
+      "participation_preceded_news": true,
       "dist_200dma_pct": 13.31,
       "consecutive_vol_rising": false,
       "supporting_evidence": [
@@ -5770,10 +6103,16 @@
         "5D Relative Strength vs NIFTY: +1.76%."
       ],
       "contradicting_evidence": [
-        "Price is +13.3% above 200 DMA (> +6% extension limit).",
-        "No 2-3 session consecutive rising volume buildup."
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 814.05 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 814.05 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY BANK"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "HNDFDS",
@@ -5827,17 +6166,25 @@
       "consecutive_vol_rising": false,
       "supporting_evidence": [],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 51.9% is below SMALL tier threshold (60%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 535.10 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 535.10 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY FMCG"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "HOMEFIRST",
       "cap_tier": "MID",
       "sector_name": "NIFTY BANK",
       "classification": "INSUFFICIENT EVIDENCE",
-      "evidence_quality": "Low",
+      "evidence_quality": "Moderate",
       "latest_price": 913.6,
       "latest_date": "2026-12-18",
       "ret_1d_pct": 1.49,
@@ -5883,18 +6230,27 @@
       "dist_200dma_pct": -17.33,
       "consecutive_vol_rising": false,
       "supporting_evidence": [
-        "Delivery 56.6% >= 55% MID threshold (indirect indicator only)."
+        "Delivery 56.6% >= 55% MID threshold (indirect indicator only).",
+        "Constructive demand hypothesis: 1.44x volume, positive close (+1.49%), 3D 0.81%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 888.25 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 888.25 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DEMAND",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY BANK"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "ICICIBANK",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY BANK",
-      "classification": "INSUFFICIENT EVIDENCE",
+      "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "Low",
       "latest_price": 1636.3,
       "latest_date": "2026-12-18",
@@ -5933,21 +6289,27 @@
       "first_delivery_signal_date": "2026-12-18",
       "first_rs_signal_date": "2026-12-17",
       "first_deal_date": "",
-      "first_news_date": "",
+      "first_news_date": "2026-12-20",
       "earliest_signal_date": "2026-12-17",
       "sessions_observed": 2,
       "move_since_first_signal_pct": -1.4,
-      "participation_preceded_news": null,
+      "participation_preceded_news": true,
       "dist_200dma_pct": 17.74,
       "consecutive_vol_rising": false,
       "supporting_evidence": [
         "Delivery 70.9% >= 50% LARGE threshold (indirect indicator only)."
       ],
       "contradicting_evidence": [
-        "Price is +17.7% above 200 DMA (> +6% extension limit).",
-        "No 2-3 session consecutive rising volume buildup."
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1584.90 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1584.90 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY BANK"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "INFY",
@@ -6003,14 +6365,22 @@
         "Delivery 50.1% >= 50% LARGE threshold (indirect indicator only)."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1081.70 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1081.70 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY IT"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "INTEGRIS",
       "cap_tier": "UNVERIFIED",
-      "sector_name": "NIFTY 50",
+      "sector_name": "UNMAPPED / NSE CASH",
       "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "Low",
       "latest_price": 485.85,
@@ -6038,8 +6408,8 @@
       "rs_nifty_1d": -0.48,
       "rs_nifty_5d": -2.77,
       "rs_nifty_10d": null,
-      "rs_sector_1d": -0.48,
-      "rs_sector_5d": -2.77,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
       "rs_sector_10d": null,
       "support_20d": 480.0,
       "resistance_20d": 526.8,
@@ -6059,13 +6429,18 @@
       "consecutive_vol_rising": false,
       "supporting_evidence": [],
       "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 480.00 on rising volume, RS breakdown vs NIFTY/NIFTY 50, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 480.00 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": false,
+      "index_memberships": [],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "ITC",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY FMCG",
-      "classification": "INSUFFICIENT EVIDENCE",
+      "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "High",
       "latest_price": 305.0,
       "latest_date": "2026-12-18",
@@ -6115,12 +6490,20 @@
         "Volume 1.34x 20D avg (Turnover Rs 696.26 Cr vs avg Rs 517.91 Cr).",
         "Volume rose over 2-3 consecutive sessions.",
         "Delivery 70.6% >= 50% LARGE threshold (indirect indicator only).",
-        "5D Relative Strength vs NIFTY: +0.59%."
+        "5D Relative Strength vs NIFTY: +0.59%.",
+        "Constructive demand hypothesis: 1.34x volume, positive close (+0.20%), 3D 1.97%."
       ],
       "contradicting_evidence": [
-        "Price is +6.2% above 200 DMA (> +6% extension limit)."
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 292.20 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 292.20 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DEMAND",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY FMCG"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "JSWSTEEL",
@@ -6179,7 +6562,14 @@
       "contradicting_evidence": [
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1283.50 on rising volume, RS breakdown vs NIFTY/NIFTY METAL, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1283.50 on rising volume, RS breakdown vs NIFTY/NIFTY METAL, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY METAL"
+      ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "KIRLOSENG",
@@ -6235,10 +6625,18 @@
         "5D Relative Strength vs NIFTY: +1.24%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 39.3% is below MID tier threshold (55%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1543.70 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1543.70 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "LCCPROJECT",
@@ -6294,10 +6692,18 @@
         "5D Relative Strength vs NIFTY: +0.07%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 44.4% is below SMALL tier threshold (60%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 116.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 116.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "LT",
@@ -6357,7 +6763,14 @@
         "Price is +9.5% above 200 DMA (> +6% extension limit).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 4080.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 4080.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "LTF",
@@ -6413,10 +6826,18 @@
         "5D Relative Strength vs NIFTY: +0.41%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 49.8% is below LARGE tier threshold (50%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 257.45 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 257.45 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY BANK"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "M&M",
@@ -6476,7 +6897,14 @@
         "Price is +9.1% above 200 DMA (> +6% extension limit).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 3337.30 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 3337.30 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY AUTO"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "MAHABANK",
@@ -6534,7 +6962,14 @@
         "Delivery 37.4% is below LARGE tier threshold (50%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 91.30 on rising volume, RS breakdown vs NIFTY/NIFTY PSU BANK, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 91.30 on rising volume, RS breakdown vs NIFTY/NIFTY PSU BANK, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY PSU BANK"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "MARUTI",
@@ -6592,12 +7027,19 @@
       "contradicting_evidence": [
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 13271.00 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 13271.00 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY AUTO"
+      ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "MATANGI",
       "cap_tier": "UNVERIFIED",
-      "sector_name": "NIFTY 50",
+      "sector_name": "UNMAPPED / NSE CASH",
       "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "Low",
       "latest_price": 146.26,
@@ -6625,8 +7067,8 @@
       "rs_nifty_1d": -5.27,
       "rs_nifty_5d": -13.79,
       "rs_nifty_10d": null,
-      "rs_sector_1d": -5.27,
-      "rs_sector_5d": -13.79,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
       "rs_sector_10d": null,
       "support_20d": 139.42,
       "resistance_20d": 195.65,
@@ -6648,7 +7090,12 @@
       "contradicting_evidence": [
         "Official daily delivery % unavailable in current feed."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 139.42 on rising volume, RS breakdown vs NIFTY/NIFTY 50, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 139.42 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": false,
+      "index_memberships": [],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "MGL",
@@ -6707,12 +7154,19 @@
       "contradicting_evidence": [
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1045.30 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1045.30 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY ENERGY"
+      ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "MILEGEARS",
       "cap_tier": "UNVERIFIED",
-      "sector_name": "NIFTY 50",
+      "sector_name": "UNMAPPED / NSE CASH",
       "classification": "INSUFFICIENT EVIDENCE",
       "evidence_quality": "Low",
       "latest_price": 0.0,
@@ -6763,66 +7217,17 @@
       "contradicting_evidence": [
         "Complete 1/3/5/10-session OHLCV history unavailable."
       ],
-      "invalidation_condition": "Obtain complete OHLCV and delivery history."
-    },
-    {
-      "symbol": "MOTHERSON",
-      "cap_tier": "UNVERIFIED",
-      "sector_name": "NIFTY 50",
-      "classification": "PRE-CATALYST WATCH",
-      "evidence_quality": "Low",
-      "latest_price": 166.17,
-      "latest_date": "2026-12-18",
-      "ret_1d_pct": -1.67,
-      "ret_3d_pct": -1.67,
-      "ret_5d_pct": -1.82,
-      "ret_10d_pct": 1.75,
-      "vol_ratio_1d": 0.78,
-      "vol_ratio_3d": 1.37,
-      "vol_ratio_5d": 1.47,
-      "vol_ratio_10d": 1.16,
-      "turnover_1d_cr": 301.42,
-      "avg_turnover_20d_cr": 387.09,
-      "participation_tier": "Normal",
-      "delivery_pct": 49.2,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-18",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 0.74,
-      "close_location_in_range": 0.11,
-      "gap_pct": 0.0,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": -1.94,
-      "rs_nifty_5d": -1.07,
-      "rs_nifty_10d": 1.63,
-      "rs_sector_1d": -1.94,
-      "rs_sector_5d": -1.07,
-      "rs_sector_10d": 1.63,
-      "support_20d": 160.96,
-      "resistance_20d": 174.98,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "2026-12-10",
-      "first_delivery_signal_date": "",
-      "first_rs_signal_date": "2026-12-07",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-19",
-      "earliest_signal_date": "2026-12-07",
-      "sessions_observed": 10,
-      "move_since_first_signal_pct": -0.5,
-      "participation_preceded_news": true,
-      "dist_200dma_pct": 13.09,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 160.96 on rising volume, RS breakdown vs NIFTY/NIFTY 50, or negative catalyst contradiction."
+      "invalidation_condition": "Obtain complete OHLCV and delivery history.",
+      "price_volume_hypothesis": "INSUFFICIENT",
+      "cap_verified": false,
+      "index_memberships": [],
+      "dma_structure_ok": null,
+      "liquidity_gate_ok": null
     },
     {
       "symbol": "NECCLTD",
       "cap_tier": "UNVERIFIED",
-      "sector_name": "NIFTY 50",
+      "sector_name": "UNMAPPED / NSE CASH",
       "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "Low",
       "latest_price": 25.6,
@@ -6850,9 +7255,9 @@
       "rs_nifty_1d": -4.28,
       "rs_nifty_5d": -0.29,
       "rs_nifty_10d": -10.36,
-      "rs_sector_1d": -4.28,
-      "rs_sector_5d": -0.29,
-      "rs_sector_10d": -10.36,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
       "support_20d": 22.61,
       "resistance_20d": 28.7,
       "fno_oi_buildup": "N/A (F&O OI unavailable)",
@@ -6873,9 +7278,15 @@
         "Disclosed deal check: RATHOD MANOJ CHHAGANLAL HUF bought 752,765 @ Rs 25.75 (~Rs 1.94 Cr) and sold 238,592 @ Rs 26.11 (~Rs 0.62 Cr) (Two-sided activity with net buy tilt (+514,173 shares); client identity caution applies); N E C C AUTOMOBILES PRIVATE LIMITED sold 1,150,000 @ Rs 25.79 (~Rs 2.97 Cr) (One-sided disclosed SELL (supply / exit risk))"
       ],
       "contradicting_evidence": [
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.",
         "Official daily delivery % unavailable in current feed."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 22.61 on rising volume, RS breakdown vs NIFTY/NIFTY 50, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 22.61 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": false,
+      "index_memberships": [],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "NTPC",
@@ -6932,9 +7343,17 @@
         "5D Relative Strength vs NIFTY: +2.12%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 312.35 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 312.35 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY ENERGY"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "ONIXSOLAR",
@@ -6993,7 +7412,14 @@
       "contradicting_evidence": [
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 239.50 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 239.50 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY ENERGY"
+      ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "PACEDIGITK",
@@ -7052,7 +7478,14 @@
         "Delivery 34.8% is below SMALL tier threshold (60%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 161.50 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 161.50 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY ENERGY"
+      ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "PARADEEP",
@@ -7108,8 +7541,18 @@
         "Volume 2.92x 20D avg (Turnover Rs 255.78 Cr vs avg Rs 82.92 Cr).",
         "5D Relative Strength vs NIFTY: +14.03%."
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 135.82 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "contradicting_evidence": [
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.",
+        "Intraday churn hypothesis: 2.92x volume with only 17.9% delivery (<25%)."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 135.82 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "CHURN",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "PATANJALI",
@@ -7154,7 +7597,7 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-07",
       "first_deal_date": "",
-      "first_news_date": "2026-12-19",
+      "first_news_date": "2026-12-20",
       "earliest_signal_date": "2026-12-07",
       "sessions_observed": 10,
       "move_since_first_signal_pct": -22.31,
@@ -7164,14 +7607,23 @@
       "supporting_evidence": [
         "Volume 1.47x 20D avg (Turnover Rs 422.01 Cr vs avg Rs 316.15 Cr)."
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 299.20 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction."
+      "contradicting_evidence": [
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 299.20 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY FMCG"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "POLICYBZR",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY BANK",
-      "classification": "EARLY ACCUMULATION",
+      "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "High",
       "latest_price": 1236.0,
       "latest_date": "2026-12-18",
@@ -7222,10 +7674,19 @@
         "Volume rose over 2-3 consecutive sessions.",
         "Delivery 52.0% >= 50% LARGE threshold (indirect indicator only).",
         "5D Relative Strength vs NIFTY: +1.10%.",
-        "Strict multi-session criteria met (LARGE): rising volume, controlled 3D +2.45% (<= +4%), delivery 52.0%, and <= +6% above 200 DMA; institutional identity remains unconfirmed."
+        "Constructive demand hypothesis: 1.88x volume, positive close (+2.49%), 3D 2.45%."
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 998.90 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction."
+      "contradicting_evidence": [
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 998.90 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DEMAND",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY BANK"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "POLYMED",
@@ -7270,11 +7731,11 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-07",
       "first_deal_date": "",
-      "first_news_date": "",
+      "first_news_date": "2026-12-20",
       "earliest_signal_date": "2026-12-07",
       "sessions_observed": 10,
       "move_since_first_signal_pct": 11.83,
-      "participation_preceded_news": null,
+      "participation_preceded_news": true,
       "dist_200dma_pct": 16.8,
       "consecutive_vol_rising": false,
       "supporting_evidence": [
@@ -7284,7 +7745,14 @@
       "contradicting_evidence": [
         "Substantial prior expansion already occurred (5D 18.42%, 10D 16.72%)."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1525.10 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1525.10 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY PHARMA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "POWERGRID",
@@ -7341,66 +7809,17 @@
         "5D Relative Strength vs NIFTY: +1.11%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 259.00 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction."
-    },
-    {
-      "symbol": "PROTEAN",
-      "cap_tier": "UNVERIFIED",
-      "sector_name": "NIFTY 50",
-      "classification": "CONFIRMED MOMENTUM",
-      "evidence_quality": "Moderate",
-      "latest_price": 738.25,
-      "latest_date": "2026-12-18",
-      "ret_1d_pct": 9.92,
-      "ret_3d_pct": 10.25,
-      "ret_5d_pct": 13.73,
-      "ret_10d_pct": 8.61,
-      "vol_ratio_1d": 6.06,
-      "vol_ratio_3d": 4.34,
-      "vol_ratio_5d": 2.98,
-      "vol_ratio_10d": 1.74,
-      "turnover_1d_cr": 190.79,
-      "avg_turnover_20d_cr": 29.13,
-      "participation_tier": "3x+",
-      "delivery_pct": 29.97,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-18",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 1.18,
-      "close_location_in_range": 0.93,
-      "gap_pct": 0.46,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": 9.65,
-      "rs_nifty_5d": 14.48,
-      "rs_nifty_10d": 8.49,
-      "rs_sector_1d": 9.65,
-      "rs_sector_5d": 14.48,
-      "rs_sector_10d": 8.49,
-      "support_20d": 636.2,
-      "resistance_20d": 743.7,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "2026-12-15",
-      "first_delivery_signal_date": "",
-      "first_rs_signal_date": "2026-12-15",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-19",
-      "earliest_signal_date": "2026-12-15",
-      "sessions_observed": 4,
-      "move_since_first_signal_pct": 10.25,
-      "participation_preceded_news": true,
-      "dist_200dma_pct": 24.82,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [
-        "Volume 6.06x 20D avg (Turnover Rs 190.79 Cr vs avg Rs 29.13 Cr).",
-        "5D Relative Strength vs NIFTY: +14.48%."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 259.00 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY ENERGY"
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 636.20 on rising volume, RS breakdown vs NIFTY/NIFTY 50, or negative catalyst contradiction."
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "PVRINOX",
@@ -7460,7 +7879,14 @@
         "Delivery 51.4% is below MID tier threshold (55%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1626.00 on rising volume, RS breakdown vs NIFTY/NIFTY MEDIA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1626.00 on rising volume, RS breakdown vs NIFTY/NIFTY MEDIA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY MEDIA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "RAMCOCEM",
@@ -7516,9 +7942,17 @@
         "Delivery 62.1% >= 55% MID threshold (indirect indicator only)."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 658.80 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 658.80 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "REFEX",
@@ -7572,10 +8006,18 @@
       "consecutive_vol_rising": false,
       "supporting_evidence": [],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 38.2% is below SMALL tier threshold (60%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 197.00 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 197.00 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY ENERGY"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "RELAXO",
@@ -7631,10 +8073,18 @@
         "5D Relative Strength vs NIFTY: +2.20%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 41.9% is below MID tier threshold (55%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 250.65 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 250.65 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY FMCG"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "RELIANCE",
@@ -7689,8 +8139,17 @@
       "supporting_evidence": [
         "Delivery 59.2% >= 50% LARGE threshold (indirect indicator only)."
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1227.30 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction."
+      "contradicting_evidence": [
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1227.30 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY ENERGY"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "RPPINFRA",
@@ -7746,9 +8205,17 @@
         "5D Relative Strength vs NIFTY: +4.68%."
       ],
       "contradicting_evidence": [
+        "20D avg turnover Rs 0.38 Cr < SMALL gate (Rs 2.0 Cr).",
         "Gap-up fade / weakening follow-through (gap +2.42%)."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 44.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 44.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": false
     },
     {
       "symbol": "RUBICON",
@@ -7808,7 +8275,14 @@
         "Delivery 44.6% is below SMALL tier threshold (60%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1655.00 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1655.00 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY PHARMA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "RVNL",
@@ -7862,15 +8336,23 @@
       "consecutive_vol_rising": false,
       "supporting_evidence": [],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 28.4% is below LARGE tier threshold (50%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 178.64 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 178.64 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "SAMBHV",
       "cap_tier": "UNVERIFIED",
-      "sector_name": "NIFTY 50",
+      "sector_name": "UNMAPPED / NSE CASH",
       "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "Moderate",
       "latest_price": 183.91,
@@ -7898,9 +8380,9 @@
       "rs_nifty_1d": -1.16,
       "rs_nifty_5d": 1.86,
       "rs_nifty_10d": 2.83,
-      "rs_sector_1d": -1.16,
-      "rs_sector_5d": 1.86,
-      "rs_sector_10d": 2.83,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
       "support_20d": 156.8,
       "resistance_20d": 188.98,
       "fno_oi_buildup": "N/A (F&O OI unavailable)",
@@ -7921,8 +8403,15 @@
         "5D Relative Strength vs NIFTY: +1.86%.",
         "Disclosed deal check: MAHINDRA  MANULIFE MUTUAL FUND SMALL CAP FUND bought 3,000,000 @ Rs 184.00 (~Rs 55.20 Cr) (One-sided disclosed BUY (verify long-only vs client nature)); ARCHANA GOYAL sold 3,000,000 @ Rs 184.00 (~Rs 55.20 Cr) (One-sided disclosed SELL (supply / exit risk))"
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 156.80 on rising volume, RS breakdown vs NIFTY/NIFTY 50, or negative catalyst contradiction."
+      "contradicting_evidence": [
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 156.80 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": false,
+      "index_memberships": [],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "SANSERA",
@@ -7981,13 +8470,20 @@
         "Price is +52.0% above 200 DMA (> +6% extension limit).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 4562.80 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 4562.80 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY AUTO"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "SBIN",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY PSU BANK",
-      "classification": "INSUFFICIENT EVIDENCE",
+      "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "Low",
       "latest_price": 1112.0,
       "latest_date": "2026-12-18",
@@ -8026,21 +8522,27 @@
       "first_delivery_signal_date": "2026-12-18",
       "first_rs_signal_date": "2026-12-18",
       "first_deal_date": "",
-      "first_news_date": "",
+      "first_news_date": "2026-12-20",
       "earliest_signal_date": "2026-12-16",
       "sessions_observed": 3,
       "move_since_first_signal_pct": 3.54,
-      "participation_preceded_news": null,
+      "participation_preceded_news": true,
       "dist_200dma_pct": 7.01,
       "consecutive_vol_rising": false,
       "supporting_evidence": [
         "Delivery 52.0% >= 50% LARGE threshold (indirect indicator only)."
       ],
       "contradicting_evidence": [
-        "Price is +7.0% above 200 DMA (> +6% extension limit).",
-        "No 2-3 session consecutive rising volume buildup."
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1070.70 on rising volume, RS breakdown vs NIFTY/NIFTY PSU BANK, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1070.70 on rising volume, RS breakdown vs NIFTY/NIFTY PSU BANK, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY PSU BANK"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "SCHAEFFLER",
@@ -8097,9 +8599,17 @@
         "5D Relative Strength vs NIFTY: +1.63%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 3557.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 3557.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "SICALLOG",
@@ -8155,9 +8665,18 @@
         "Delivery 68.5% >= 60% SMALL threshold (indirect indicator only)."
       ],
       "contradicting_evidence": [
+        "20D avg turnover Rs 0.31 Cr < SMALL gate (Rs 2.0 Cr).",
+        "Price structure below 50/200 DMA support zone.",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 68.25 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 68.25 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": false
     },
     {
       "symbol": "SIEMENS",
@@ -8216,7 +8735,14 @@
         "Delivery 31.5% is below LARGE tier threshold (50%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 3500.20 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 3500.20 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "SUNPHARMA",
@@ -8272,12 +8798,20 @@
         "Volume 3.46x 20D avg (Turnover Rs 1859.17 Cr vs avg Rs 485.21 Cr).",
         "Volume rose over 2-3 consecutive sessions.",
         "Delivery 58.9% >= 50% LARGE threshold (indirect indicator only).",
-        "5D Relative Strength vs NIFTY: +13.40%."
+        "5D Relative Strength vs NIFTY: +13.40%.",
+        "Constructive demand hypothesis: 3.46x volume, positive close (+4.62%), 3D 6.28%."
       ],
       "contradicting_evidence": [
         "Substantial prior expansion already occurred (5D 12.65%, 10D 15.94%)."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1851.50 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1851.50 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DEMAND",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY PHARMA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "SYNGENE",
@@ -8336,7 +8870,14 @@
       "contradicting_evidence": [
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 413.60 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 413.60 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY PHARMA"
+      ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "TATASTEEL",
@@ -8393,9 +8934,17 @@
         "5D Relative Strength vs NIFTY: +1.83%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 156.70 on rising volume, RS breakdown vs NIFTY/NIFTY METAL, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 156.70 on rising volume, RS breakdown vs NIFTY/NIFTY METAL, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY METAL"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "TCS",
@@ -8454,7 +9003,14 @@
         "Price is +8.0% above 200 DMA (> +6% extension limit).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 2317.00 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 2317.00 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY IT"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "TECHM",
@@ -8510,8 +9066,17 @@
         "Delivery 52.7% >= 50% LARGE threshold (indirect indicator only).",
         "5D Relative Strength vs NIFTY: +1.30%."
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 853.45 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction."
+      "contradicting_evidence": [
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 853.45 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY IT"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "TIMKEN",
@@ -8567,10 +9132,77 @@
         "5D Relative Strength vs NIFTY: +3.14%."
       ],
       "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
         "Delivery 53.6% is below MID tier threshold (55%).",
         "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 2936.60 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 2936.60 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY INFRA"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
+    },
+    {
+      "symbol": "TRAVELPLUS",
+      "cap_tier": "UNVERIFIED",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "PRE-CATALYST WATCH",
+      "evidence_quality": "Low",
+      "latest_price": 165.96,
+      "latest_date": "2026-12-18",
+      "ret_1d_pct": 5.02,
+      "ret_3d_pct": 12.58,
+      "ret_5d_pct": -1.85,
+      "ret_10d_pct": null,
+      "vol_ratio_1d": 0.21,
+      "vol_ratio_3d": 0.38,
+      "vol_ratio_5d": 0.32,
+      "vol_ratio_10d": null,
+      "turnover_1d_cr": 14.57,
+      "avg_turnover_20d_cr": 59.76,
+      "participation_tier": "Normal",
+      "delivery_pct": 35.93,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "2026-12-18",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 1.57,
+      "close_location_in_range": 0.71,
+      "gap_pct": -0.3,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": 4.75,
+      "rs_nifty_5d": -1.1,
+      "rs_nifty_10d": null,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 141.0,
+      "resistance_20d": 174.89,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "2026-12-11",
+      "first_delivery_signal_date": "",
+      "first_rs_signal_date": "2026-12-17",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-20",
+      "earliest_signal_date": "2026-12-11",
+      "sessions_observed": 6,
+      "move_since_first_signal_pct": -1.85,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": null,
+      "consecutive_vol_rising": false,
+      "supporting_evidence": [],
+      "contradicting_evidence": [],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 141.00 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": false,
+      "index_memberships": [],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "TRENT",
@@ -8626,14 +9258,23 @@
         "Volume 11.96x 20D avg (Turnover Rs 3552.80 Cr vs avg Rs 306.61 Cr).",
         "Delivery 89.4% >= 50% LARGE threshold (indirect indicator only)."
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 3104.50 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction."
+      "contradicting_evidence": [
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 3104.50 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY FMCG"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "UBL",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY FMCG",
-      "classification": "INSUFFICIENT EVIDENCE",
+      "classification": "DISTRIBUTION WARNING",
       "evidence_quality": "High",
       "latest_price": 1269.4,
       "latest_date": "2026-12-18",
@@ -8684,8 +9325,17 @@
         "Volume rose over 2-3 consecutive sessions.",
         "Delivery 69.1% >= 50% LARGE threshold (indirect indicator only)."
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1240.00 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction."
+      "contradicting_evidence": [
+        "High-volume weakness / distribution signature: 1D -1.64%, Vol 1.53x."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1240.00 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DISTRIBUTION",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY FMCG"
+      ],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "USHAMART",
@@ -8742,65 +9392,16 @@
         "Volume rose over 2-3 consecutive sessions."
       ],
       "contradicting_evidence": [
-        "High-volume weakness: 1D -4.71% on 2.82x volume."
+        "High-volume weakness / distribution signature: 1D -4.71%, Vol 2.82x."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 426.80 on rising volume, RS breakdown vs NIFTY/NIFTY METAL, or negative catalyst contradiction."
-    },
-    {
-      "symbol": "UTIAMC",
-      "cap_tier": "UNVERIFIED",
-      "sector_name": "NIFTY 50",
-      "classification": "PRE-CATALYST WATCH",
-      "evidence_quality": "Low",
-      "latest_price": 820.7,
-      "latest_date": "2026-12-18",
-      "ret_1d_pct": 0.95,
-      "ret_3d_pct": -0.07,
-      "ret_5d_pct": -2.01,
-      "ret_10d_pct": -3.11,
-      "vol_ratio_1d": 1.62,
-      "vol_ratio_3d": 0.99,
-      "vol_ratio_5d": 0.92,
-      "vol_ratio_10d": 0.91,
-      "turnover_1d_cr": 8.13,
-      "avg_turnover_20d_cr": 5.15,
-      "participation_tier": "1.5x+",
-      "delivery_pct": 48.05,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-18",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 0.89,
-      "close_location_in_range": 0.84,
-      "gap_pct": 0.0,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": 0.68,
-      "rs_nifty_5d": -1.26,
-      "rs_nifty_10d": -3.23,
-      "rs_sector_1d": 0.68,
-      "rs_sector_5d": -1.26,
-      "rs_sector_10d": -3.23,
-      "support_20d": 804.0,
-      "resistance_20d": 872.2,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "2026-12-18",
-      "first_delivery_signal_date": "",
-      "first_rs_signal_date": "",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-18",
-      "earliest_signal_date": "2026-12-18",
-      "sessions_observed": 1,
-      "move_since_first_signal_pct": -0.0,
-      "participation_preceded_news": false,
-      "dist_200dma_pct": -10.27,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [
-        "Volume 1.62x 20D avg (Turnover Rs 8.13 Cr vs avg Rs 5.15 Cr)."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 426.80 on rising volume, RS breakdown vs NIFTY/NIFTY METAL, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DISTRIBUTION",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY METAL"
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 804.00 on rising volume, RS breakdown vs NIFTY/NIFTY 50, or negative catalyst contradiction."
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
     },
     {
       "symbol": "WIPRO",
@@ -8854,67 +9455,819 @@
       "consecutive_vol_rising": false,
       "supporting_evidence": [],
       "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 181.00 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction."
-    },
-    {
-      "symbol": "ZEELEARN",
-      "cap_tier": "UNVERIFIED",
-      "sector_name": "NIFTY 50",
-      "classification": "PRE-CATALYST WATCH",
-      "evidence_quality": "High",
-      "latest_price": 5.8,
-      "latest_date": "2026-12-18",
-      "ret_1d_pct": 1.58,
-      "ret_3d_pct": 0.35,
-      "ret_5d_pct": 0.35,
-      "ret_10d_pct": -2.52,
-      "vol_ratio_1d": 1.77,
-      "vol_ratio_3d": 1.1,
-      "vol_ratio_5d": 0.94,
-      "vol_ratio_10d": 1.06,
-      "turnover_1d_cr": 0.16,
-      "avg_turnover_20d_cr": 0.09,
-      "participation_tier": "1.5x+",
-      "delivery_pct": 69.55,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-18",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 1.15,
-      "close_location_in_range": 0.39,
-      "gap_pct": 1.23,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": 1.31,
-      "rs_nifty_5d": 1.1,
-      "rs_nifty_10d": -2.64,
-      "rs_sector_1d": 1.31,
-      "rs_sector_5d": 1.1,
-      "rs_sector_10d": -2.64,
-      "support_20d": 5.61,
-      "resistance_20d": 6.3,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "2026-12-18",
-      "first_delivery_signal_date": "2026-12-18",
-      "first_rs_signal_date": "2026-12-09",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-19",
-      "earliest_signal_date": "2026-12-09",
-      "sessions_observed": 8,
-      "move_since_first_signal_pct": -2.19,
-      "participation_preceded_news": true,
-      "dist_200dma_pct": -11.91,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [
-        "Volume 1.77x 20D avg (Turnover Rs 0.16 Cr vs avg Rs 0.09 Cr).",
-        "Delivery 69.5% >= 55% UNVERIFIED threshold (indirect indicator only).",
-        "5D Relative Strength vs NIFTY: +1.10%."
+      "invalidation_condition": "Invalidated on close below 20D support Rs 181.00 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [
+        "NIFTY IT"
       ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 5.61 on rising volume, RS breakdown vs NIFTY/NIFTY 50, or negative catalyst contradiction."
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
     }
   ],
+  "stage_buckets": {
+    "CONFIRMED_MOMENTUM": [
+      "AEROFLEX",
+      "DSKULKARNI"
+    ],
+    "CATALYST_EMERGING": [
+      "PATANJALI",
+      "AFFLE",
+      "CIPLA",
+      "POLICYBZR",
+      "TRENT",
+      "ITC",
+      "FACT",
+      "SBIN",
+      "TECHM",
+      "HDFCBANK",
+      "DRREDDY",
+      "RELIANCE",
+      "WIPRO",
+      "ICICIBANK",
+      "PARADEEP",
+      "SAMBHV",
+      "NECCLTD"
+    ],
+    "PROCEDURAL_FILING": [
+      "GMMPFAUDLR",
+      "AZAD"
+    ],
+    "LATE_MOMENTUM": [
+      "SUNPHARMA",
+      "POLYMED",
+      "BLS",
+      "GOKEX",
+      "ANSALAPI"
+    ],
+    "DISTRIBUTION_CHURN": [
+      "AMBUJACEM",
+      "UBL",
+      "USHAMART",
+      "ACC",
+      "DEEPINDS",
+      "GPTINFRA"
+    ]
+  },
+  "index_memberships": {
+    "AADHARHFC": [
+      "NIFTY BANK"
+    ],
+    "ACC": [
+      "NIFTY INFRA"
+    ],
+    "AFFLE": [
+      "NIFTY IT"
+    ],
+    "AMBUJACEM": [
+      "NIFTY INFRA"
+    ],
+    "APLAPOLLO": [
+      "NIFTY METAL"
+    ],
+    "ARE&M": [
+      "NIFTY AUTO"
+    ],
+    "AUROPHARMA": [
+      "NIFTY PHARMA"
+    ],
+    "AXISBANK": [
+      "NIFTY BANK"
+    ],
+    "BAJAJ-AUTO": [
+      "NIFTY AUTO"
+    ],
+    "BEL": [
+      "NIFTY INFRA"
+    ],
+    "BELRISE": [
+      "NIFTY AUTO"
+    ],
+    "BLS": [
+      "NIFTY IT"
+    ],
+    "CARTRADE": [
+      "NIFTY IT"
+    ],
+    "CENTURYPLY": [
+      "NIFTY INFRA"
+    ],
+    "CIPLA": [
+      "NIFTY PHARMA"
+    ],
+    "CONCOR": [
+      "NIFTY INFRA"
+    ],
+    "CREDITACC": [
+      "NIFTY BANK"
+    ],
+    "CRISIL": [
+      "NIFTY BANK"
+    ],
+    "DATAPATTNS": [
+      "NIFTY INFRA"
+    ],
+    "DEEPINDS": [
+      "NIFTY ENERGY"
+    ],
+    "DIVISLAB": [
+      "NIFTY PHARMA"
+    ],
+    "DRREDDY": [
+      "NIFTY PHARMA"
+    ],
+    "EIDPARRY": [
+      "NIFTY FMCG"
+    ],
+    "EXIDEIND": [
+      "NIFTY AUTO"
+    ],
+    "FACT": [
+      "NIFTY INFRA"
+    ],
+    "FSL": [
+      "NIFTY IT"
+    ],
+    "GILLETTE": [
+      "NIFTY FMCG"
+    ],
+    "GPTINFRA": [
+      "NIFTY INFRA"
+    ],
+    "GREAVESCOT": [
+      "NIFTY AUTO"
+    ],
+    "HAL": [
+      "NIFTY INFRA"
+    ],
+    "HCLTECH": [
+      "NIFTY IT"
+    ],
+    "HDFCBANK": [
+      "NIFTY BANK"
+    ],
+    "HNDFDS": [
+      "NIFTY FMCG"
+    ],
+    "HOMEFIRST": [
+      "NIFTY BANK"
+    ],
+    "ICICIBANK": [
+      "NIFTY BANK"
+    ],
+    "INFY": [
+      "NIFTY IT"
+    ],
+    "ITC": [
+      "NIFTY FMCG"
+    ],
+    "JSWSTEEL": [
+      "NIFTY METAL"
+    ],
+    "KIRLOSENG": [
+      "NIFTY INFRA"
+    ],
+    "LCCPROJECT": [
+      "NIFTY INFRA"
+    ],
+    "LT": [
+      "NIFTY INFRA"
+    ],
+    "LTF": [
+      "NIFTY BANK"
+    ],
+    "M&M": [
+      "NIFTY AUTO"
+    ],
+    "MAHABANK": [
+      "NIFTY PSU BANK"
+    ],
+    "MARUTI": [
+      "NIFTY AUTO"
+    ],
+    "MGL": [
+      "NIFTY ENERGY"
+    ],
+    "NTPC": [
+      "NIFTY ENERGY"
+    ],
+    "ONIXSOLAR": [
+      "NIFTY ENERGY"
+    ],
+    "PACEDIGITK": [
+      "NIFTY ENERGY"
+    ],
+    "PARADEEP": [
+      "NIFTY INFRA"
+    ],
+    "PATANJALI": [
+      "NIFTY FMCG"
+    ],
+    "POLICYBZR": [
+      "NIFTY BANK"
+    ],
+    "POLYMED": [
+      "NIFTY PHARMA"
+    ],
+    "POWERGRID": [
+      "NIFTY ENERGY"
+    ],
+    "PVRINOX": [
+      "NIFTY MEDIA"
+    ],
+    "RAMCOCEM": [
+      "NIFTY INFRA"
+    ],
+    "REFEX": [
+      "NIFTY ENERGY"
+    ],
+    "RELAXO": [
+      "NIFTY FMCG"
+    ],
+    "RELIANCE": [
+      "NIFTY ENERGY"
+    ],
+    "RPPINFRA": [
+      "NIFTY INFRA"
+    ],
+    "RUBICON": [
+      "NIFTY PHARMA"
+    ],
+    "RVNL": [
+      "NIFTY INFRA"
+    ],
+    "SANSERA": [
+      "NIFTY AUTO"
+    ],
+    "SBIN": [
+      "NIFTY PSU BANK"
+    ],
+    "SCHAEFFLER": [
+      "NIFTY INFRA"
+    ],
+    "SICALLOG": [
+      "NIFTY INFRA"
+    ],
+    "SIEMENS": [
+      "NIFTY INFRA"
+    ],
+    "SUNPHARMA": [
+      "NIFTY PHARMA"
+    ],
+    "SYNGENE": [
+      "NIFTY PHARMA"
+    ],
+    "TATASTEEL": [
+      "NIFTY METAL"
+    ],
+    "TCS": [
+      "NIFTY IT"
+    ],
+    "TECHM": [
+      "NIFTY IT"
+    ],
+    "TIMKEN": [
+      "NIFTY INFRA"
+    ],
+    "TRENT": [
+      "NIFTY FMCG"
+    ],
+    "UBL": [
+      "NIFTY FMCG"
+    ],
+    "USHAMART": [
+      "NIFTY METAL"
+    ],
+    "WIPRO": [
+      "NIFTY IT"
+    ]
+  },
   "reassessed_hypotheses": [],
-  "follow_through": []
+  "follow_through": [
+    {
+      "symbol": "AEROFLEX",
+      "first_signal_date": "2026-12-10",
+      "original_classification": "CONFIRMED MOMENTUM",
+      "sessions_elapsed": 6,
+      "ret_1d_pct": -2.61,
+      "ret_3d_pct": -3.85,
+      "ret_5d_pct": -1.36,
+      "ret_10d_pct": null,
+      "mfe_pct": 5.39,
+      "mae_pct": -6.07,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 6 session(s) post-signal (+3.97% cumulative).",
+      "ret_2d_pct": -4.97
+    },
+    {
+      "symbol": "PATANJALI",
+      "first_signal_date": "2026-12-07",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 9,
+      "ret_1d_pct": -0.41,
+      "ret_3d_pct": -1.56,
+      "ret_5d_pct": -11.69,
+      "ret_10d_pct": null,
+      "mfe_pct": 0.46,
+      "mae_pct": -25.35,
+      "outcome_status": "REVERSED",
+      "note": "Observed 9 session(s) post-signal (-22.31% cumulative).",
+      "ret_2d_pct": -0.92
+    },
+    {
+      "symbol": "AFFLE",
+      "first_signal_date": "2026-12-09",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 7,
+      "ret_1d_pct": -2.37,
+      "ret_3d_pct": -8.0,
+      "ret_5d_pct": -10.68,
+      "ret_10d_pct": null,
+      "mfe_pct": 1.53,
+      "mae_pct": -13.14,
+      "outcome_status": "REVERSED",
+      "note": "Observed 7 session(s) post-signal (-11.30% cumulative).",
+      "ret_2d_pct": -4.36
+    },
+    {
+      "symbol": "GMMPFAUDLR",
+      "first_signal_date": "2026-12-07",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 9,
+      "ret_1d_pct": -2.36,
+      "ret_3d_pct": -3.86,
+      "ret_5d_pct": 2.69,
+      "ret_10d_pct": null,
+      "mfe_pct": 7.43,
+      "mae_pct": -5.22,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 9 session(s) post-signal (+4.49% cumulative).",
+      "ret_2d_pct": -0.61
+    },
+    {
+      "symbol": "AZAD",
+      "first_signal_date": "2026-12-09",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 7,
+      "ret_1d_pct": 0.37,
+      "ret_3d_pct": -0.7,
+      "ret_5d_pct": -2.01,
+      "ret_10d_pct": null,
+      "mfe_pct": 3.02,
+      "mae_pct": -2.4,
+      "outcome_status": "UNRESOLVED",
+      "note": "Observed 7 session(s) post-signal (+0.36% cumulative).",
+      "ret_2d_pct": -0.11
+    },
+    {
+      "symbol": "CIPLA",
+      "first_signal_date": "2026-12-10",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 6,
+      "ret_1d_pct": 0.27,
+      "ret_3d_pct": 2.08,
+      "ret_5d_pct": 1.91,
+      "ret_10d_pct": null,
+      "mfe_pct": 6.9,
+      "mae_pct": -0.62,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 6 session(s) post-signal (+6.53% cumulative).",
+      "ret_2d_pct": 1.11
+    },
+    {
+      "symbol": "POLICYBZR",
+      "first_signal_date": "2026-12-09",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 7,
+      "ret_1d_pct": -0.28,
+      "ret_3d_pct": 0.54,
+      "ret_5d_pct": 0.2,
+      "ret_10d_pct": null,
+      "mfe_pct": 3.12,
+      "mae_pct": -4.85,
+      "outcome_status": "UNRESOLVED",
+      "note": "Observed 7 session(s) post-signal (+0.49% cumulative).",
+      "ret_2d_pct": 0.14
+    },
+    {
+      "symbol": "TRENT",
+      "first_signal_date": "2026-12-15",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 3,
+      "ret_1d_pct": -1.53,
+      "ret_3d_pct": -0.26,
+      "ret_5d_pct": null,
+      "ret_10d_pct": null,
+      "mfe_pct": 2.56,
+      "mae_pct": -3.11,
+      "outcome_status": "UNRESOLVED",
+      "note": "Observed 3 session(s) post-signal (-0.26% cumulative).",
+      "ret_2d_pct": 0.52
+    },
+    {
+      "symbol": "ITC",
+      "first_signal_date": "2026-12-10",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 6,
+      "ret_1d_pct": 1.46,
+      "ret_3d_pct": -0.66,
+      "ret_5d_pct": 1.1,
+      "ret_10d_pct": null,
+      "mfe_pct": 1.83,
+      "mae_pct": -2.96,
+      "outcome_status": "UNRESOLVED",
+      "note": "Observed 6 session(s) post-signal (+1.30% cumulative).",
+      "ret_2d_pct": -0.17
+    },
+    {
+      "symbol": "FACT",
+      "first_signal_date": "2026-12-08",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 8,
+      "ret_1d_pct": -1.06,
+      "ret_3d_pct": -1.38,
+      "ret_5d_pct": 1.75,
+      "ret_10d_pct": null,
+      "mfe_pct": 5.34,
+      "mae_pct": -2.11,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 8 session(s) post-signal (+3.27% cumulative).",
+      "ret_2d_pct": -0.29
+    },
+    {
+      "symbol": "SBIN",
+      "first_signal_date": "2026-12-16",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 2,
+      "ret_1d_pct": 0.82,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
+      "ret_10d_pct": null,
+      "mfe_pct": 3.54,
+      "mae_pct": -0.31,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 2 session(s) post-signal (+3.54% cumulative).",
+      "ret_2d_pct": 3.54
+    },
+    {
+      "symbol": "TECHM",
+      "first_signal_date": "2026-12-07",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 9,
+      "ret_1d_pct": -0.48,
+      "ret_3d_pct": -1.58,
+      "ret_5d_pct": -1.46,
+      "ret_10d_pct": null,
+      "mfe_pct": 1.65,
+      "mae_pct": -4.78,
+      "outcome_status": "UNRESOLVED",
+      "note": "Observed 9 session(s) post-signal (-0.23% cumulative).",
+      "ret_2d_pct": -0.08
+    },
+    {
+      "symbol": "HDFCBANK",
+      "first_signal_date": "2026-12-16",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 2,
+      "ret_1d_pct": -0.17,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
+      "ret_10d_pct": null,
+      "mfe_pct": 0.44,
+      "mae_pct": -2.39,
+      "outcome_status": "UNRESOLVED",
+      "note": "Observed 2 session(s) post-signal (-0.29% cumulative).",
+      "ret_2d_pct": -0.29
+    },
+    {
+      "symbol": "DRREDDY",
+      "first_signal_date": "2026-12-07",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 9,
+      "ret_1d_pct": 0.68,
+      "ret_3d_pct": -1.39,
+      "ret_5d_pct": -4.48,
+      "ret_10d_pct": null,
+      "mfe_pct": 1.06,
+      "mae_pct": -5.82,
+      "outcome_status": "REVERSED",
+      "note": "Observed 9 session(s) post-signal (-3.57% cumulative).",
+      "ret_2d_pct": 0.49
+    },
+    {
+      "symbol": "RELIANCE",
+      "first_signal_date": "2026-12-18",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 0,
+      "ret_1d_pct": null,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
+      "ret_10d_pct": null,
+      "mfe_pct": null,
+      "mae_pct": null,
+      "outcome_status": "UNRESOLVED",
+      "note": "Same-session signal; forward 1/3/5/10-session return not yet elapsed.",
+      "ret_2d_pct": null
+    },
+    {
+      "symbol": "WIPRO",
+      "first_signal_date": "2026-12-07",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 9,
+      "ret_1d_pct": 0.73,
+      "ret_3d_pct": -0.43,
+      "ret_5d_pct": -2.34,
+      "ret_10d_pct": null,
+      "mfe_pct": 2.13,
+      "mae_pct": -8.55,
+      "outcome_status": "REVERSED",
+      "note": "Observed 9 session(s) post-signal (-7.02% cumulative).",
+      "ret_2d_pct": 1.69
+    },
+    {
+      "symbol": "ICICIBANK",
+      "first_signal_date": "2026-12-17",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 1,
+      "ret_1d_pct": -1.4,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
+      "ret_10d_pct": null,
+      "mfe_pct": 0.0,
+      "mae_pct": -1.4,
+      "outcome_status": "UNRESOLVED",
+      "note": "Observed 1 session(s) post-signal (-1.40% cumulative).",
+      "ret_2d_pct": null
+    },
+    {
+      "symbol": "PARADEEP",
+      "first_signal_date": "2026-12-07",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 9,
+      "ret_1d_pct": 0.06,
+      "ret_3d_pct": -0.75,
+      "ret_5d_pct": 6.1,
+      "ret_10d_pct": null,
+      "mfe_pct": 16.86,
+      "mae_pct": -2.79,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 9 session(s) post-signal (+11.66% cumulative).",
+      "ret_2d_pct": 0.56
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "first_signal_date": "2026-12-07",
+      "original_classification": "LATE DISCOVERY",
+      "sessions_elapsed": 9,
+      "ret_1d_pct": 0.26,
+      "ret_3d_pct": 0.16,
+      "ret_5d_pct": 3.97,
+      "ret_10d_pct": null,
+      "mfe_pct": 13.63,
+      "mae_pct": -0.52,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 9 session(s) post-signal (+13.36% cumulative).",
+      "ret_2d_pct": 1.15
+    },
+    {
+      "symbol": "POLYMED",
+      "first_signal_date": "2026-12-07",
+      "original_classification": "LATE DISCOVERY",
+      "sessions_elapsed": 9,
+      "ret_1d_pct": -2.61,
+      "ret_3d_pct": -5.78,
+      "ret_5d_pct": -1.85,
+      "ret_10d_pct": null,
+      "mfe_pct": 12.79,
+      "mae_pct": -7.02,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 9 session(s) post-signal (+11.83% cumulative).",
+      "ret_2d_pct": -3.04
+    },
+    {
+      "symbol": "DSKULKARNI",
+      "first_signal_date": "18-Dec-2026",
+      "original_classification": "CONFIRMED MOMENTUM",
+      "sessions_elapsed": 246,
+      "ret_1d_pct": 0.0,
+      "ret_3d_pct": 0.0,
+      "ret_5d_pct": 0.0,
+      "ret_10d_pct": 0.0,
+      "mfe_pct": 408.27,
+      "mae_pct": -36.53,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 246 session(s) post-signal (+408.27% cumulative).",
+      "ret_2d_pct": 0.0
+    },
+    {
+      "symbol": "SAMBHV",
+      "first_signal_date": "18-Dec-2026",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 245,
+      "ret_1d_pct": 2.15,
+      "ret_3d_pct": 5.09,
+      "ret_5d_pct": 6.34,
+      "ret_10d_pct": 6.4,
+      "mfe_pct": 106.17,
+      "mae_pct": -11.17,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 245 session(s) post-signal (+100.64% cumulative).",
+      "ret_2d_pct": 3.22
+    },
+    {
+      "symbol": "NECCLTD",
+      "first_signal_date": "18-Dec-2026",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 245,
+      "ret_1d_pct": 1.1,
+      "ret_3d_pct": 3.07,
+      "ret_5d_pct": 1.76,
+      "ret_10d_pct": 2.25,
+      "mfe_pct": 57.52,
+      "mae_pct": -42.1,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 245 session(s) post-signal (+40.50% cumulative).",
+      "ret_2d_pct": 0.55
+    },
+    {
+      "symbol": "BLS",
+      "first_signal_date": "2026-12-14",
+      "original_classification": "LATE DISCOVERY",
+      "sessions_elapsed": 4,
+      "ret_1d_pct": -1.84,
+      "ret_3d_pct": 16.63,
+      "ret_5d_pct": null,
+      "ret_10d_pct": null,
+      "mfe_pct": 22.67,
+      "mae_pct": -3.11,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 4 session(s) post-signal (+20.67% cumulative).",
+      "ret_2d_pct": 3.27
+    },
+    {
+      "symbol": "GOKEX",
+      "first_signal_date": "2026-12-08",
+      "original_classification": "LATE DISCOVERY",
+      "sessions_elapsed": 8,
+      "ret_1d_pct": 8.05,
+      "ret_3d_pct": 9.1,
+      "ret_5d_pct": 14.05,
+      "ret_10d_pct": null,
+      "mfe_pct": 21.07,
+      "mae_pct": -0.07,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 8 session(s) post-signal (+14.77% cumulative).",
+      "ret_2d_pct": 7.76
+    },
+    {
+      "symbol": "ANSALAPI",
+      "first_signal_date": "2026-12-07",
+      "original_classification": "LATE DISCOVERY",
+      "sessions_elapsed": 9,
+      "ret_1d_pct": 1.86,
+      "ret_3d_pct": 5.59,
+      "ret_5d_pct": 9.32,
+      "ret_10d_pct": null,
+      "mfe_pct": 18.01,
+      "mae_pct": 1.86,
+      "outcome_status": "PERSISTED",
+      "note": "Observed 9 session(s) post-signal (+18.01% cumulative).",
+      "ret_2d_pct": 3.73
+    },
+    {
+      "symbol": "AMBUJACEM",
+      "first_signal_date": "2026-12-08",
+      "original_classification": "DISTRIBUTION WARNING",
+      "sessions_elapsed": 8,
+      "ret_1d_pct": -1.74,
+      "ret_3d_pct": -1.94,
+      "ret_5d_pct": -3.99,
+      "ret_10d_pct": null,
+      "mfe_pct": -0.01,
+      "mae_pct": -9.19,
+      "outcome_status": "REVERSED",
+      "note": "Observed 8 session(s) post-signal (-8.68% cumulative).",
+      "ret_2d_pct": -2.57
+    },
+    {
+      "symbol": "UBL",
+      "first_signal_date": "2026-12-09",
+      "original_classification": "DISTRIBUTION WARNING",
+      "sessions_elapsed": 7,
+      "ret_1d_pct": 2.25,
+      "ret_3d_pct": 2.43,
+      "ret_5d_pct": 2.14,
+      "ret_10d_pct": null,
+      "mfe_pct": 3.49,
+      "mae_pct": -1.15,
+      "outcome_status": "UNRESOLVED",
+      "note": "Observed 7 session(s) post-signal (-0.32% cumulative).",
+      "ret_2d_pct": 2.44
+    },
+    {
+      "symbol": "USHAMART",
+      "first_signal_date": "2026-12-11",
+      "original_classification": "DISTRIBUTION WARNING",
+      "sessions_elapsed": 5,
+      "ret_1d_pct": -0.76,
+      "ret_3d_pct": 1.77,
+      "ret_5d_pct": -1.33,
+      "ret_10d_pct": null,
+      "mfe_pct": 4.77,
+      "mae_pct": -2.78,
+      "outcome_status": "UNRESOLVED",
+      "note": "Observed 5 session(s) post-signal (-1.33% cumulative).",
+      "ret_2d_pct": -2.37
+    },
+    {
+      "symbol": "ACC",
+      "first_signal_date": "2026-12-08",
+      "original_classification": "DISTRIBUTION WARNING",
+      "sessions_elapsed": 8,
+      "ret_1d_pct": -1.44,
+      "ret_3d_pct": -1.15,
+      "ret_5d_pct": -3.83,
+      "ret_10d_pct": null,
+      "mfe_pct": 0.0,
+      "mae_pct": -11.14,
+      "outcome_status": "REVERSED",
+      "note": "Observed 8 session(s) post-signal (-10.19% cumulative).",
+      "ret_2d_pct": -2.01
+    },
+    {
+      "symbol": "DEEPINDS",
+      "first_signal_date": "2026-12-10",
+      "original_classification": "DISTRIBUTION WARNING",
+      "sessions_elapsed": 6,
+      "ret_1d_pct": -1.57,
+      "ret_3d_pct": -0.53,
+      "ret_5d_pct": 2.04,
+      "ret_10d_pct": null,
+      "mfe_pct": 6.05,
+      "mae_pct": -4.01,
+      "outcome_status": "UNRESOLVED",
+      "note": "Observed 6 session(s) post-signal (-0.35% cumulative).",
+      "ret_2d_pct": -2.56
+    },
+    {
+      "symbol": "GPTINFRA",
+      "first_signal_date": "2026-12-16",
+      "original_classification": "DISTRIBUTION WARNING",
+      "sessions_elapsed": 2,
+      "ret_1d_pct": -2.1,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
+      "ret_10d_pct": null,
+      "mfe_pct": 1.45,
+      "mae_pct": -5.48,
+      "outcome_status": "REVERSED",
+      "note": "Observed 2 session(s) post-signal (-5.13% cumulative).",
+      "ret_2d_pct": -5.13
+    },
+    {
+      "symbol": "INTEGRIS",
+      "first_signal_date": "2026-12-11",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 5,
+      "ret_1d_pct": 1.18,
+      "ret_3d_pct": -2.55,
+      "ret_5d_pct": -3.52,
+      "ret_10d_pct": null,
+      "mfe_pct": 4.46,
+      "mae_pct": -4.68,
+      "outcome_status": "REVERSED",
+      "note": "Observed 5 session(s) post-signal (-3.52% cumulative).",
+      "ret_2d_pct": -1.69
+    },
+    {
+      "symbol": "MATANGI",
+      "first_signal_date": "2026-12-08",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 8,
+      "ret_1d_pct": 5.0,
+      "ret_3d_pct": -5.23,
+      "ret_5d_pct": -14.47,
+      "ret_10d_pct": null,
+      "mfe_pct": 8.33,
+      "mae_pct": -22.8,
+      "outcome_status": "REVERSED",
+      "note": "Observed 8 session(s) post-signal (-19.01% cumulative).",
+      "ret_2d_pct": -0.25
+    },
+    {
+      "symbol": "TRAVELPLUS",
+      "first_signal_date": "2026-12-11",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 5,
+      "ret_1d_pct": -5.42,
+      "ret_3d_pct": -14.79,
+      "ret_5d_pct": -1.85,
+      "ret_10d_pct": null,
+      "mfe_pct": 0.83,
+      "mae_pct": -16.61,
+      "outcome_status": "UNRESOLVED",
+      "note": "Observed 5 session(s) post-signal (-1.85% cumulative).",
+      "ret_2d_pct": -12.82
+    }
+  ]
 }

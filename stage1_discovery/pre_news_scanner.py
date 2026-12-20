@@ -10,8 +10,8 @@ import pandas as pd
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
-DELIVERY_TIER_MIN = {"LARGE": 50.0, "MID": 55.0, "SMALL": 60.0, "UNVERIFIED": 55.0}
-RET_3D_MAX = {"LARGE": 4.0, "MID": 6.0, "SMALL": 12.0, "UNVERIFIED": 6.0}
+DELIVERY_TIER_MIN = {"LARGE": 50.0, "MID": 55.0, "SMALL": 60.0, "MICRO": 65.0, "UNVERIFIED": 55.0}
+RET_3D_MAX = {"LARGE": 4.0, "MID": 6.0, "SMALL": 12.0, "MICRO": 14.0, "UNVERIFIED": 6.0}
 
 
 @dataclass

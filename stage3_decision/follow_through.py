@@ -4,14 +4,17 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
-from config.settings import HYPOTHESES_PATH
+from config.settings import DISCOVERY_HISTORY_PATH, HYPOTHESES_PATH
 from stage1_discovery.accumulation_detector import AccumulationFootprint, SignalClassification
 from stage1_discovery.macro_regime import MacroRegimeAssessment, RegimeLabel
+
+IST = timezone(timedelta(hours=5, minutes=30))
 
 
 DEFAULT_RESTORATION_CRITERIA = [
@@ -68,6 +71,7 @@ class FollowThroughRecord:
     mae_pct: Optional[float]
     outcome_status: str  # "UNRESOLVED" | "PERSISTED" | "REVERSED" | "FALSE_POSITIVE"
     note: str
+    ret_2d_pct: Optional[float] = None
 
 
 def load_prior_hypotheses(path: Path = HYPOTHESES_PATH) -> List[PriorHypothesis]:
@@ -102,6 +106,142 @@ def save_prior_hypotheses(footprints: List[AccumulationFootprint], trade_date: s
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(records, indent=2), encoding="utf-8")
     return len(records)
+
+
+def append_discovery_history(
+    footprints: List[AccumulationFootprint],
+    decisions: Optional[List[Any]] = None,
+    trade_date: str = "",
+    run_id: Optional[str] = None,
+    path: Path = DISCOVERY_HISTORY_PATH,
+) -> int:
+    """Append immutable discovery snapshots (never overwriting history) to JSONL for T+1/2/3/5/10 & MFE/MAE rollups."""
+    rid = run_id or datetime.now(IST).strftime("%Y%m%d_%H%M%S")
+    recorded_at = datetime.now(IST).strftime("%Y-%m-%d %H:%M:%S IST")
+    dec_map: Dict[str, Any] = {
+        str(getattr(d, "symbol", "")).upper(): d
+        for d in (decisions or [])
+        if getattr(d, "symbol", "")
+    }
+    fp_map: Dict[str, AccumulationFootprint] = {fp.symbol.upper(): fp for fp in footprints}
+
+    rows: List[dict] = []
+    seen: set[str] = set()
+    for sym, d in dec_map.items():
+        seen.add(sym)
+        fp = fp_map.get(sym)
+        cat = getattr(d, "catalyst", None)
+        px = fp.latest_price if (fp and fp.latest_price > 0) else (getattr(getattr(d, "plan", None), "entry_trigger", None))
+        rows.append({
+            "run_id": rid,
+            "recorded_at": recorded_at,
+            "data_as_of": trade_date or (fp.latest_date if fp else ""),
+            "signal_date": (fp.earliest_signal_date if fp else "") or trade_date,
+            "symbol": sym,
+            "provenance_tier": getattr(cat, "provenance_tier", "R2_CHANNEL_LEAD") if cat else "R2_CHANNEL_LEAD",
+            "cap_tier": getattr(cat, "cap_tier", "UNVERIFIED") if cat else (fp.cap_tier if fp else "UNVERIFIED"),
+            "cap_verified": bool(getattr(cat, "cap_verified", False)) if cat else bool(getattr(fp, "cap_verified", False)),
+            "sector": fp.sector_name if fp else "UNMAPPED / NSE CASH",
+            "index_memberships": list(getattr(fp, "index_memberships", []) or []) if fp else [],
+            "research_stage": getattr(d, "research_stage", "CATALYST_EMERGING"),
+            "signal_classification": getattr(d, "signal_classification", ""),
+            "decision": getattr(d, "decision", "WAIT"),
+            "execution_stance": getattr(d, "execution_stance", "DEFER_WAIT"),
+            "entry_ref_price": px,
+            "vol_ratio_1d": fp.vol_ratio_1d if fp else None,
+            "delivery_pct": fp.delivery_pct if fp else None,
+            "is_procedural_notice": bool(getattr(cat, "is_procedural_notice", False)) if cat else False,
+        })
+
+    interesting = {
+        SignalClassification.EARLY_ACCUMULATION,
+        SignalClassification.POSSIBLE_ABSORPTION,
+        SignalClassification.PRE_CATALYST_WATCH,
+        SignalClassification.CONFIRMED_MOMENTUM,
+    }
+    for sym, fp in fp_map.items():
+        if sym in seen or fp.classification not in interesting:
+            continue
+        rows.append({
+            "run_id": rid,
+            "recorded_at": recorded_at,
+            "data_as_of": trade_date or fp.latest_date,
+            "signal_date": fp.earliest_signal_date or trade_date or fp.latest_date,
+            "symbol": sym,
+            "provenance_tier": "R3_FOOTPRINT_ONLY",
+            "cap_tier": fp.cap_tier,
+            "cap_verified": fp.cap_verified,
+            "sector": fp.sector_name,
+            "index_memberships": list(fp.index_memberships or []),
+            "research_stage": "EARLY_DISCOVERY" if fp.classification == SignalClassification.EARLY_ACCUMULATION else "DEVELOPING_ACCUMULATION",
+            "signal_classification": fp.classification.value,
+            "decision": "WATCH",
+            "execution_stance": "INVESTIGATE_EARLY",
+            "entry_ref_price": fp.latest_price if fp.latest_price > 0 else None,
+            "vol_ratio_1d": fp.vol_ratio_1d,
+            "delivery_pct": fp.delivery_pct,
+            "is_procedural_notice": False,
+        })
+
+    if not rows:
+        return 0
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8", newline="\n") as fh:
+        for r in rows:
+            fh.write(json.dumps(r, default=str) + "\n")
+    return len(rows)
+
+
+def load_discovery_history(path: Path = DISCOVERY_HISTORY_PATH, latest_per_symbol: bool = False) -> List[dict]:
+    """Load append-only JSONL discovery records."""
+    if not path.exists():
+        return []
+    out: List[dict] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        try:
+            obj = json.loads(s)
+            if isinstance(obj, dict) and obj.get("symbol"):
+                out.append(obj)
+        except Exception:
+            continue
+    if not latest_per_symbol:
+        return out
+    seen_last: Dict[str, dict] = {}
+    for item in out:
+        seen_last[str(item["symbol"]).upper()] = item
+    return list(seen_last.values())
+
+
+def evaluate_discovery_rollups(
+    history_records: List[dict],
+    daily_map: Dict[str, pd.DataFrame],
+) -> List[FollowThroughRecord]:
+    """Evaluate T+1/2/3/5/10 and MFE/MAE rollups from append-only discovery_history.jsonl records."""
+    earliest_by_sym: Dict[str, dict] = {}
+    for rec in history_records:
+        sym = str(rec.get("symbol", "")).upper()
+        sig_dt = str(rec.get("signal_date") or rec.get("data_as_of") or "")
+        if not sym or not sig_dt:
+            continue
+        prev = earliest_by_sym.get(sym)
+        if prev is None or sig_dt < str(prev.get("signal_date") or ""):
+            earliest_by_sym[sym] = rec
+
+    priors = [
+        PriorHypothesis(
+            symbol=sym,
+            signal_date=str(r.get("signal_date") or r.get("data_as_of") or ""),
+            original_classification=str(r.get("signal_classification") or r.get("research_stage") or ""),
+            original_evidence=f"{r.get('provenance_tier', '')} | {r.get('cap_tier', '')}",
+            sector_name=str(r.get("sector") or "UNMAPPED / NSE CASH"),
+            entry_ref_price=r.get("entry_ref_price"),
+        )
+        for sym, r in earliest_by_sym.items()
+    ]
+    return evaluate_follow_through(priors=priors, daily_map=daily_map)
 
 
 def reassess_prior_hypotheses(
@@ -243,7 +383,7 @@ def evaluate_follow_through(
                 return round(((float(sub["Close"].iloc[k]) / base_c) - 1.0) * 100.0, 2)
             return None
 
-        r1, r3, r5, r10 = _fwd(1), _fwd(3), _fwd(5), _fwd(10)
+        r1, r2, r3, r5, r10 = _fwd(1), _fwd(2), _fwd(3), _fwd(5), _fwd(10)
         if elapsed >= 1 and base_c > 0:
             max_h = float(sub["High"].iloc[1:].max())
             min_l = float(sub["Low"].iloc[1:].min())
@@ -272,6 +412,7 @@ def evaluate_follow_through(
                 mae_pct=mae,
                 outcome_status=outcome,
                 note=note,
+                ret_2d_pct=r2,
             )
         )
     return records

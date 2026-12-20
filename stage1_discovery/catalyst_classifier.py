@@ -32,13 +32,51 @@ PRICE_THRESHOLDS: Dict[str, Dict[str, float]] = {
     "LARGE": {"early": 3.0, "partly": 6.0, "late": 10.0, "post": 10.0},
     "MID":   {"early": 5.0, "partly": 10.0, "late": 15.0, "post": 15.0},
     "SMALL": {"early": 8.0, "partly": 15.0, "late": 25.0, "post": 25.0},
+    "MICRO": {"early": 10.0, "partly": 18.0, "late": 30.0, "post": 30.0},
 }
 
 VOL_THRESHOLDS: Dict[str, Dict[str, float]] = {
     "LARGE": {"vol_ratio": 1.3, "delivery": 50.0},
     "MID":   {"vol_ratio": 1.5, "delivery": 55.0},
     "SMALL": {"vol_ratio": 2.0, "delivery": 60.0},
+    "MICRO": {"vol_ratio": 2.5, "delivery": 65.0},
 }
+
+
+class ProvenanceTier(str, Enum):
+    R0_FILING = "R0_FILING"
+    R1_CORROBORATED = "R1_CORROBORATED"
+    R2_CHANNEL_LEAD = "R2_CHANNEL_LEAD"
+    R3_FOOTPRINT_ONLY = "R3_FOOTPRINT_ONLY"
+    R4_NOISE = "R4_NOISE"
+
+
+PROCEDURAL_NOTICE_PATTERNS = (
+    "newspaper publication",
+    "postal ballot",
+    "e-voting",
+    "evoting",
+    "equity shareholders and unsecured creditors",
+    "national company law tribunal",
+    "nclt",
+    "closure of trading window",
+    "trading window",
+    "reconciliation of share capital",
+    "investor grievance",
+    "loss of share certificate",
+    "duplicate share certificate",
+    "schedule of meet",
+    "analyst/institutional investor meet",
+    "analysts/institutional investor meet",
+    "con. call",
+    "conference call intimation",
+    "book closure",
+    "intimation under regulation 30",
+    "outcome of agm",
+    "notice of agm",
+    "notice of egm",
+    "scrutinizer",
+)
 
 
 def _load_cfg_cap_tiers() -> Dict[str, str]:
@@ -55,21 +93,53 @@ def resolve_cap_tier(
     symbol: str = "",
     configured_tier: Optional[str] = None,
 ) -> str:
-    """Resolve Large (>=20k Cr), Mid (5k-20k Cr), Small (<5k Cr), or UNVERIFIED when missing."""
-    if market_cap_cr is not None and not pd.isna(market_cap_cr):
+    """Resolve Large (>=20k Cr), Mid (5k-20k Cr), Small (500-5k Cr), Micro (<500 Cr), or UNVERIFIED."""
+    if market_cap_cr is not None and not pd.isna(market_cap_cr) and float(market_cap_cr) > 0:
         mc = float(market_cap_cr)
         if mc >= 20_000.0:
             return "LARGE"
         if mc >= 5_000.0:
             return "MID"
-        return "SMALL"
-    if configured_tier and configured_tier.upper() in ("LARGE", "MID", "SMALL"):
+        if mc >= 500.0:
+            return "SMALL"
+        return "MICRO"
+    if configured_tier and configured_tier.upper() in ("LARGE", "MID", "SMALL", "MICRO"):
         return configured_tier.upper()
     if symbol:
         cfg_t = _load_cfg_cap_tiers().get(symbol.strip().upper())
-        if cfg_t in ("LARGE", "MID", "SMALL"):
+        if cfg_t in ("LARGE", "MID", "SMALL", "MICRO"):
             return cfg_t
     return "UNVERIFIED"
+
+
+def detect_procedural_notice(headline: str, category: str = "") -> bool:
+    """Detect routine statutory/procedural notices (NCLT/newspaper ads, trading window, investor meet schedules)."""
+    low = (headline or "").lower()
+    if not low:
+        return False
+    # Never demote concrete business events if they explicitly carry an order/results/capex trigger
+    if any(_kw_match(k, low) for k in ("purchase order", "work order", "bags order", "definitive agreement", "financial results", "qip", "preferential")):
+        return False
+    return any(tok in low for tok in PROCEDURAL_NOTICE_PATTERNS)
+
+
+def resolve_provenance_tier(
+    verified_filing: bool,
+    category: str,
+    source_type: str,
+    source_url: str = "",
+    corroborated: bool = False,
+) -> str:
+    st_low = (source_type or "").lower()
+    if verified_filing:
+        return ProvenanceTier.R0_FILING.value
+    if corroborated:
+        return ProvenanceTier.R1_CORROBORATED.value
+    if category == "pre_news_activity" or "participation" in st_low or "footprint" in st_low or "pre-news" in st_low:
+        return ProvenanceTier.R3_FOOTPRINT_ONLY.value
+    if "rumour" in st_low or "social" in st_low or not source_url:
+        return ProvenanceTier.R4_NOISE.value
+    return ProvenanceTier.R2_CHANNEL_LEAD.value
 
 
 def _kw_match(kw: str, text_low: str) -> bool:
@@ -165,6 +235,11 @@ class CatalystAssessment:
     pre_news_signal: Optional[PreNewsSignal] = None
     last_3_sessions: list[PreNewsSessionBar] = field(default_factory=list)
     quality_answers: Dict[str, str] = field(default_factory=dict)
+    provenance_tier: str = ProvenanceTier.R2_CHANNEL_LEAD.value
+    materiality: str = "LOW"  # "HIGH" | "MEDIUM" | "LOW"
+    is_procedural_notice: bool = False
+    claim_summary: str = ""
+    cap_verified: bool = False
 
 
 def evaluate_catalyst_quality(
@@ -222,7 +297,10 @@ def evaluate_catalyst_quality(
     else:
         size_sig = f"Market cap Rs {float(mcap):,.0f} Cr | Qualitative catalyst" if mcap else "Qualitative / hypothetical — financial benefit not yet quantified"
 
-    improves = sentiment in ("positive", "uncertain") and cat in (
+    is_proc = detect_procedural_notice(headline, cat)
+
+    # Uncertain sentiment must NEVER automatically count as business-improving
+    improves = (not is_proc) and (sentiment == "positive") and cat in (
         "company_orders",
         "financial_results",
         "corporate_developments",
@@ -230,14 +308,27 @@ def evaluate_catalyst_quality(
         "global_developments",
         "sector_developments",
         "institutional_activity",
-        "pre_news_activity",
     )
-    if verified and improves:
+    if is_proc:
+        benefit_clarity = "Routine statutory / procedural disclosure — no direct earnings or business catalyst"
+    elif verified and improves:
         benefit_clarity = "Confirmed business driver (exchange-disclosed)"
+    elif sentiment == "uncertain":
+        benefit_clarity = "Uncertain / unverified — requires commercial & financial confirmation before treating as tailwind"
     elif improves:
-        benefit_clarity = "Hypothetical / unverified — requires official confirmation"
+        benefit_clarity = "Positive narrative lead — unverified externally, requires exchange filing corroboration"
     else:
         benefit_clarity = "Unclear or negative"
+
+    src_url = str(event.get("source_url", ""))
+    prov_tier = resolve_provenance_tier(
+        verified_filing=verified,
+        category=cat,
+        source_type=source_type,
+        source_url=src_url,
+        corroborated=bool(event.get("corroborated", False)),
+    )
+    cap_verified = bool(fund.get("cap_verified", cap_tier in ("LARGE", "MID", "SMALL", "MICRO")))
 
     contract_type = str(event.get("contract_type") or classify_contract_type(headline, cat, verified))
 
@@ -298,14 +389,29 @@ def evaluate_catalyst_quality(
 
     if sentiment == "negative" or cat == "negative_event":
         cat_quality = "Negative"
+        materiality = "HIGH"
+    elif is_proc:
+        cat_quality = "Low (Procedural)"
+        materiality = "LOW"
     elif verified and improves and (order_val is not None or cat in ("company_orders", "financial_results")):
         cat_quality = "High"
+        materiality = "HIGH" if (not order_val or not mcap or (float(order_val) / float(mcap)) * 100.0 >= 1.0) else "MEDIUM"
     elif verified and improves:
         cat_quality = "Moderate"
+        materiality = "MEDIUM"
     elif pre_sig is not None or cat == "pre_news_activity":
         cat_quality = "Speculative"
+        pre_vr = float(getattr(pre_sig, "latest_vol_ratio", 0.0) or 0.0) if pre_sig is not None else 0.0
+        materiality = "MEDIUM" if pre_vr >= 2.0 else "LOW"
     else:
         cat_quality = "Unverified"
+        materiality = "MEDIUM" if order_val is not None else "LOW"
+
+    claim_summary = (
+        f"[{prov_tier}] Claimed {contract_type}: {headline[:180]}"
+        if headline
+        else f"[{prov_tier}] Footprint observation only — no text claim"
+    )
 
     verify_open = str(
         event.get("what_to_verify_at_open")
@@ -357,4 +463,9 @@ def evaluate_catalyst_quality(
         pre_news_signal=pre_sig,
         last_3_sessions=last_3_sessions,
         quality_answers=answers,
+        provenance_tier=prov_tier,
+        materiality=materiality,
+        is_procedural_notice=is_proc,
+        claim_summary=claim_summary,
+        cap_verified=cap_verified,
     )

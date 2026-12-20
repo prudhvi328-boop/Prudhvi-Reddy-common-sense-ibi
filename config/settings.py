@@ -16,8 +16,41 @@ CACHE_DIR = DATA_DIR / "cache"
 REPORTS_DIR = BASE_DIR / "reports" / "output"
 JOURNAL_PATH = DATA_DIR / "trade_journal.csv"
 HYPOTHESES_PATH = DATA_DIR / "prior_hypotheses.json"
+DISCOVERY_HISTORY_PATH = DATA_DIR / "discovery_history.jsonl"
 BRIEFING_JSON_PATH = DATA_DIR / "latest_briefing.json"
 UNIVERSE_CSV_PATH = DATA_DIR / "nse_universe.csv"
+
+CAP_TIER_ORDER = ("LARGE", "MID", "SMALL", "MICRO")
+
+# Per-tier 20D average rupee turnover (Rs Cr), delivery %, RVOL, and controlled 3D return ceilings
+TIER_TURNOVER_MIN_CR = {
+    "LARGE": 15.0,
+    "MID": 5.0,
+    "SMALL": 2.0,
+    "MICRO": 1.0,
+    "UNVERIFIED": 3.0,
+}
+TIER_DELIVERY_MIN_PCT = {
+    "LARGE": 50.0,
+    "MID": 55.0,
+    "SMALL": 60.0,
+    "MICRO": 65.0,
+    "UNVERIFIED": 55.0,
+}
+TIER_VOL_RATIO_MIN = {
+    "LARGE": 1.3,
+    "MID": 1.5,
+    "SMALL": 2.0,
+    "MICRO": 2.5,
+    "UNVERIFIED": 1.5,
+}
+TIER_RET_3D_MAX_PCT = {
+    "LARGE": 4.0,
+    "MID": 6.0,
+    "SMALL": 10.0,
+    "MICRO": 12.0,
+    "UNVERIFIED": 6.0,
+}
 
 for _d in (DATA_DIR, CACHE_DIR, REPORTS_DIR):
     _d.mkdir(parents=True, exist_ok=True)

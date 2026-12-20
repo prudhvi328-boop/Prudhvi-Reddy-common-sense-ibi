@@ -9,13 +9,22 @@ from typing import Dict, List, Optional
 
 import pandas as pd
 
-from config.settings import BASE_DIR, Settings, settings
+from config.settings import (
+    BASE_DIR,
+    TIER_DELIVERY_MIN_PCT,
+    TIER_RET_3D_MAX_PCT,
+    TIER_TURNOVER_MIN_CR,
+    TIER_VOL_RATIO_MIN,
+    Settings,
+    settings,
+)
 
 SECTOR_INDICES_PATH = BASE_DIR / "config" / "sector_indices.json"
 
-DELIVERY_TIER_MIN = {"LARGE": 50.0, "MID": 55.0, "SMALL": 60.0, "UNVERIFIED": 55.0}
-VOL_TIER_MIN = {"LARGE": 1.3, "MID": 1.5, "SMALL": 2.0, "UNVERIFIED": 1.5}
-RET_3D_MAX = {"LARGE": 4.0, "MID": 6.0, "SMALL": 10.0, "UNVERIFIED": 6.0}
+DELIVERY_TIER_MIN = dict(TIER_DELIVERY_MIN_PCT)
+VOL_TIER_MIN = dict(TIER_VOL_RATIO_MIN)
+RET_3D_MAX = dict(TIER_RET_3D_MAX_PCT)
+TURNOVER_TIER_MIN_CR = dict(TIER_TURNOVER_MIN_CR)
 
 
 class SignalClassification(str, Enum):
@@ -112,12 +121,17 @@ class AccumulationFootprint:
     move_since_first_signal_pct: Optional[float]
     participation_preceded_news: Optional[bool]
 
-    # Optional 200 DMA extension & evidence
+    # Optional 200 DMA extension, structure/liquidity gates & evidence
     dist_200dma_pct: Optional[float] = None
     consecutive_vol_rising: bool = False
     supporting_evidence: List[str] = field(default_factory=list)
     contradicting_evidence: List[str] = field(default_factory=list)
     invalidation_condition: str = ""
+    price_volume_hypothesis: str = ""
+    cap_verified: bool = False
+    index_memberships: List[str] = field(default_factory=list)
+    dma_structure_ok: Optional[bool] = None
+    liquidity_gate_ok: Optional[bool] = None
 
 
 def _ret(series: pd.Series, bars: int) -> Optional[float]:
@@ -138,22 +152,67 @@ def _load_sector_cfg() -> dict:
 
 
 def _resolve_sector(symbol: str, cfg_dict: dict) -> str:
-    return cfg_dict.get("stock_to_sector", {}).get(symbol.upper(), "NIFTY 50")
+    return cfg_dict.get("stock_to_sector", {}).get(symbol.upper(), "UNMAPPED / NSE CASH")
 
 
-def _resolve_cap_tier(symbol: str, fundamentals: dict, cfg_dict: dict) -> str:
+def _resolve_cap_tier(symbol: str, fundamentals: dict, cfg_dict: dict) -> tuple[str, bool]:
+    if fundamentals.get("market_cap_tier") in ("LARGE", "MID", "SMALL", "MICRO"):
+        return str(fundamentals["market_cap_tier"]), bool(fundamentals.get("cap_verified", True))
     mcap = fundamentals.get("market_cap_cr")
-    if mcap is not None and not pd.isna(mcap):
+    if mcap is not None and not pd.isna(mcap) and float(mcap) > 0:
         mc = float(mcap)
         if mc >= 20_000.0:
-            return "LARGE"
+            return "LARGE", True
         if mc >= 5_000.0:
-            return "MID"
-        return "SMALL"
+            return "MID", True
+        if mc >= 500.0:
+            return "SMALL", True
+        return "MICRO", True
     cfg_t = fundamentals.get("configured_cap_tier") or cfg_dict.get("cap_tiers", {}).get(symbol.upper())
-    if cfg_t in ("LARGE", "MID", "SMALL"):
-        return cfg_t
-    return "UNVERIFIED"
+    if cfg_t in ("LARGE", "MID", "SMALL", "MICRO"):
+        return str(cfg_t), True
+    return "UNVERIFIED", False
+
+
+def interpret_price_volume_delivery(
+    ret_1d: Optional[float],
+    ret_3d: Optional[float],
+    vr_1d: Optional[float],
+    deliv_pct: Optional[float],
+    close_loc: float,
+    latest_price: float,
+    supp_20: float,
+    consec_vol_rising: bool,
+    has_deals: bool = False,
+) -> tuple[str, str]:
+    """2-3 session price-volume-delivery hypothesis helper (demand, absorption, distribution, transfer, churn)."""
+    vr = vr_1d or 0.0
+    if vr >= 1.5 and (ret_1d is not None and (ret_1d <= -1.5 or (ret_1d < 0 and close_loc < 0.35))):
+        return (
+            "DISTRIBUTION",
+            f"Supply hypothesis: elevated {vr:.2f}x volume paired with weak close ({ret_1d:+.2f}%, CLV {close_loc:.2f}).",
+        )
+    if vr >= 1.8 and deliv_pct is not None and deliv_pct < 25.0:
+        return (
+            "CHURN",
+            f"Intraday churn hypothesis: {vr:.2f}x volume with only {deliv_pct:.1f}% delivery (<25%).",
+        )
+    if has_deals and vr >= 2.0 and (not consec_vol_rising):
+        return (
+            "TRANSFER",
+            f"Possible portfolio/block transfer hypothesis: {vr:.2f}x volume coinciding with disclosed deal without multi-day buildup.",
+        )
+    if vr >= 1.8 and (ret_1d is not None and -1.2 <= ret_1d <= 1.2) and close_loc >= 0.45 and latest_price > supp_20 and (deliv_pct is None or deliv_pct >= 45.0):
+        return (
+            "ABSORPTION",
+            f"Possible absorption hypothesis: {vr:.2f}x volume compressed within {ret_1d:+.2f}% holding above Rs {supp_20:.2f}.",
+        )
+    if vr >= 1.3 and (ret_1d is not None and ret_1d > 0) and close_loc >= 0.50 and (consec_vol_rising or (deliv_pct is not None and deliv_pct >= 50.0)):
+        return (
+            "DEMAND",
+            f"Constructive demand hypothesis: {vr:.2f}x volume, positive close ({ret_1d:+.2f}%), 3D {ret_3d if ret_3d is not None else 'N/A'}%.",
+        )
+    return ("ORDINARY", "Normal / inconclusive 2-3 session price-volume-delivery behaviour.")
 
 
 def _classify_fno_oi(price_chg_pct: Optional[float], oi_chg_pct: Optional[float]) -> str:
@@ -206,8 +265,20 @@ def analyze_stock_footprint(
     ev = event or {}
     ext = external_screen_info or {}
     sec_cfg = _load_sector_cfg()
-    sector_name = _resolve_sector(sym, sec_cfg)
-    cap_tier = str(ev.get("cap_tier") or ext.get("cap_tier") or _resolve_cap_tier(sym, fund, sec_cfg)).upper()
+    sector_name = str(fund.get("sector") or _resolve_sector(sym, sec_cfg))
+    resolved_cap, resolved_verified = _resolve_cap_tier(sym, fund, sec_cfg)
+    if ev.get("cap_tier") in ("LARGE", "MID", "SMALL", "MICRO"):
+        cap_tier = str(ev["cap_tier"]).upper()
+        cap_verified = True
+    elif ext.get("cap_tier") in ("LARGE", "MID", "SMALL", "MICRO"):
+        cap_tier = str(ext["cap_tier"]).upper()
+        cap_verified = True
+    else:
+        cap_tier = resolved_cap
+        cap_verified = resolved_verified
+    index_memberships: List[str] = list(fund.get("index_memberships") or [])
+    if not index_memberships and sector_name != "UNMAPPED / NSE CASH":
+        index_memberships = [sector_name]
 
     if daily_df is None or daily_df.empty or len(daily_df) < 6:
         ext_vr = ext.get("vol_ratio_1d")
@@ -268,6 +339,11 @@ def analyze_stock_footprint(
             supporting_evidence=[],
             contradicting_evidence=["Complete 1/3/5/10-session OHLCV history unavailable."],
             invalidation_condition="Obtain complete OHLCV and delivery history.",
+            price_volume_hypothesis="INSUFFICIENT",
+            cap_verified=cap_verified,
+            index_memberships=index_memberships,
+            dma_structure_ok=None,
+            liquidity_gate_ok=None,
         )
 
     closes = pd.to_numeric(daily_df["Close"], errors="coerce").dropna()
@@ -284,7 +360,8 @@ def analyze_stock_footprint(
     ret_5d = _ret(closes, 5)
     ret_10d = _ret(closes, 10)
 
-    # 200 DMA extension check (when >= 180 trading days available)
+    # 50/200 DMA structure & extension check
+    sma_50: Optional[float] = float(closes.tail(50).mean()) if len(closes) >= 50 else None
     dist_200dma: Optional[float] = None
     if len(closes) >= 180:
         sma_200 = float(closes.tail(200).mean())
@@ -448,12 +525,33 @@ def analyze_stock_footprint(
     if sym_deals:
         supporting.append(f"Disclosed deal check: {deal_note}")
 
+    pv_hyp_label, pv_hyp_note = interpret_price_volume_delivery(
+        ret_1d=ret_1d,
+        ret_3d=ret_3d,
+        vr_1d=vr_1d,
+        deliv_pct=deliv_pct,
+        close_loc=close_loc,
+        latest_price=latest_price,
+        supp_20=supp_20,
+        consec_vol_rising=consec_vol_rising,
+        has_deals=bool(sym_deals),
+    )
+
     not_extended_200dma = dist_200dma is None or dist_200dma <= 6.0
+    not_deep_below_200dma = dist_200dma is None or dist_200dma >= -5.0
+    above_50dma_zone = (sma_50 is None) or (latest_price >= sma_50 * 0.97)
+    dma_structure_ok = bool(not_extended_200dma and not_deep_below_200dma and above_50dma_zone)
+
+    min_turn_cr = TURNOVER_TIER_MIN_CR.get(cap_tier, 3.0)
+    liquidity_gate_ok = avg_turn_20d >= min_turn_cr
+    if not liquidity_gate_ok:
+        contradicting.append(f"20D avg turnover Rs {avg_turn_20d:.2f} Cr < {cap_tier} gate (Rs {min_turn_cr:.1f} Cr).")
+
     deliv_meets_tier = deliv_pct is not None and deliv_pct >= tier_deliv_min and deliv_stale == 0
 
-    if is_neg_event or ((vr_1d or 0.0) >= 1.5 and (ret_1d or 0.0) <= -2.0):
+    if is_neg_event or pv_hyp_label == "DISTRIBUTION" or ((vr_1d or 0.0) >= 1.5 and (ret_1d or 0.0) <= -2.0):
         classification = SignalClassification.DISTRIBUTION_WARNING
-        contradicting.append(f"High-volume weakness: 1D {ret_1d:+.2f}% on {vr_1d:.2f}x volume.")
+        contradicting.append(f"High-volume weakness / distribution signature: 1D {ret_1d}%, Vol {vr_1d}x.")
     elif ev.get("post_news_reversal") or (gap_pct > 1.2 and (ret_1d or 0.0) < -1.0 and close_loc < 0.35):
         classification = SignalClassification.POST_REACTION_FADING
         contradicting.append(f"Gap-up fade / weakening follow-through (gap {gap_pct:+.2f}%).")
@@ -470,28 +568,38 @@ def analyze_stock_footprint(
         and (vr_1d or 0.0) >= tier_vol_min
         and (ret_3d is not None and 0.5 <= ret_3d <= tier_3d_max)
         and deliv_meets_tier
-        and not_extended_200dma
+        and dma_structure_ok
+        and liquidity_gate_ok
         and (rs_n_5 is None or rs_n_5 > 0)
         and (up_dn_ratio is None or up_dn_ratio >= 1.2)
     ):
         classification = SignalClassification.EARLY_ACCUMULATION
         supporting.append(
-            f"Strict multi-session criteria met ({cap_tier}): rising volume, controlled 3D {ret_3d:+.2f}% (<= +{tier_3d_max:.0f}%), "
-            f"delivery {deliv_pct:.1f}%, and <= +6% above 200 DMA; institutional identity remains unconfirmed."
+            f"Strict multi-session & DMA structure criteria met ({cap_tier}): rising volume, controlled 3D {ret_3d:+.2f}% (<= +{tier_3d_max:.0f}%), "
+            f"delivery {deliv_pct:.1f}%, and constructive 50/200 DMA structure; institutional identity remains unconfirmed."
         )
     elif absorption:
         classification = SignalClassification.POSSIBLE_ABSORPTION
         supporting.append("Hypothesis only: elevated turnover (>=1.8x) with limited downside and support holding; requires follow-through.")
-    elif has_verified_catalyst or has_company_news or ((vr_1d or 0.0) >= 2.0 and ((ret_1d or 0.0) >= 1.0 or deliv_meets_tier)):
+    elif has_verified_catalyst or has_company_news or ((vr_1d or 0.0) >= tier_vol_min):
         classification = SignalClassification.PRE_CATALYST_WATCH
+        if not dma_structure_ok:
+            contradicting.append("DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.")
+        if pv_hyp_label in ("CHURN", "TRANSFER"):
+            contradicting.append(pv_hyp_note)
     else:
         classification = SignalClassification.INSUFFICIENT_EVIDENCE
         if dist_200dma is not None and dist_200dma > 6.0:
             contradicting.append(f"Price is +{dist_200dma:.1f}% above 200 DMA (> +6% extension limit).")
+        elif not dma_structure_ok:
+            contradicting.append("Price structure below 50/200 DMA support zone.")
         if deliv_pct is not None and deliv_pct < tier_deliv_min:
             contradicting.append(f"Delivery {deliv_pct:.1f}% is below {cap_tier} tier threshold ({tier_deliv_min:.0f}%).")
         if not consec_vol_rising:
             contradicting.append("No 2-3 session consecutive rising volume buildup.")
+
+    if pv_hyp_label not in ("ORDINARY", "DISTRIBUTION") and pv_hyp_note not in supporting and pv_hyp_note not in contradicting:
+        supporting.append(pv_hyp_note)
 
     if deliv_pct is None:
         contradicting.append("Official daily delivery % unavailable in current feed.")
@@ -554,6 +662,11 @@ def analyze_stock_footprint(
         supporting_evidence=supporting,
         contradicting_evidence=contradicting,
         invalidation_condition=inval,
+        price_volume_hypothesis=pv_hyp_label,
+        cap_verified=cap_verified,
+        index_memberships=index_memberships,
+        dma_structure_ok=dma_structure_ok,
+        liquidity_gate_ok=liquidity_gate_ok,
     )
 
 

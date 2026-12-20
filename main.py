@@ -24,13 +24,17 @@ from stage1_discovery import (
     scan_pre_news_anomalies,
     scan_universe_footprints,
 )
+from stage1_discovery.macro_regime import detect_market_session_state
 from stage2_confirmation import evaluate_market_confirmation
 from stage3_decision import (
     CandidateDecision,
+    append_discovery_history,
     build_trade_plan,
     evaluate_and_rank_candidates,
+    evaluate_discovery_rollups,
     evaluate_follow_through,
     evaluate_investigation_checklist,
+    load_discovery_history,
     load_prior_hypotheses,
     reassess_prior_hypotheses,
     save_prior_hypotheses,
@@ -41,14 +45,9 @@ IST = timezone(timedelta(hours=5, minutes=30))
 SECTOR_INDICES_PATH = BASE_DIR / "config" / "sector_indices.json"
 
 
-def _detect_ist_session_type() -> str:
-    now = datetime.now(IST)
-    hhmm = now.hour * 100 + now.minute
-    if hhmm < 915:
-        return "pre_open"
-    if hhmm <= 1530:
-        return "intraday"
-    return "post_close"
+def _detect_ist_session_type(latest_trade_date: str = "", now_ist: Optional[datetime] = None) -> str:
+    _, norm_sess = detect_market_session_state(latest_nse_trade_date=latest_trade_date, now_ist=now_ist)
+    return norm_sess
 
 
 def _load_index_configs() -> tuple[Dict[str, str], Dict[str, str]]:
@@ -75,7 +74,6 @@ def run_workflow(
       Stage 4: Prior-Session Hypothesis Reassessment, Follow-Through & 10-Section Daily Briefing
     """
     fetcher = DataFetcher(settings)
-    effective_session = session_type or _detect_ist_session_type()
 
     events = fetch_exchange_filings(watchlist=symbols, enable_live=enable_live)
     flows = fetch_flows_and_macro_catalysts(enable_live=enable_live)
@@ -87,6 +85,13 @@ def run_workflow(
     idx_cfg, glob_cfg = _load_index_configs()
     indices = fetcher.fetch_indices_map(idx_cfg) if enable_live else {"NIFTY 50": fetcher.fetch_daily("^NSEI")}
     global_indices = fetcher.fetch_indices_map(glob_cfg) if enable_live else {}
+
+    nifty_df_ref = indices.get("NIFTY 50", pd.DataFrame())
+    latest_idx_dt = ""
+    if not nifty_df_ref.empty:
+        _ldt = nifty_df_ref.index[-1]
+        latest_idx_dt = _ldt.strftime("%Y-%m-%d") if hasattr(_ldt, "strftime") else str(_ldt)[:10]
+    effective_session = session_type or _detect_ist_session_type(latest_trade_date=latest_idx_dt)
 
     if symbols:
         universe_name = f"User Symbol Filter ({len(symbols)} symbols)"
@@ -290,6 +295,10 @@ def run_workflow(
         footprints_by_symbol=fp_by_sym,
     )
     follow_through = evaluate_follow_through(priors=priors, daily_map=daily_map)
+    if not follow_through:
+        hist_recs = load_discovery_history(latest_per_symbol=False)
+        if hist_recs:
+            follow_through = evaluate_discovery_rollups(hist_recs, daily_map=daily_map)
 
     briefing = DailyBriefing(
         briefing_date=macro_regime.latest_nse_trade_date,
@@ -307,6 +316,14 @@ def run_workflow(
     summary_df = reporter.build_summary_dataframe(decisions)
     saved = reporter.save_reports(decisions, prefix="daily_briefing", briefing=briefing)
 
+    # Always append immutable discovery snapshots (T+1/2/3/5/10 & MFE/MAE tracking)
+    if decisions or footprints:
+        append_discovery_history(
+            footprints=footprints,
+            decisions=decisions,
+            trade_date=macro_regime.latest_nse_trade_date,
+        )
+
     if log_journal and decisions:
         reporter.append_trade_journal(decisions)
         save_prior_hypotheses(footprints, trade_date=macro_regime.latest_nse_trade_date)
@@ -321,12 +338,15 @@ def run_workflow(
         "footprints": footprints,
         "reassessed": reassessed,
         "briefing": briefing,
+        "data_as_of": macro_regime.data_as_of or macro_regime.latest_nse_trade_date,
+        "generated_at": macro_regime.generated_at or macro_regime.report_timestamp,
+        "market_session_state": macro_regime.market_session_state,
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Prudhvi Reddy – Common Sense Strategy (Daily Briefing & Investigation System)")
-    parser.add_argument("--session", choices=["pre_open", "intraday", "post_close"], default=None, help="Report session context (auto-detected by IST clock if omitted).")
+    parser.add_argument("--session", choices=["pre_open", "intraday", "post_close", "weekend", "closed"], default=None, help="Report session context (auto-detected by IST trading calendar if omitted).")
     parser.add_argument("--universe", choices=["watchlist", "broad"], default="watchlist", help="Symbol universe mode for scan.")
     parser.add_argument("--mode", choices=["9am", "920am", "full"], default="full", help="Workflow stage to run.")
     parser.add_argument("--symbols", nargs="+", default=None, help="Optional NSE symbols filter.")

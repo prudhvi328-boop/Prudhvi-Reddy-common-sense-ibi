@@ -191,7 +191,10 @@ if section == "1. Regime Gate & Macro Transmission":
                 mime="text/markdown",
                 key="dl_ibi_md_s1",
             )
-            components.html(ibi_html, height=780, scrolling=True)
+            if hasattr(st, "iframe"):
+                st.iframe(ibi_html, height=780)
+            else:
+                components.html(ibi_html, height=780, scrolling=True)
 
 elif section == "2. Intelligence & Catalysts":
     st.subheader("STEP 4 — Company Catalysts & News (Quality vs Regime Alignment)")
@@ -538,7 +541,10 @@ elif section == "7. Opening Watchlist & Decisions":
                     mime="text/markdown",
                     key="dl_ibi_md_s7",
                 )
-                components.html(ibi_html, height=820, scrolling=True)
+                if hasattr(st, "iframe"):
+                    st.iframe(ibi_html, height=820)
+                else:
+                    components.html(ibi_html, height=820, scrolling=True)
             else:
                 st.info("Run the workflow to generate the Interactive IBI Briefing.")
     else:

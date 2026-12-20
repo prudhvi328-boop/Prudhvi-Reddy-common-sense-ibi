@@ -5,13 +5,33 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, List, Optional
 
-from config.settings import Settings, settings
+from config.settings import CAP_TIER_ORDER, TIER_TURNOVER_MIN_CR, Settings, settings
 from stage1_discovery.accumulation_detector import AccumulationFootprint, SignalClassification
 from stage1_discovery.catalyst_classifier import CatalystAssessment, ReactionStatus
 from stage1_discovery.macro_regime import MacroRegimeAssessment, RegimeGateStatus, RegimeLabel
 from stage2_confirmation.market_confirm import MarketConfirmation
 from stage3_decision.questions_engine import InvestigationSheet
 from stage3_decision.trade_planner import TradePlan
+
+
+def resolve_research_stage(sig_cls: str, is_procedural: bool = False) -> str:
+    """Map IBI signal classification into clean Opportunity Stage buckets."""
+    sc = (sig_cls or "").upper()
+    if "DISTRIBUTION" in sc:
+        return "DISTRIBUTION_CHURN"
+    if "LATE DISCOVERY" in sc or "POST-REACTION" in sc or "FADING" in sc:
+        return "LATE_MOMENTUM"
+    if is_procedural:
+        return "PROCEDURAL_FILING"
+    if "EARLY ACCUMULATION" in sc:
+        return "EARLY_DISCOVERY"
+    if "ABSORPTION" in sc:
+        return "DEVELOPING_ACCUMULATION"
+    if "PRE-CATALYST" in sc:
+        return "CATALYST_EMERGING"
+    if "CONFIRMED MOMENTUM" in sc:
+        return "CONFIRMED_MOMENTUM"
+    return "INSUFFICIENT"
 
 
 @dataclass
@@ -34,6 +54,9 @@ class CandidateDecision:
     fundamental_watch: bool = False
     exception_granted: bool = False
     candidate_group: str = "Confirmed Catalyst"  # "Early Accumulation / Pre-Catalyst" | "Confirmed Catalyst" | "Distribution / Fading Warning"
+    research_stage: str = "CATALYST_EMERGING"
+    execution_stance: str = "DEFER_WAIT"
+    liquidity_gate_ok: bool = True
 
 
 def _assign_candidate_group(cat: CatalystAssessment, conf: MarketConfirmation) -> str:
@@ -77,10 +100,17 @@ def evaluate_and_rank_candidates(
         sig_cls = fp.classification.value if fp is not None else conf.signal_classification
         c_group = _assign_candidate_group(cat, conf)
 
+        is_proc = bool(getattr(cat, "is_procedural_notice", False))
+        research_stage = resolve_research_stage(sig_cls, is_procedural=is_proc)
+        tier_floor_cr = TIER_TURNOVER_MIN_CR.get(cat.cap_tier, 3.0)
+        avg_turn_cr = getattr(fp, "avg_turnover_20d_cr", None) if fp is not None else getattr(conf, "avg_turnover_20d_cr", None)
+        liq_ok = True if avg_turn_cr is None else (float(avg_turn_cr) >= tier_floor_cr)
+
         # Exception check for SHOCK / DISLOCATION (Section 10.D)
         is_exception = bool(
             regime_label == RegimeLabel.SHOCK_DISLOCATION
             and cat.verified_exchange_filing
+            and not is_proc
             and cat.sentiment == "positive"
             and conf.outperforming_sector
             and conf.outperforming_nifty
@@ -94,7 +124,6 @@ def evaluate_and_rank_candidates(
         # Note: in SHOCK / DISLOCATION, Bearish market regime triggers F1 critical block for immediate trading,
         # but we must separate "timing/regime block" from stock-level distribution/overextension/illiquidity.
         non_regime_blocks = [b for b in inv.critical_blocks if not b.startswith("F1:")]
-        only_regime_block = bool(inv.critical_blocks) and not non_regime_blocks
 
         is_adverse_or_extended = (
             bool(non_regime_blocks)
@@ -107,11 +136,16 @@ def evaluate_and_rank_candidates(
         if is_adverse_or_extended:
             decision = "AVOID"
             opening_stance = "REJECT"
-            fund_watch = bool(cat.verified_exchange_filing and cat.improves_business_prospects and cat.sentiment == "positive")
+            fund_watch = bool(cat.verified_exchange_filing and (not is_proc) and cat.improves_business_prospects and cat.sentiment == "positive")
             block_detail = non_regime_blocks[0].split(": ", 1)[1] if non_regime_blocks else (
                 inv.critical_blocks[0].split(": ", 1)[1] if inv.critical_blocks else conf.vwap_info.intraday_behaviour
             )
             reason = f"Avoid {cat.symbol} for immediate long setup: {block_detail}."
+        elif is_proc:
+            decision = "WAIT"
+            opening_stance = "WAIT"
+            fund_watch = False
+            reason = f"Statutory/procedural disclosure on {cat.symbol} — demoted from high-conviction catalyst list; inspect only if independent footprint emerges."
         elif gate_status == RegimeGateStatus.SUSPENDED and not is_exception:
             fund_watch = cat.verified_exchange_filing and cat.improves_business_prospects
             if cat.verified_exchange_filing:
@@ -131,6 +165,7 @@ def evaluate_and_rank_candidates(
                 )
         elif (
             cat.verified_exchange_filing
+            and liq_ok
             and cat.reaction_status in (ReactionStatus.EARLY_DISCOVERY, ReactionStatus.STEALTH_ACCUMULATION)
             and conf.confirmation_strength == "Strong"
             and not has_critical_block
@@ -172,6 +207,12 @@ def evaluate_and_rank_candidates(
         risk_list = inv.critical_blocks + inv.uncertainties[:2] + inv.concerns[:2]
         key_risks = "; ".join(r.split(": ", 1)[-1] for r in risk_list[:3]) or f"SL risk {plan.risk_pct:.2f}%"
 
+        exec_map = {
+            "BUY": "EXECUTE_ELIGIBLE",
+            "WATCH": "INVESTIGATE_EARLY",
+            "WAIT": "DEFER_WAIT",
+            "AVOID": "DO_NOT_CHASE",
+        }
         raw_decisions.append(
             CandidateDecision(
                 rank=0,
@@ -190,15 +231,32 @@ def evaluate_and_rank_candidates(
                 fundamental_watch=fund_watch,
                 exception_granted=is_exception,
                 candidate_group=c_group,
+                research_stage=research_stage,
+                execution_stance=exec_map.get(decision, "DEFER_WAIT"),
+                liquidity_gate_ok=liq_ok,
             )
         )
 
     dec_order = {"BUY": 0, "WAIT": 1, "WATCH": 2, "AVOID": 3}
-    qual_order = {"High": 0, "Moderate": 1, "Speculative": 2, "Unverified": 3, "Negative": 4}
+    qual_order = {"High": 0, "Moderate": 1, "Speculative": 2, "Unverified": 3, "Low (Procedural)": 4, "Negative": 5}
     align_order = {"Supportive": 0, "Neutral": 1, "Unclear": 2, "Adverse": 3}
+    cap_order = {tier: i for i, tier in enumerate(CAP_TIER_ORDER)}
+    stage_order = {
+        "CONFIRMED_MOMENTUM": 0,
+        "EARLY_DISCOVERY": 1,
+        "DEVELOPING_ACCUMULATION": 2,
+        "CATALYST_EMERGING": 3,
+        "INSUFFICIENT": 4,
+        "LATE_MOMENTUM": 5,
+        "PROCEDURAL_FILING": 6,
+        "DISTRIBUTION_CHURN": 7,
+    }
     raw_decisions.sort(
         key=lambda d: (
             dec_order[d.decision],
+            stage_order.get(d.research_stage, 4),
+            0 if d.liquidity_gate_ok else 1,
+            cap_order.get(d.catalyst.cap_tier, len(CAP_TIER_ORDER)),
             qual_order.get(d.catalyst_quality, 3),
             align_order.get(d.regime_alignment, 2),
             -d.confirmation.vol_ratio,

@@ -218,20 +218,50 @@ class DataFetcher:
         return mcap_cr
 
     def resolve_fundamentals(self, symbols: List[str], allow_network: bool = True) -> Dict[str, dict]:
-        """Build fundamentals map with live/cached market_cap_cr and configured cap_tier fallback."""
+        """Build fundamentals map separating sector, market_cap_tier (incl. MICRO), cap_verified, and index_memberships."""
         cap_tiers_cfg = self._sector_cfg.get("cap_tiers", {})
+        stock_to_sector = self._sector_cfg.get("stock_to_sector", {})
+        cfg_memberships = self._sector_cfg.get("index_memberships", {})
         out: Dict[str, dict] = {}
         for s in symbols:
             sym = s.strip().upper()
             mcap_cr = self.fetch_market_cap_cr(sym, allow_network=allow_network)
             cfg_tier = cap_tiers_cfg.get(sym)
-            entry: dict = {}
+            sector = stock_to_sector.get(sym, "UNMAPPED / NSE CASH")
+
+            cap_verified = False
+            if mcap_cr is not None and mcap_cr > 0:
+                cap_verified = True
+                if mcap_cr >= 20_000.0:
+                    tier = "LARGE"
+                elif mcap_cr >= 5_000.0:
+                    tier = "MID"
+                elif mcap_cr >= 500.0:
+                    tier = "SMALL"
+                else:
+                    tier = "MICRO"
+            elif cfg_tier in ("LARGE", "MID", "SMALL", "MICRO"):
+                tier = str(cfg_tier)
+                cap_verified = True
+            else:
+                tier = "UNVERIFIED"
+
+            raw_idx = cfg_memberships.get(sym, [])
+            memberships: List[str] = list(raw_idx) if isinstance(raw_idx, list) else []
+            if sector != "UNMAPPED / NSE CASH" and sector not in memberships:
+                memberships.append(sector)
+
+            entry: dict = {
+                "sector": sector,
+                "market_cap_tier": tier,
+                "cap_verified": cap_verified,
+                "index_memberships": memberships,
+            }
             if mcap_cr is not None:
                 entry["market_cap_cr"] = mcap_cr
             if cfg_tier:
                 entry["configured_cap_tier"] = cfg_tier
-            if entry:
-                out[sym] = entry
+            out[sym] = entry
         return out
 
     def fetch_indices_map(self, tickers_map: Dict[str, str]) -> Dict[str, pd.DataFrame]:

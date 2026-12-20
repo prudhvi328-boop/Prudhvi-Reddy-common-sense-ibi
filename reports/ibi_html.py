@@ -184,9 +184,27 @@ def build_ibi_briefing_html(
 
     regime_label = str(macro.get("regime_label") or "SELECTIVE / MIXED")
     gate_status = str(macro.get("regime_gate_status") or "SELECTIVE")
-    session_type = str(macro.get("session_type") or "post_close").upper()
-    trade_date = str(macro.get("latest_nse_trade_date") or briefing_data.get("briefing_date") or "Latest")
-    report_ts = str(macro.get("report_timestamp") or "")
+    session_state = str(
+        briefing_data.get("market_session_state")
+        or macro.get("market_session_state")
+        or macro.get("session_type")
+        or "POST_CLOSE"
+    ).upper()
+    trade_date = str(
+        briefing_data.get("data_as_of")
+        or macro.get("data_as_of")
+        or macro.get("latest_nse_trade_date")
+        or briefing_data.get("briefing_date")
+        or "Latest"
+    )
+    report_ts = str(
+        briefing_data.get("generated_at")
+        or macro.get("generated_at")
+        or macro.get("report_timestamp")
+        or ""
+    )
+    is_market_closed = session_state in ("WEEKEND", "CLOSED")
+    idx_memberships_cfg = briefing_data.get("index_memberships") or {}
     vix = str(macro.get("india_vix_display") or "N/A")
     nifty_200 = _safe_float(macro.get("nifty_vs_200dma_pct"))
     sec_adv = macro.get("sector_advances", 0)
@@ -343,11 +361,34 @@ def build_ibi_briefing_html(
             if not contr and row.get("Key_Risks"):
                 contr = [str(row.get("Key_Risks"))]
 
+            cap_tier_val = str(fp.get("cap_tier") or row.get("Cap_Tier") or "UNVERIFIED")
+            cap_ver_raw = row.get("Cap_Verified")
+            cap_verified = bool(cap_ver_raw) if pd.notna(cap_ver_raw) else bool(fp.get("cap_verified", cap_tier_val in ("LARGE", "MID", "SMALL", "MICRO")))
+            prov_tier = str(row.get("Provenance_Tier") or ("R0_FILING" if "CONFIRMED" in str(row.get("Verification") or "").upper() else "R2_CHANNEL_LEAD"))
+            materiality = str(row.get("Materiality") or "LOW")
+            is_proc_raw = row.get("Procedural_Notice")
+            is_proc = bool(is_proc_raw) if pd.notna(is_proc_raw) else False
+            research_stage = str(row.get("Research_Stage") or ("PROCEDURAL_FILING" if is_proc else ("EARLY_DISCOVERY" if "EARLY" in ibi_cls.upper() else ("DEVELOPING_ACCUMULATION" if "ABSORPTION" in ibi_cls.upper() else ("LATE_MOMENTUM" if "LATE" in ibi_cls.upper() or "FADING" in ibi_cls.upper() else ("DISTRIBUTION_CHURN" if "DISTRIB" in ibi_cls.upper() else ("CONFIRMED_MOMENTUM" if "CONFIRMED" in ibi_cls.upper() else "CATALYST_EMERGING")))))))
+            exec_stance = str(row.get("Execution_Stance") or dec)
+            claim_sum = str(row.get("Claim_Summary") or _clean_cell(row.get("Catalyst_Description") or row.get("Catalyst"), 160))
+            sector_val = str(fp.get("sector_name") or "UNMAPPED / NSE CASH")
+            indices_list = list(fp.get("index_memberships") or idx_memberships_cfg.get(sym) or [])
+            pv_hyp = str(fp.get("price_volume_hypothesis") or "")
+
             records.append({
                 "rank": int(row.get("Rank")) if pd.notna(row.get("Rank")) else len(records) + 1,
                 "sym": sym,
-                "cap": str(fp.get("cap_tier") or row.get("Cap_Tier") or "UNVERIFIED"),
-                "sector": str(fp.get("sector_name") or "NSE Cash"),
+                "cap": cap_tier_val,
+                "cap_verified": cap_verified,
+                "sector": sector_val,
+                "indices": ", ".join(indices_list) if indices_list else "None mapped",
+                "prov": prov_tier,
+                "mat": materiality,
+                "is_proc": is_proc,
+                "stage": research_stage,
+                "exec_stance": exec_stance,
+                "pv_hyp": pv_hyp,
+                "claim": _clean_cell(claim_sum, 160),
                 "ret1": ret1,
                 "ret1_s": _fmt_pct(ret1) if ret1 is not None else "N/A",
                 "ret5_s": _fmt_pct(ret5) if ret5 is not None else "N/A",
@@ -412,11 +453,39 @@ def build_ibi_briefing_html(
         ret5 = _safe_float(fp.get("ret_5d_pct"))
         rs_n = _safe_float(fp.get("rs_nifty_5d"))
         rs_s = _safe_float(fp.get("rs_sector_5d"))
+        fp_sector = str(fp.get("sector_name") or "UNMAPPED / NSE CASH")
+        fp_indices = list(fp.get("index_memberships") or idx_memberships_cfg.get(sym) or [])
+        fp_stage = (
+            "DISTRIBUTION_CHURN"
+            if "DISTRIB" in cls_u
+            else (
+                "EARLY_DISCOVERY"
+                if "EARLY" in cls_u
+                else (
+                    "DEVELOPING_ACCUMULATION"
+                    if "ABSORPTION" in cls_u
+                    else (
+                        "LATE_MOMENTUM"
+                        if ("LATE" in cls_u or "FADING" in cls_u)
+                        else ("CONFIRMED_MOMENTUM" if "CONFIRMED" in cls_u else "CATALYST_EMERGING")
+                    )
+                )
+            )
+        )
         records.append({
             "rank": len(records) + 1,
             "sym": sym,
             "cap": str(fp.get("cap_tier") or "UNVERIFIED"),
-            "sector": str(fp.get("sector_name") or "NSE Cash"),
+            "cap_verified": bool(fp.get("cap_verified", fp.get("cap_tier") in ("LARGE", "MID", "SMALL", "MICRO"))),
+            "sector": fp_sector,
+            "indices": ", ".join(fp_indices) if fp_indices else "None mapped",
+            "prov": "R3_FOOTPRINT_ONLY",
+            "mat": "MEDIUM" if vol_r >= 2.0 else "LOW",
+            "is_proc": False,
+            "stage": fp_stage,
+            "exec_stance": "DO_NOT_CHASE" if "DISTRIB" in cls_u else "INVESTIGATE_EARLY",
+            "pv_hyp": str(fp.get("price_volume_hypothesis") or ""),
+            "claim": "[R3_FOOTPRINT_ONLY] Participation footprint observed without text claim",
             "ret1": ret1,
             "ret1_s": _fmt_pct(ret1) if ret1 is not None else "N/A",
             "ret5_s": _fmt_pct(ret5) if ret5 is not None else "N/A",
@@ -462,10 +531,40 @@ def build_ibi_briefing_html(
             "nse": nse_quote_url(sym),
         })
 
-    # Top 5 spotlight cards (prefer actionable / WATCH non-AVOID records)
-    top5_candidates = [r for r in records if r["dec"] != "AVOID"][:5]
-    if len(top5_candidates) < 5:
-        top5_candidates = records[:5]
+    # Top 5 Stage-Bucketed Spotlight (NO backfilling of empty buckets with late movers or procedural notices)
+    spotlight_slots = [
+        ("EARLY_DISCOVERY", "Slot 1 · Early Accumulation"),
+        ("DEVELOPING_ACCUMULATION", "Slot 2 · Developing Absorption"),
+        ("CATALYST_EMERGING", "Slot 3 · Catalyst Emerging"),
+        ("CONFIRMED_MOMENTUM", "Slot 4 · Confirmed Momentum"),
+        ("EXECUTION_READY", "Slot 5 · Top Eligible / High-Conviction"),
+    ]
+    used_spot_syms: set[str] = set()
+    spotlight_entries: List[tuple[str, str, Optional[Dict[str, Any]]]] = []
+    for slot_key, slot_title in spotlight_slots:
+        pick: Optional[Dict[str, Any]] = None
+        if slot_key == "EXECUTION_READY":
+            elig = [
+                r for r in records
+                if r["sym"] not in used_spot_syms
+                and r["dec"] != "AVOID"
+                and not r["is_proc"]
+                and r["stage"] not in ("LATE_MOMENTUM", "DISTRIBUTION_CHURN", "PROCEDURAL_FILING")
+            ]
+            buy_first = [r for r in elig if r["dec"] in ("BUY", "ELIGIBLE")]
+            pick = (buy_first[0] if buy_first else (elig[0] if elig else None))
+        else:
+            matches = [
+                r for r in records
+                if r["sym"] not in used_spot_syms
+                and r["dec"] != "AVOID"
+                and not r["is_proc"]
+                and r["stage"] == slot_key
+            ]
+            pick = matches[0] if matches else None
+        if pick is not None:
+            used_spot_syms.add(pick["sym"])
+        spotlight_entries.append((slot_key, slot_title, pick))
 
     avoid_records = [r for r in records if r["dec"] == "AVOID" or r["af"] == "DIST"][:8]
 
@@ -513,28 +612,41 @@ def build_ibi_briefing_html(
             gocharting_url(str(dl.get("symbol") or "")),
         ])
 
-    # Top 5 Spotlight Cards HTML
+    # Top 5 Stage-Bucketed Spotlight Cards HTML (explicit empty slots instead of backfilling late movers)
     top5_cards_html = ""
-    for idx, r in enumerate(top5_candidates, 1):
+    for idx, (slot_key, slot_title, r) in enumerate(spotlight_entries, 1):
+        if r is None:
+            top5_cards_html += f"""
+            <div class="pcard" style="border-top-color:#94a3b8;background:#f8fafc;cursor:default;">
+              <div class="pcard-top">
+                <span style="font-size:11px;font-weight:700;color:#475569;">{_esc(slot_title)}</span>
+                <span class="pill p-gy">EMPTY SLOT</span>
+              </div>
+              <div class="muted" style="font-size:11.5px;margin-top:6px;">No qualifying non-late candidate in <b>{_esc(slot_key)}</b> today. Slot preserved unfilled (no backfilling).</div>
+            </div>
+            """
+            continue
         dec_cls = "p-g" if r["dec"] in ("BUY", "ELIGIBLE") else ("p-b" if r["dec"] == "WATCH" else ("p-r" if r["dec"] == "AVOID" else "p-a"))
+        ver_tag = "verified" if r["cap_verified"] else "unverified"
         top5_cards_html += f"""
         <div class="pcard" onclick="focusStock('{_esc(r['sym'])}')">
+          <div style="font-size:10.5px;font-weight:700;color:#1e40af;">{_esc(slot_title)} · <span class="pill p-gy">{_esc(r['prov'])}</span></div>
           <div class="pcard-top">
             <div>
-              <span class="rank-dot">#{idx}</span>
               <span class="psym">{_esc(r['sym'])}</span>
-              <span class="pcap">{_esc(r['cap'])}</span>
+              <span class="pcap">{_esc(r['cap'])} ({_esc(ver_tag)})</span>
             </div>
-            <span class="pill {dec_cls}">{_esc(r['dec'])} · {_esc(r['af'])}</span>
+            <span class="pill {dec_cls}">{_esc(r['dec'])}</span>
           </div>
           <div class="pmetrics">
             <span>1D: <b class="{"pos" if (r['ret1'] or 0) >= 0 else "neg"}">{_esc(r['ret1_s'])}</b></span>
-            <span>5D: <b>{_esc(r['ret5_s'])}</b></span>
             <span>Vol: <b>{_esc(r['vol_s'])}</b></span>
             <span>Deliv: <b>{_esc(r['deliv_s'])}</b></span>
           </div>
-          <div class="pplan">Entry <b>{_esc(r['entry'])}</b> · SL <b>{_esc(r['sl'])}</b> · Tgt <b>{_esc(r['tgt'])}</b> ({_esc(r['rr'])})</div>
-          <div class="pnote">{_esc(_clean_cell(r['catalyst'], 105))}</div>
+          <div class="pnote"><b class="pos">Support:</b> {_esc(_clean_cell(r['support'], 75))}</div>
+          <div class="pnote"><b class="neg">Counter:</b> {_esc(_clean_cell(r['contra'], 75))}</div>
+          <div class="pnote"><b>Next:</b> {_esc(_clean_cell(r['next_chk'], 70))}</div>
+          <div class="pnote"><b>Invalidation:</b> {_esc(_clean_cell(r['inval'], 65))}</div>
           <div class="plinks" onclick="event.stopPropagation();">
             <a href="{_esc(r['gochart'])}" target="_blank" rel="noopener">GoChart</a>
             <a href="{_esc(r['screener'])}" target="_blank" rel="noopener">Screener</a>
@@ -680,8 +792,8 @@ details[open] summary{{margin-bottom:10px;padding-bottom:6px;border-bottom:1px s
   <div>
     <h1>Prudhvi Reddy — Common Sense IBI Intelligence Briefing</h1>
     <div class="ribbon-sub">
-      <span class="rbadge">NSE Date: {_esc(trade_date)}</span>
-      <span class="rbadge">Session: {_esc(session_type)}</span>
+      <span class="rbadge">Data As Of: {_esc(trade_date)}</span>
+      <span class="rbadge" style="background:{'#991b1b' if is_market_closed else '#1e40af'};">Session State: {_esc(session_state)}{' (MARKET CLOSED / CACHED)' if is_market_closed else ''}</span>
       <span class="rbadge">Regime Gate: {_esc(gate_status)}</span>
       <span class="rbadge">Delivery Lag: {_esc(deliv_lag_txt)}</span>
       <span class="rbadge">Coverage: {_esc(cov_scanned)} / {_esc(cov_targeted)} ({_esc(cov_excl)} excl)</span>
@@ -689,7 +801,7 @@ details[open] summary{{margin-bottom:10px;padding-bottom:6px;border-bottom:1px s
   </div>
   <div class="ribbon-right">
     <div>Generated: <b>{_esc(report_ts or 'Latest')}</b></div>
-    <div>S1 Official Exchange · Never Fabricated · GoCharting Pivots Enabled</div>
+    <div>Open-World Intake + Market Reality Validation · Cap Priority: LARGE &gt; MID &gt; SMALL &gt; MICRO</div>
     <button id="szBtn" class="btn-mini" type="button">Check HTML Size</button>
   </div>
 </header>
@@ -888,7 +1000,7 @@ function matchesFilter(r, q){{
   if(["A","B","C","D","DIST"].includes(flt) && r.af!==flt) return false;
   if(flt==="HDEL" && (r.deliv==null || r.deliv < 50)) return false;
   if(q){{
-    const hay = (r.sym + " " + r.sector + " " + r.catalyst + " " + r.ibi_cls + " " + r.dec).toLowerCase();
+    const hay = (r.sym + " " + r.sector + " " + r.indices + " " + r.prov + " " + r.stage + " " + r.catalyst + " " + r.ibi_cls + " " + r.dec + " " + r.cap).toLowerCase();
     if(!hay.includes(q)) return false;
   }}
   return true;
@@ -909,20 +1021,21 @@ function render(){{
     tr.innerHTML = `
       <td><b>${{esc(r.rank)}}</b></td>
       <td>
-        <div><b>${{esc(r.sym)}}</b> <span class="muted" style="font-size:10.5px;">${{esc(r.sector)}}</span></div>
+        <div><b>${{esc(r.sym)}}</b> <span class="muted" style="font-size:10.5px;">Sector: ${{esc(r.sector)}}</span></div>
+        <div class="muted" style="font-size:10px;">Idx: ${{esc(r.indices)}} · <span class="pill p-gy" style="padding:0 5px;">${{esc(r.prov)}}</span></div>
         <div class="slinks">
           <a href="${{esc(r.gochart)}}" target="_blank" rel="noopener">GoChart</a>
           <a href="${{esc(r.screener)}}" target="_blank" rel="noopener">Screener</a>
           <a href="${{esc(r.nse)}}" target="_blank" rel="noopener">NSE</a>
         </div>
       </td>
-      <td><span class="pill p-gy">${{esc(r.cap)}}</span></td>
+      <td><span class="pill p-gy">${{esc(r.cap)}}</span><div class="muted" style="font-size:10px;">${{r.cap_verified ? "Verified" : "Unverified"}}</div></td>
       <td><div class="${{pc(r.ret1_s)}}">${{esc(r.ret1_s)}}</div><div class="muted" style="font-size:11px;">5D ${{esc(r.ret5_s)}}</div></td>
       <td><b>${{esc(r.vol_s)}}</b></td>
       <td>${{esc(r.deliv_s)}}</td>
       <td><div class="${{pc(r.rs_n_s)}}">N ${{esc(r.rs_n_s)}}</div><div class="${{pc(r.rs_s_s)}}" style="font-size:11px;">S ${{esc(r.rs_s_s)}}</div></td>
-      <td><span class="pill ${{afPill(r.af)}}">${{esc(r.af)}}</span> <span style="font-size:11px;">${{esc(r.ibi_cls)}}</span></td>
-      <td><span class="pill ${{decPill(r.dec)}}">${{esc(r.dec)}}</span></td>
+      <td><span class="pill ${{afPill(r.af)}}">${{esc(r.af)}}</span> <span style="font-size:11px;">${{esc(r.stage)}}</span></td>
+      <td><span class="pill ${{decPill(r.dec)}}">${{esc(r.dec)}}</span><div class="muted" style="font-size:10px;">${{esc(r.exec_stance)}}</div></td>
       <td><div><b>${{esc(r.entry)}}</b></div><div class="muted" style="font-size:11px;">SL ${{esc(r.sl)}} · Tgt ${{esc(r.tgt)}} (${{esc(r.rr)}})</div></td>
       <td><button type="button" class="expBtn" aria-label="Expand row">${{focusedSym===r.sym ? "−" : "+"}}</button></td>
     `;
@@ -932,10 +1045,11 @@ function render(){{
     dr.innerHTML = `<td colspan="11">
       <div class="dgrid">
         <div class="dbox">
-          <h4>Catalyst, Chronology &amp; Verification</h4>
-          <div><b>Event:</b> ${{esc(r.catalyst)}}</div>
-          <div><b>Source:</b> ${{esc(r.src_type)}} · <b>Status:</b> ${{esc(r.verif)}}</div>
-          <div><b>Reaction:</b> ${{esc(r.reaction)}} · <b>Broadcast:</b> ${{esc(r.btime)}}</div>
+          <h4>Provenance, Claim vs Reality &amp; Chronology</h4>
+          <div><b>Provenance:</b> ${{esc(r.prov)}} · <b>Materiality:</b> ${{esc(r.mat)}} · <b>Procedural Notice?</b> ${{r.is_proc ? "Yes (Demoted)" : "No"}}</div>
+          <div><b>Claim Summary:</b> ${{esc(r.claim)}}</div>
+          <div><b>Source:</b> ${{esc(r.src_type)}} · <b>Verification:</b> ${{esc(r.verif)}}</div>
+          <div><b>Sector / Indices / Cap:</b> ${{esc(r.sector)}} | ${{esc(r.indices)}} | ${{esc(r.cap)}} (${{r.cap_verified ? "Verified" : "Unverified"}})</div>
           <div class="muted" style="margin-top:4px;">${{esc(r.sig_dates)}}</div>
           ${{srcLink}}
         </div>

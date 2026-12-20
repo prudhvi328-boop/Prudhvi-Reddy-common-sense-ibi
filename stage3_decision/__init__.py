@@ -1,11 +1,18 @@
 """Stage 3 & 4: Trade Plan, 51-Question Investigation, Regime-Gated Decision & Follow-Through."""
 
-from stage3_decision.decision_engine import CandidateDecision, evaluate_and_rank_candidates
+from stage3_decision.decision_engine import (
+    CandidateDecision,
+    evaluate_and_rank_candidates,
+    resolve_research_stage,
+)
 from stage3_decision.follow_through import (
     FollowThroughRecord,
     PriorHypothesis,
     ReassessedHypothesis,
+    append_discovery_history,
+    evaluate_discovery_rollups,
     evaluate_follow_through,
+    load_discovery_history,
     load_prior_hypotheses,
     reassess_prior_hypotheses,
     save_prior_hypotheses,
