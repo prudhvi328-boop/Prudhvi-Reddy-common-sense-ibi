@@ -147,20 +147,25 @@ def inject_greyoak_css(theme: str = "Light") -> None:
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 10px 16px;
-            background: {surface};
-            border: 1px solid {border};
+            padding: 13px 18px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            border: 1px solid #1e293b;
+            border-bottom: 3px solid #2563eb;
             border-radius: 12px;
             margin-bottom: 12px;
+        }}
+        .go-topbar .go-muted {{
+            color: #cbd5e1;
         }}
         .go-brand-tag {{
             font-size: 0.78rem;
             font-weight: 600;
-            color: {blue};
-            background: {surface_alt};
+            color: #ffffff;
+            background: #1e40af;
             padding: 4px 10px;
             border-radius: 999px;
-            border: 1px solid {border};
+            border: 1px solid #3b82f6;
         }}
         .go-card {{
             background: {surface};
@@ -169,6 +174,56 @@ def inject_greyoak_css(theme: str = "Light") -> None:
             padding: 16px 18px;
             margin-bottom: 12px;
         }}
+        .ibi-sec-grid {{
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+            gap: 8px;
+            margin: 6px 0 12px 0;
+        }}
+        .ibi-sec-tile {{
+            border-radius: 8px;
+            padding: 8px 10px;
+            border: 1px solid {border};
+        }}
+        .ibi-sec-bull2 {{ background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }}
+        .ibi-sec-bull1 {{ background: #f0fdf4; border-color: #bbf7d0; color: #166534; }}
+        .ibi-sec-flat  {{ background: {surface_alt}; border-color: {border}; color: {ink}; }}
+        .ibi-sec-bear1 {{ background: #fff7ed; border-color: #fed7aa; color: #9a3412; }}
+        .ibi-sec-bear2 {{ background: #fef2f2; border-color: #fecaca; color: #991b1b; }}
+        .ibi-p5grid {{
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+            margin: 8px 0 14px 0;
+        }}
+        @media (max-width: 1180px) {{ .ibi-p5grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+        @media (max-width: 680px)  {{ .ibi-p5grid {{ grid-template-columns: 1fr; }} }}
+        .ibi-pcard {{
+            background: {surface};
+            border: 1px solid {border};
+            border-top: 3px solid #2563eb;
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        }}
+        .ibi-bar-row {{
+            display: grid;
+            grid-template-columns: 105px 1fr 110px;
+            gap: 8px;
+            align-items: center;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }}
+        .ibi-bar-track {{
+            background: {surface_alt};
+            height: 9px;
+            border-radius: 999px;
+            overflow: hidden;
+        }}
+        .ibi-bar-fill {{ height: 100%; border-radius: 999px; }}
         .go-pill {{
             display: inline-block;
             padding: 3px 10px;
@@ -686,3 +741,170 @@ def render_quick_research_card(
                 else ""
             )
             st.caption(f"**Value Zones:** {vz_txt}{ps_txt}")
+
+
+def render_ibi_sector_heatmap(sectors: List[Dict[str, Any]]) -> None:
+    """Render HTML-report-style color-coded 1D/5D Sector Heatmap tiles inside Streamlit."""
+    import html as _html
+
+    if not sectors:
+        return
+    tiles: List[str] = []
+    for s in sectors:
+        name = _html.escape(str(s.get("name", "")).replace("NIFTY ", ""))
+        try:
+            c1 = float(s["change_1d_pct"]) if s.get("change_1d_pct") is not None else None
+        except Exception:
+            c1 = None
+        try:
+            c5 = float(s["ret_5d_pct"]) if s.get("ret_5d_pct") is not None else None
+        except Exception:
+            c5 = None
+        if c1 is None:
+            cls = "ibi-sec-flat"
+        elif c1 >= 1.25:
+            cls = "ibi-sec-bull2"
+        elif c1 > 0.15:
+            cls = "ibi-sec-bull1"
+        elif c1 <= -1.25:
+            cls = "ibi-sec-bear2"
+        elif c1 < -0.15:
+            cls = "ibi-sec-bear1"
+        else:
+            cls = "ibi-sec-flat"
+        c1_txt = f"{c1:+.2f}%" if c1 is not None else "N/A"
+        c5_txt = f"{c5:+.2f}%" if c5 is not None else "N/A"
+        tiles.append(
+            f'<div class="ibi-sec-tile {cls}">'
+            f'<div style="font-weight:700;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{name}</div>'
+            f'<div style="font-size:13px;font-weight:800;">1D {c1_txt}</div>'
+            f'<div style="font-size:10.5px;opacity:0.85;">5D {c5_txt}</div>'
+            f"</div>"
+        )
+    st.markdown(f'<div class="ibi-sec-grid">{"".join(tiles)}</div>', unsafe_allow_html=True)
+
+
+def render_ibi_flow_visuals(flows: Dict[str, Any], posture_summary: str = "") -> None:
+    """Render side-by-side HTML-report-style FII/DII Cash and Derivatives OI bar cards."""
+    import html as _html
+
+    if not isinstance(flows, dict) or not flows:
+        return
+
+    def _fval(x: Any) -> Optional[float]:
+        try:
+            return float(x) if x is not None else None
+        except Exception:
+            return None
+
+    fii_net = _fval(flows.get("fii_net_cr"))
+    dii_net = _fval(flows.get("dii_net_cr"))
+    comb_net = _fval(flows.get("combined_net_cr"))
+    max_abs = max([abs(v) for v in (fii_net, dii_net, comb_net) if v is not None] + [1.0])
+
+    bar_rows = []
+    for lbl, v in [("FII / FPI Net", fii_net), ("DII Net", dii_net), ("Combined Net", comb_net)]:
+        if v is None:
+            pct, col, txt = 0.0, "#94a3b8", "Unavailable"
+        else:
+            pct = min(100.0, max(3.0, abs(v) / max_abs * 100.0))
+            col = "#059669" if v >= 0 else "#dc2626"
+            txt = f"{'+' if v > 0 else ('-' if v < 0 else '')}₹{abs(v):,.2f} Cr"
+        bar_rows.append(
+            f'<div class="ibi-bar-row">'
+            f'<div style="font-weight:600;">{_html.escape(lbl)}</div>'
+            f'<div class="ibi-bar-track"><div class="ibi-bar-fill" style="width:{pct:.1f}%;background:{col};"></div></div>'
+            f'<div style="text-align:right;font-weight:700;color:{col};">{_html.escape(txt)}</div>'
+            f"</div>"
+        )
+
+    deriv = flows.get("derivatives_oi") or {}
+    idx_fut = deriv.get("index_futures") or {}
+    stk_fut = deriv.get("stock_futures") or {}
+    oi_rows = []
+    for p in ["FII", "DII", "Proprietary", "Clients"]:
+        iv = _fval((idx_fut.get(p) or {}).get("net"))
+        sv = _fval((stk_fut.get(p) or {}).get("net"))
+        if iv is None and sv is None:
+            continue
+        iv_s = f"{int(round(iv)):+,}" if iv is not None else "N/A"
+        sv_s = f"{int(round(sv)):+,}" if sv is not None else "N/A"
+        ic = "#059669" if (iv or 0) >= 0 else "#dc2626"
+        sc = "#0284c7" if (sv or 0) >= 0 else "#d97706"
+        oi_rows.append(
+            f'<div style="display:flex;justify-content:space-between;padding:4px 8px;margin-bottom:4px;'
+            f'border-radius:6px;background:rgba(148,163,184,0.08);font-size:12px;">'
+            f'<span><b>{_html.escape(p)}</b></span>'
+            f'<span>Idx <b style="color:{ic};">{_html.escape(iv_s)}</b> · Stk <b style="color:{sc};">{_html.escape(sv_s)}</b></span>'
+            f"</div>"
+        )
+
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown(
+            f'<div class="go-card"><div style="font-weight:700;margin-bottom:8px;">FII / DII Cash Flow ({_html.escape(str(flows.get("cash_trade_date", "")))} · {_html.escape(str(flows.get("cash_data_status", "Provisional")))})</div>'
+            + "".join(bar_rows)
+            + "</div>",
+            unsafe_allow_html=True,
+        )
+    with c2:
+        oi_body = "".join(oi_rows) if oi_rows else '<div class="go-muted">Derivatives participant OI unavailable.</div>'
+        st.markdown(
+            f'<div class="go-card"><div style="font-weight:700;margin-bottom:8px;">Participant Futures Net OI (Contracts)</div>'
+            + oi_body
+            + "</div>",
+            unsafe_allow_html=True,
+        )
+    if posture_summary:
+        st.caption(f"**Institutional Posture Note:** {posture_summary}")
+
+
+def render_ibi_top5_cards(decisions_df: pd.DataFrame, footprints: List[Dict[str, Any]]) -> None:
+    """Render Top 5 Priority Spotlight cards with GoCharting/Screener/NSE links."""
+    import html as _html
+
+    if decisions_df is None or decisions_df.empty or "Stock" not in decisions_df.columns:
+        return
+    fp_map = {str(fp.get("symbol", "")).upper(): fp for fp in (footprints or []) if fp.get("symbol")}
+    non_avoid = decisions_df[decisions_df["Decision"].astype(str).str.upper() != "AVOID"] if "Decision" in decisions_df.columns else decisions_df
+    top5 = (non_avoid if not non_avoid.empty else decisions_df).head(5)
+
+    cards: List[str] = []
+    for i, (_, row) in enumerate(top5.iterrows(), 1):
+        sym = str(row.get("Stock", "")).upper()
+        fp = fp_map.get(sym, {})
+        dec = str(row.get("Decision", "WATCH")).upper()
+        tone = pill_tone_for_classification(dec)
+        vol_r = fp.get("vol_ratio_1d", row.get("Pre_5D_Vol"))
+        deliv = fp.get("delivery_pct")
+        ret1 = fp.get("ret_1d_pct")
+        ret1_s = f"{float(ret1):+.2f}%" if ret1 is not None else "N/A"
+        vol_s = f"{float(vol_r):.2f}x" if vol_r is not None and pd.notna(vol_r) else "N/A"
+        deliv_s = f"{float(deliv):.1f}%" if deliv is not None else "N/A"
+        cat_txt = _html.escape(str(row.get("Catalyst_Description") or row.get("Catalyst") or "")[:95])
+        entry_v = row.get("Entry_Trigger")
+        sl_v = row.get("Stop_Loss")
+        tgt_v = row.get("Target")
+        plan = (
+            f"Entry ₹{float(entry_v):,.1f} · SL ₹{float(sl_v):,.1f} · Tgt ₹{float(tgt_v):,.1f}"
+            if pd.notna(entry_v) and pd.notna(sl_v) and pd.notna(tgt_v)
+            else "Check Setup"
+        )
+        cards.append(
+            f'<div class="ibi-pcard">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">'
+            f'  <span><b style="color:#2563eb;">#{i}</b> <b>{_html.escape(sym)}</b> <span style="font-size:10px;opacity:0.7;">{_html.escape(str(row.get("Cap_Tier", "")))}</span></span>'
+            f'  <span class="go-pill {tone}">{_html.escape(dec)}</span>'
+            f"</div>"
+            f'<div style="font-size:11.5px;">1D <b>{_html.escape(ret1_s)}</b> · Vol <b>{_html.escape(vol_s)}</b> · Deliv <b>{_html.escape(deliv_s)}</b></div>'
+            f'<div style="font-size:11px;opacity:0.85;">{_html.escape(plan)}</div>'
+            f'<div style="font-size:11px;opacity:0.75;">{cat_txt}</div>'
+            f'<div style="font-size:11px;font-weight:600;display:flex;gap:8px;margin-top:auto;">'
+            f'  <a href="{_html.escape(gocharting_url(sym))}" target="_blank">GoChart</a>'
+            f'  <a href="{_html.escape(screener_url(sym))}" target="_blank">Screener</a>'
+            f'  <a href="{_html.escape(nse_quote_url(sym))}" target="_blank">NSE</a>'
+            f"</div>"
+            f"</div>"
+        )
+    st.markdown(f'<div class="ibi-p5grid">{"".join(cards)}</div>', unsafe_allow_html=True)
+

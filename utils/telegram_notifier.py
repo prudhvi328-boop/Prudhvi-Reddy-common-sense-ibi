@@ -31,6 +31,7 @@ from stage3_decision.alpha_hunter import AlphaHuntCandidate, hunt_best_daily_sto
 from stage3_decision.tve_framework import get_current_session_window_guidance
 
 DECISIONS_CSV = DATA_DIR / "common_sense_decisions.csv"
+LATEST_IBI_HTML = DATA_DIR / "latest_ibi_briefing.html"
 LATEST_IBI_MD = DATA_DIR / "latest_ibi_briefing.md"
 LATEST_IBI_PDF = DATA_DIR / "latest_ibi_briefing.pdf"
 TELEGRAM_API_BASE = "https://api.telegram.org/bot{token}/{method}"
@@ -227,14 +228,25 @@ def build_and_send_from_saved_state(
 
     att: Optional[Path] = None
     if attach_briefing:
-        if LATEST_IBI_MD.exists():
+        if BRIEFING_JSON_PATH.exists():
+            try:
+                from reports.ibi_html import write_ibi_briefing_html
+
+                write_ibi_briefing_html(briefing, decisions_df, LATEST_IBI_HTML)
+            except Exception:
+                pass
+        if LATEST_IBI_MD.exists() and not LATEST_IBI_HTML.exists():
             try:
                 from reports.ibi_pdf import write_ibi_briefing_pdf
 
                 write_ibi_briefing_pdf(LATEST_IBI_MD.read_text(encoding="utf-8"), LATEST_IBI_PDF)
             except Exception:
                 pass
-        att = LATEST_IBI_PDF if LATEST_IBI_PDF.exists() else (LATEST_IBI_MD if LATEST_IBI_MD.exists() else None)
+        att = (
+            LATEST_IBI_HTML
+            if LATEST_IBI_HTML.exists()
+            else (LATEST_IBI_PDF if LATEST_IBI_PDF.exists() else (LATEST_IBI_MD if LATEST_IBI_MD.exists() else None))
+        )
     out = send_telegram_alert(msg, attachment_path=att)
     out["hunt_count"] = len(hunts)
     return out

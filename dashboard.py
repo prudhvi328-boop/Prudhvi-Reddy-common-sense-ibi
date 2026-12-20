@@ -8,10 +8,12 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import streamlit as st
 
+import streamlit.components.v1 as components
+
 from config.settings import BRIEFING_JSON_PATH, DATA_DIR, JOURNAL_PATH
 from main import run_workflow
 from reports.ibi_briefing import build_ibi_briefing_from_dict
-from reports.ibi_pdf import render_ibi_briefing_pdf_bytes
+from reports.ibi_html import build_ibi_briefing_html
 from stage1_discovery.greyoak_movers import GREYOAK_UNUSUAL_URL, fetch_greyoak_unusual_volume
 from stage1_discovery.nse_unusual_scanner import gocharting_url, nse_quote_url, scan_nse_s1_unusual_volume, screener_url
 from stage1_discovery.pre_news_scanner import extract_last_3_sessions
@@ -29,6 +31,9 @@ from ui_greyoak import (
     greyoak_link_column,
     inject_greyoak_css,
     pill_tone_for_classification,
+    render_ibi_flow_visuals,
+    render_ibi_sector_heatmap,
+    render_ibi_top5_cards,
     render_quick_research_card,
     research_link_columns,
 )
@@ -39,6 +44,7 @@ st.set_page_config(page_title="Prudhvi Reddy – Common Sense Strategy", page_ic
 DECISIONS_CSV = DATA_DIR / "common_sense_decisions.csv"
 CHECKLIST_CSV = DATA_DIR / "investigation_checklist.csv"
 LATEST_IBI_MD = DATA_DIR / "latest_ibi_briefing.md"
+LATEST_IBI_HTML = DATA_DIR / "latest_ibi_briefing.html"
 
 NAV_SECTIONS = [
     "1. Regime Gate & Macro Transmission",
@@ -80,32 +86,41 @@ regime_lbl = mr.get("regime_label", "NOT RUN")
 gate_lbl = mr.get("regime_gate_status", "N/A")
 early_cnt = int(df["Signal_Classification"].isin(["EARLY ACCUMULATION", "PRE-CATALYST WATCH", "POSSIBLE ABSORPTION"]).sum()) if (not df.empty and "Signal_Classification" in df.columns) else 0
 trade_cands = int(df["Opening_Stance"].isin(["BUY", "WATCH", "WAIT"]).sum()) if (not df.empty and "Opening_Stance" in df.columns) else 0
+fii_net_v = fl.get("fii_net_cr")
+dii_net_v = fl.get("dii_net_cr")
+fii_dii_badge = (
+    f"FII {float(fii_net_v):+,.0f} Cr | DII {float(dii_net_v):+,.0f} Cr"
+    if fii_net_v is not None and dii_net_v is not None
+    else "FII/DII Pending"
+)
 
 st.markdown(
     f"""
     <div class="go-topbar">
       <div>
-        <span class="go-brand-tag">COMMON SENSE STRATEGY × IBI</span>
-        <span class="go-muted" style="margin-left:8px;">Macro → Sector → IBI Detection → Catalyst → Validation → Watchlist</span>
+        <span class="go-brand-tag">COMMON SENSE IBI INTELLIGENCE</span>
+        <span class="go-muted" style="margin-left:8px;">Macro → Sector Heatmap → S1 Footprints → TVE &amp; Common Sense Investigation → Watchlist</span>
       </div>
       <div>
-        <a href="{GREYOAK_UNUSUAL_URL}" target="_blank" class="go-brand-tag" style="text-decoration:none; margin-right:6px;">GreyOak Unusual Vol ↗</a>
+        <a href="https://gocharting.com/" target="_blank" class="go-brand-tag" style="text-decoration:none; margin-right:6px;">GoCharting Terminal ↗</a>
         <span class="go-pill {pill_tone_for_classification(regime_lbl)}">{regime_lbl}</span>
         <span class="go-pill {pill_tone_for_classification(gate_lbl)}">Gate: {gate_lbl}</span>
         <span class="go-pill go-pill-slate">NSE: {mr.get('latest_nse_trade_date', 'N/A')}</span>
+        <span class="go-pill go-pill-slate">Lag: {cov.get('delivery_stale_sessions', 'N/A')} sess</span>
+        <span class="go-pill go-pill-slate">{fii_dii_badge}</span>
       </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 st.title("Prudhvi Reddy – Common Sense Strategy")
-st.caption("Comprehensive Indian Equity News, Institutional Flows & Early Accumulation Intelligence (Zero Numeric Score)")
+st.caption("Institutional Behaviour Intelligence (IBI) — Interactive Dashboard Modeled on Single-File Intelligence Briefing (Zero Numeric Score)")
 
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Market Regime", regime_lbl, help=f"Latest NSE date: {mr.get('latest_nse_trade_date', 'N/A')}")
-c2.metric("Long-Setup Gate", gate_lbl, help=mr.get("gate_reason", ""))
-c3.metric("Early / Pre-Catalyst", early_cnt, help="Early Accumulation, Pre-Catalyst Watch, or Possible Absorption")
-c4.metric("Active Watch / Wait / Buy", trade_cands, help="Candidates on Opening Watchlist (non-REJECT)")
+c1.metric("Market Regime", regime_lbl, delta=f"VIX {mr.get('india_vix_display', 'N/A')} · {mr.get('sector_advances', 0)}A/{mr.get('sector_declines', 0)}D", help=f"Latest NSE date: {mr.get('latest_nse_trade_date', 'N/A')}")
+c2.metric("Long-Setup Gate", gate_lbl, delta=f"Coverage {cov.get('total_scanned', 0)}/{cov.get('total_targeted', 0)}", help=mr.get("gate_reason", ""))
+c3.metric("Early / Pre-Catalyst", early_cnt, delta=f"S1 Cash: {fii_dii_badge}", help="Early Accumulation, Pre-Catalyst Watch, or Possible Absorption")
+c4.metric("Active Watch / Wait / Buy", trade_cands, delta=f"{int((df['Decision'] == 'AVOID').sum()) if ('Decision' in df.columns and not df.empty) else 0} AVOID", help="Candidates on Opening Watchlist (non-REJECT)")
 
 st.divider()
 
@@ -121,6 +136,13 @@ fetcher = DataFetcher()
 if section == "1. Regime Gate & Macro Transmission":
     st.subheader(f"STEP 1 & 2 — Macro Regime ({regime_lbl}) & Sector Transmission")
     st.info(f"**Latest Completed NSE Date:** {mr.get('latest_nse_trade_date', 'N/A')} | **Session:** {mr.get('session_type', 'N/A')} | **Gate Reason:** {mr.get('gate_reason', '')}")
+    if briefing_data:
+        render_ibi_flow_visuals(fl, mr.get("institutional_posture_summary", ""))
+        sec_perf_s1 = mr.get("sector_performance", [])
+        if sec_perf_s1:
+            st.markdown("### Sector Heatmap (1D / 5D Transmission)")
+            render_ibi_sector_heatmap(sec_perf_s1)
+
     if mr.get("gate_lift_conditions"):
         st.markdown("**What Would Lift the Regime Gate:**")
         for cond in mr["gate_lift_conditions"]:
@@ -151,17 +173,25 @@ if section == "1. Regime Gate & Macro Transmission":
         st.write("No extraordinary macro/fiscal shocks active.")
 
     if briefing_data:
-        with st.expander("📄 View Full 6-Step IBI Integrated Briefing (STEPS 1–6)"):
+        with st.expander("🌐 Interactive HTML Intelligence Briefing (Mobile & Desktop Report)", expanded=False):
+            ibi_html = LATEST_IBI_HTML.read_text(encoding="utf-8") if LATEST_IBI_HTML.exists() else build_ibi_briefing_html(briefing_data, df)
             ibi_md = LATEST_IBI_MD.read_text(encoding="utf-8") if LATEST_IBI_MD.exists() else build_ibi_briefing_from_dict(briefing_data, df)
-            pdf_bytes = render_ibi_briefing_pdf_bytes(ibi_md)
-            st.download_button(
-                "📄 Download 6-Step IBI Briefing (.pdf)",
-                data=pdf_bytes,
-                file_name=f"ibi_briefing_{mr.get('latest_nse_trade_date', 'latest')}.pdf",
-                mime="application/pdf",
-                key="dl_ibi_pdf_s1",
+            dl1, dl2 = st.columns(2)
+            dl1.download_button(
+                "🌐 Download Interactive IBI Briefing (.html)",
+                data=ibi_html.encode("utf-8"),
+                file_name=f"ibi_briefing_{mr.get('latest_nse_trade_date', 'latest')}.html",
+                mime="text/html",
+                key="dl_ibi_html_s1",
             )
-            st.markdown(ibi_md)
+            dl2.download_button(
+                "📝 Download Raw Notes (.md)",
+                data=ibi_md.encode("utf-8"),
+                file_name=f"ibi_briefing_{mr.get('latest_nse_trade_date', 'latest')}.md",
+                mime="text/markdown",
+                key="dl_ibi_md_s1",
+            )
+            components.html(ibi_html, height=780, scrolling=True)
 
 elif section == "2. Intelligence & Catalysts":
     st.subheader("STEP 4 — Company Catalysts & News (Quality vs Regime Alignment)")
@@ -178,6 +208,7 @@ elif section == "2. Intelligence & Catalysts":
 elif section == "3. FII/DII, Derivatives & Bulk/Block Deals":
     st.subheader("STEP 1 & 3 — FII/DII Cash Flows, Participant Derivatives OI & Bulk/Block Deals")
     st.warning("Never mix provisional NSE cash figures with final NSDL/CDSL data. Matched two-sided bulk deals are NOT net accumulation.")
+    render_ibi_flow_visuals(fl, mr.get("institutional_posture_summary", ""))
     st.write(f"**Cash Flow Date:** `{fl.get('cash_trade_date', 'Unavailable')}` | **Status:** `{fl.get('cash_data_status', 'Unavailable')}`")
     cash_rows = [
         {"Participant": "FII / FPI", "Gross Buy (Cr)": fl.get("fii_gross_buy_cr"), "Gross Sell (Cr)": fl.get("fii_gross_sell_cr"), "Net (Cr)": fl.get("fii_net_cr")},
@@ -354,6 +385,7 @@ elif section == "6. Intraday VWAP & Open Checks":
 
 elif section == "7. Opening Watchlist & Decisions":
     st.subheader("STEP 6 — Priority Watchlist, Alpha Hunter & Regime-Gated Decisions")
+    render_ibi_top5_cards(df, footprints)
     if "Signal_Classification" in df.columns:
         bucket_tabs = st.tabs(
             [
@@ -489,18 +521,26 @@ elif section == "7. Opening Watchlist & Decisions":
             st.dataframe(linked_df[linked_df["Signal_Classification"].isin(["POST-REACTION / FADING", "DISTRIBUTION WARNING"])][cols], column_config=research_link_columns(), width="stretch", hide_index=True)
         with bucket_tabs[8]:
             if briefing_data:
+                ibi_html = LATEST_IBI_HTML.read_text(encoding="utf-8") if LATEST_IBI_HTML.exists() else build_ibi_briefing_html(briefing_data, df)
                 ibi_md = LATEST_IBI_MD.read_text(encoding="utf-8") if LATEST_IBI_MD.exists() else build_ibi_briefing_from_dict(briefing_data, df)
-                pdf_bytes = render_ibi_briefing_pdf_bytes(ibi_md)
-                st.download_button(
-                    "📄 Download 6-Step IBI Briefing (.pdf)",
-                    data=pdf_bytes,
-                    file_name=f"ibi_briefing_{mr.get('latest_nse_trade_date', 'latest')}.pdf",
-                    mime="application/pdf",
-                    key="dl_ibi_pdf_s7",
+                d_html, d_md = st.columns(2)
+                d_html.download_button(
+                    "🌐 Download Interactive IBI Briefing (.html)",
+                    data=ibi_html.encode("utf-8"),
+                    file_name=f"ibi_briefing_{mr.get('latest_nse_trade_date', 'latest')}.html",
+                    mime="text/html",
+                    key="dl_ibi_html_s7",
                 )
-                st.markdown(ibi_md)
+                d_md.download_button(
+                    "📝 Download Raw Notes (.md)",
+                    data=ibi_md.encode("utf-8"),
+                    file_name=f"ibi_briefing_{mr.get('latest_nse_trade_date', 'latest')}.md",
+                    mime="text/markdown",
+                    key="dl_ibi_md_s7",
+                )
+                components.html(ibi_html, height=820, scrolling=True)
             else:
-                st.info("Run the workflow to generate the 6-Step IBI Briefing.")
+                st.info("Run the workflow to generate the Interactive IBI Briefing.")
     else:
         st.dataframe(
             df[["Rank", "Stock", "Cap_Tier", "Candidate_Group", "Catalyst_Quality", "Regime_Alignment", "Signal_Classification", "Opening_Stance", "Decision", "Entry_Trigger", "Stop_Loss", "Target", "RR", "Reason"]],

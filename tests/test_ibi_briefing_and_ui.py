@@ -275,3 +275,101 @@ def test_ibi_briefing_pdf_renders_valid_pdf_bytes(tmp_path):
 
     out_pdf = write_ibi_briefing_pdf(sample_md, tmp_path / "briefing.pdf")
     assert out_pdf.exists() and out_pdf.stat().st_size == len(pdf_bytes)
+
+
+def test_ibi_briefing_html_self_contained_and_xss_safe(tmp_path):
+    from reports.ibi_html import build_ibi_briefing_html, write_ibi_briefing_html
+
+    sample_briefing = {
+        "briefing_date": "2026-12-18",
+        "macro_regime": {
+            "regime_label": "SELECTIVE / MIXED",
+            "regime_gate_status": "SELECTIVE",
+            "session_type": "post_close",
+            "latest_nse_trade_date": "2026-12-18",
+            "report_timestamp": "2026-12-20 14:15 IST",
+            "india_vix_display": "13.39",
+            "nifty_vs_200dma_pct": 7.15,
+            "sector_advances": 6,
+            "sector_declines": 3,
+            "institutional_posture_summary": "Balanced FII cash inflow with index futures hedge.",
+            "benchmarks": [{"name": "NIFTY 50", "close": 25728.55, "change_1d_pct": 0.27, "ret_5d_pct": -0.75, "ret_10d_pct": 0.12}],
+            "sector_performance": [{"name": "NIFTY IT", "change_1d_pct": 1.35, "ret_5d_pct": -4.38}],
+        },
+        "flows": {
+            "cash_trade_date": "18-Dec-2026",
+            "cash_data_status": "Provisional (NSE)",
+            "fii_net_cr": 4126.17,
+            "dii_net_cr": -150.79,
+            "combined_net_cr": 3975.38,
+            "derivatives_oi": {
+                "index_futures": {"FII": {"net": -94945}, "DII": {"net": 16998}},
+                "stock_futures": {"FII": {"net": 722782}, "DII": {"net": -4113831}},
+            },
+            "deal_analysis": [
+                {
+                    "symbol": "ATOMBERG",
+                    "deal_type": "BULK",
+                    "client_name": "FIDELITY FUNDS",
+                    "classification": "ONE_SIDED_BUY",
+                    "disclosed_activity": "Bought 8.1M @ 173.83",
+                    "interpretation": "One-sided disclosed buy",
+                    "source_url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements",
+                }
+            ],
+        },
+        "coverage": {"total_scanned": 91, "total_targeted": 92, "excluded_count": 0, "delivery_stale_sessions": 0},
+        "footprints": [
+            {
+                "symbol": "POLICYBZR",
+                "cap_tier": "LARGE",
+                "sector_name": "NIFTY FIN SERVICE",
+                "classification": "EARLY ACCUMULATION",
+                "latest_price": 1242.18,
+                "ret_1d_pct": 2.49,
+                "ret_5d_pct": 0.35,
+                "vol_ratio_1d": 2.28,
+                "delivery_pct": 52.0,
+                "rs_nifty_5d": 1.10,
+                "rs_sector_5d": 1.35,
+                "supporting_evidence": ["3-session volume buildup"],
+                "contradicting_evidence": ["Check <script>alert(1)</script> breakout"],
+            }
+        ],
+    }
+    decisions_df = pd.DataFrame(
+        [
+            {
+                "Rank": 1,
+                "Stock": "POLICYBZR",
+                "Cap_Tier": "LARGE",
+                "Catalyst": "Pre News Activity",
+                "Catalyst_Description": "Stealth 3D buildup </script><script>alert(1)</script>",
+                "Source_Type": "Pre-News Activity Scan",
+                "Verification": "UNVERIFIED",
+                "Reaction status": "EARLY DISCOVERY",
+                "Signal_Classification": "EARLY ACCUMULATION",
+                "Decision": "WATCH",
+                "Entry_Trigger": 1242.18,
+                "Max_Entry": 1260.81,
+                "Stop_Loss": 1183.12,
+                "Target": 1904.90,
+                "RR": 11.22,
+                "Reason": "Volume step-up with 52% delivery",
+                "Key_Risks": "HH/HL=False",
+                "Broadcast_Time": "2026-12-20T14:07:06+05:30",
+                "Source_URL": "https://www.nseindia.com/",
+            }
+        ]
+    )
+    html_out = build_ibi_briefing_html(sample_briefing, decisions_df, nse_s1_items=[])
+    assert html_out.startswith("<!DOCTYPE html>")
+    assert "https://gocharting.com/terminal?ticker=NSE:POLICYBZR" in html_out
+    assert "https://www.screener.in/company/POLICYBZR/consolidated/" in html_out
+    assert "https://www.nseindia.com/get-quotes/equity?symbol=POLICYBZR" in html_out
+    # Must not contain raw unescaped </script> from embedded JSON payload
+    assert "</script><script>alert(1)" not in html_out
+
+    out_file = write_ibi_briefing_html(sample_briefing, decisions_df, tmp_path / "briefing.html", nse_s1_items=[])
+    assert out_file.exists() and out_file.stat().st_size == len(html_out.encode("utf-8"))
+

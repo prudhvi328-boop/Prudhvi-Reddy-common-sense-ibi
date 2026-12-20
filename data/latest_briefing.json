@@ -5,7 +5,7 @@
     "regime_gate_status": "SELECTIVE",
     "session_type": "intraday",
     "latest_nse_trade_date": "2026-12-18",
-    "report_timestamp": "2026-12-20 13:57 IST",
+    "report_timestamp": "2026-12-20 14:52 IST",
     "confidence": "High",
     "india_vix_display": "13.39",
     "vix_discrepancy": "",
@@ -5014,7 +5014,7 @@
       "symbol": "DRREDDY",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY PHARMA",
-      "classification": "INSUFFICIENT EVIDENCE",
+      "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "Moderate",
       "latest_price": 1385.7,
       "latest_date": "2026-12-18",
@@ -5053,21 +5053,18 @@
       "first_delivery_signal_date": "2026-12-18",
       "first_rs_signal_date": "2026-12-07",
       "first_deal_date": "",
-      "first_news_date": "",
+      "first_news_date": "2026-12-20",
       "earliest_signal_date": "2026-12-07",
       "sessions_observed": 10,
       "move_since_first_signal_pct": -3.57,
-      "participation_preceded_news": null,
+      "participation_preceded_news": true,
       "dist_200dma_pct": 9.05,
       "consecutive_vol_rising": false,
       "supporting_evidence": [
         "Delivery 50.9% >= 50% LARGE threshold (indirect indicator only).",
         "5D Relative Strength vs NIFTY: +2.06%."
       ],
-      "contradicting_evidence": [
-        "Price is +9.1% above 200 DMA (> +6% extension limit).",
-        "No 2-3 session consecutive rising volume buildup."
-      ],
+      "contradicting_evidence": [],
       "invalidation_condition": "Invalidated on close below 20D support Rs 1348.20 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative catalyst contradiction."
     },
     {
