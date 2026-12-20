@@ -662,6 +662,7 @@ class ReportGenerator:
             saved["briefing_json"] = briefing_json
             try:
                 from reports.ibi_briefing import build_ibi_briefing_from_dict
+                from reports.ibi_pdf import write_ibi_briefing_pdf
 
                 b_json = json.loads(briefing_json.read_text(encoding="utf-8"))
                 ibi_md = build_ibi_briefing_from_dict(b_json, summary_df)
@@ -670,6 +671,11 @@ class ReportGenerator:
                 latest_ibi = self.data_dir / "latest_ibi_briefing.md"
                 latest_ibi.write_text(ibi_md, encoding="utf-8")
                 saved["ibi_briefing"] = ibi_path
+
+                ibi_pdf_path = self.reports_dir / f"ibi_briefing_{ts}.pdf"
+                write_ibi_briefing_pdf(ibi_md, ibi_pdf_path)
+                write_ibi_briefing_pdf(ibi_md, self.data_dir / "latest_ibi_briefing.pdf")
+                saved["ibi_briefing_pdf"] = ibi_pdf_path
             except Exception:
                 pass
         return saved

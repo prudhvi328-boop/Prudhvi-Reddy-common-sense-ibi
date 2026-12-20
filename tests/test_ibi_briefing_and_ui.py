@@ -255,3 +255,23 @@ def test_gocharting_floor_pivots_and_figure():
     fig = build_gocharting_pivot_figure("HONASA", df, pivot_tf="Daily")
     assert len(fig.data) == 2
     assert len(fig.layout.shapes) >= 7
+
+
+def test_ibi_briefing_pdf_renders_valid_pdf_bytes(tmp_path):
+    from reports.ibi_pdf import render_ibi_briefing_pdf_bytes, write_ibi_briefing_pdf
+
+    sample_md = (
+        "# Comprehensive Indian Equity News — 2026-12-19\n\n"
+        "## STEP 1 — MACRO & MARKET REGIME\n\n"
+        "NIFTY 50 at ₹25,660 (+0.03%) · Selective regime.\n\n"
+        "| Stock | Cap | 1D % | Vol vs 20D | Delivery % | Classification |\n"
+        "|---|---|---:|---:|---:|---|\n"
+        "| [TRENT](https://www.screener.in/company/TRENT/consolidated/) ([GoChart](https://gocharting.com/terminal?ticker=NSE:TRENT) · [NSE](https://www.nseindia.com/get-quotes/equity?symbol=TRENT)) | LARGE | -0.78% | 21.96x | 89.4% | **PRE-CATALYST WATCH** |\n\n"
+        "> Research & paper-first only.\n"
+    )
+    pdf_bytes = render_ibi_briefing_pdf_bytes(sample_md)
+    assert pdf_bytes.startswith(b"%PDF-")
+    assert len(pdf_bytes) > 1500
+
+    out_pdf = write_ibi_briefing_pdf(sample_md, tmp_path / "briefing.pdf")
+    assert out_pdf.exists() and out_pdf.stat().st_size == len(pdf_bytes)

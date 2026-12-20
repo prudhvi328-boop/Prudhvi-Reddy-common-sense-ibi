@@ -32,6 +32,7 @@ from stage3_decision.tve_framework import get_current_session_window_guidance
 
 DECISIONS_CSV = DATA_DIR / "common_sense_decisions.csv"
 LATEST_IBI_MD = DATA_DIR / "latest_ibi_briefing.md"
+LATEST_IBI_PDF = DATA_DIR / "latest_ibi_briefing.pdf"
 TELEGRAM_API_BASE = "https://api.telegram.org/bot{token}/{method}"
 
 
@@ -170,11 +171,12 @@ def send_telegram_alert(
     result: Dict[str, Any] = {"sent": True, "message_ok": True, "document_ok": False}
 
     if attachment_path and attachment_path.exists():
+        mime_type = "application/pdf" if attachment_path.suffix.lower() == ".pdf" else "text/markdown"
         with attachment_path.open("rb") as fh:
             doc_resp = requests.post(
                 TELEGRAM_API_BASE.format(token=token, method="sendDocument"),
                 data={"chat_id": cid, "caption": "6-Step IBI Integrated Briefing"},
-                files={"document": (attachment_path.name, fh, "text/markdown")},
+                files={"document": (attachment_path.name, fh, mime_type)},
                 timeout=timeout,
             )
             doc_resp.raise_for_status()
@@ -223,7 +225,16 @@ def build_and_send_from_saved_state(
     if dry_run:
         return {"sent": False, "dry_run": True, "preview": msg, "hunt_count": len(hunts)}
 
-    att = LATEST_IBI_MD if (attach_briefing and LATEST_IBI_MD.exists()) else None
+    att: Optional[Path] = None
+    if attach_briefing:
+        if LATEST_IBI_MD.exists():
+            try:
+                from reports.ibi_pdf import write_ibi_briefing_pdf
+
+                write_ibi_briefing_pdf(LATEST_IBI_MD.read_text(encoding="utf-8"), LATEST_IBI_PDF)
+            except Exception:
+                pass
+        att = LATEST_IBI_PDF if LATEST_IBI_PDF.exists() else (LATEST_IBI_MD if LATEST_IBI_MD.exists() else None)
     out = send_telegram_alert(msg, attachment_path=att)
     out["hunt_count"] = len(hunts)
     return out

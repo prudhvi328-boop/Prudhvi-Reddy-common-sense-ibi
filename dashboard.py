@@ -11,6 +11,7 @@ import streamlit as st
 from config.settings import BRIEFING_JSON_PATH, DATA_DIR, JOURNAL_PATH
 from main import run_workflow
 from reports.ibi_briefing import build_ibi_briefing_from_dict
+from reports.ibi_pdf import render_ibi_briefing_pdf_bytes
 from stage1_discovery.greyoak_movers import GREYOAK_UNUSUAL_URL, fetch_greyoak_unusual_volume
 from stage1_discovery.nse_unusual_scanner import gocharting_url, nse_quote_url, scan_nse_s1_unusual_volume, screener_url
 from stage1_discovery.pre_news_scanner import extract_last_3_sessions
@@ -152,11 +153,13 @@ if section == "1. Regime Gate & Macro Transmission":
     if briefing_data:
         with st.expander("📄 View Full 6-Step IBI Integrated Briefing (STEPS 1–6)"):
             ibi_md = LATEST_IBI_MD.read_text(encoding="utf-8") if LATEST_IBI_MD.exists() else build_ibi_briefing_from_dict(briefing_data, df)
+            pdf_bytes = render_ibi_briefing_pdf_bytes(ibi_md)
             st.download_button(
-                "Download 6-Step IBI Briefing (.md)",
-                data=ibi_md,
-                file_name=f"ibi_briefing_{mr.get('latest_nse_trade_date', 'latest')}.md",
-                mime="text/markdown",
+                "📄 Download 6-Step IBI Briefing (.pdf)",
+                data=pdf_bytes,
+                file_name=f"ibi_briefing_{mr.get('latest_nse_trade_date', 'latest')}.pdf",
+                mime="application/pdf",
+                key="dl_ibi_pdf_s1",
             )
             st.markdown(ibi_md)
 
@@ -487,11 +490,13 @@ elif section == "7. Opening Watchlist & Decisions":
         with bucket_tabs[8]:
             if briefing_data:
                 ibi_md = LATEST_IBI_MD.read_text(encoding="utf-8") if LATEST_IBI_MD.exists() else build_ibi_briefing_from_dict(briefing_data, df)
+                pdf_bytes = render_ibi_briefing_pdf_bytes(ibi_md)
                 st.download_button(
-                    "Download 6-Step IBI Briefing (.md)",
-                    data=ibi_md,
-                    file_name=f"ibi_briefing_{mr.get('latest_nse_trade_date', 'latest')}.md",
-                    mime="text/markdown",
+                    "📄 Download 6-Step IBI Briefing (.pdf)",
+                    data=pdf_bytes,
+                    file_name=f"ibi_briefing_{mr.get('latest_nse_trade_date', 'latest')}.pdf",
+                    mime="application/pdf",
+                    key="dl_ibi_pdf_s7",
                 )
                 st.markdown(ibi_md)
             else:
