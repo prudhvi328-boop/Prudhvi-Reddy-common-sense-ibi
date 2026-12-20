@@ -114,3 +114,33 @@ def test_dry_run_from_saved_state_and_workflow_files_exist():
     assert 'cron: "25 10 * * 1-5"' in wf_txt
     assert "TELEGRAM_BOT_TOKEN" in wf_txt
     assert "TELEGRAM_CHAT_ID" in wf_txt
+    assert "latest_ibi_briefing.html" in wf_txt
+
+
+def test_telegram_sends_html_briefing_with_text_html_mime(tmp_path, monkeypatch):
+    html_doc = tmp_path / "latest_ibi_briefing.html"
+    html_doc.write_text("<!DOCTYPE html><html><body>OK</body></html>", encoding="utf-8")
+
+    mock_resp = MagicMock()
+    mock_resp.raise_for_status.return_value = None
+    with patch("utils.telegram_notifier.requests.post", return_value=mock_resp) as post_mock:
+        res = send_telegram_alert(
+            "<b>IBI</b>",
+            bot_token="123:ABC",
+            chat_id="999",
+            attachment_path=html_doc,
+        )
+    assert res["document_ok"] is True
+    assert res["attachment_name"] == "latest_ibi_briefing.html"
+    doc_call_files = post_mock.call_args_list[1].kwargs["files"]
+    assert doc_call_files["document"][0] == "latest_ibi_briefing.html"
+    assert doc_call_files["document"][2] == "text/html"
+
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123:ABC")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "999")
+    monkeypatch.setattr("utils.telegram_notifier.LATEST_IBI_HTML", html_doc)
+    with patch("utils.telegram_notifier.requests.post", return_value=mock_resp) as post_mock2:
+        res2 = build_and_send_from_saved_state(enable_live_greyoak=False, attach_briefing=True, dry_run=False)
+    assert res2["document_ok"] is True
+    assert res2["attachment_name"] == "latest_ibi_briefing.html"
+    assert post_mock2.call_args_list[1].kwargs["files"]["document"][0] == "latest_ibi_briefing.html"

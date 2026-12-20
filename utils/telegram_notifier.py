@@ -172,16 +172,26 @@ def send_telegram_alert(
     result: Dict[str, Any] = {"sent": True, "message_ok": True, "document_ok": False}
 
     if attachment_path and attachment_path.exists():
-        mime_type = "application/pdf" if attachment_path.suffix.lower() == ".pdf" else "text/markdown"
+        suf = attachment_path.suffix.lower()
+        if suf == ".html":
+            mime_type = "text/html"
+            cap = "Interactive Common Sense IBI Briefing (HTML — open in browser)"
+        elif suf == ".pdf":
+            mime_type = "application/pdf"
+            cap = "6-Step IBI Integrated Briefing (PDF)"
+        else:
+            mime_type = "text/markdown"
+            cap = "6-Step IBI Integrated Briefing (MD)"
         with attachment_path.open("rb") as fh:
             doc_resp = requests.post(
                 TELEGRAM_API_BASE.format(token=token, method="sendDocument"),
-                data={"chat_id": cid, "caption": "6-Step IBI Integrated Briefing"},
+                data={"chat_id": cid, "caption": cap},
                 files={"document": (attachment_path.name, fh, mime_type)},
                 timeout=timeout,
             )
             doc_resp.raise_for_status()
             result["document_ok"] = True
+            result["attachment_name"] = attachment_path.name
 
     return result
 
@@ -232,9 +242,14 @@ def build_and_send_from_saved_state(
             try:
                 from reports.ibi_html import write_ibi_briefing_html
 
-                write_ibi_briefing_html(briefing, decisions_df, LATEST_IBI_HTML)
-            except Exception:
-                pass
+                write_ibi_briefing_html(
+                    briefing_data=briefing_data,
+                    decisions_df=decisions_df,
+                    out_path=LATEST_IBI_HTML,
+                    nse_s1_items=s1_items,
+                )
+            except Exception as exc:
+                print(f"[telegram_notifier] HTML briefing generation fallback: {exc}")
         if LATEST_IBI_MD.exists() and not LATEST_IBI_HTML.exists():
             try:
                 from reports.ibi_pdf import write_ibi_briefing_pdf

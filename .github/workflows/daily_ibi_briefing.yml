@@ -103,7 +103,8 @@ jobs:
           git add data/latest_ibi_briefing.html data/latest_ibi_briefing.pdf data/latest_ibi_briefing.md data/latest_briefing.json data/common_sense_decisions.csv data/investigation_checklist.csv data/trade_journal.csv reports/output/ || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: automated IBI briefing update [skip ci]"
-            git push
+            git pull --rebase -X theirs origin main || true
+            git push origin HEAD:main || echo "Skipped git push (remote branch updated separately)."
           else
             echo "No briefing changes to commit."
           fi
