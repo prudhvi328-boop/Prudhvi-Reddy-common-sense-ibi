@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Common Sense IBI — Intelligence Briefing (2026-12-21)</title>
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--pos:#059669;--neg:#dc2626;--warn:#d97706;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.45;}
+a{color:var(--accent);text-decoration:none;}a:hover{text-decoration:underline;}
+.ribbon{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid #2563eb;}
+.ribbon h1{font-size:17px;font-weight:700;letter-spacing:-.2px;}
+.ribbon-sub{font-size:11.5px;color:#cbd5e1;margin-top:3px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.rbadge{background:#334155;color:#f1f5f9;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;}
+.ribbon-right{text-align:right;font-size:11.5px;color:#cbd5e1;display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.btn-mini{background:#1e40af;color:#fff;border:1px solid #3b82f6;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;font-weight:600;}
+.btn-mini:hover{background:#1d4ed8;}
+.wrap{max-width:1440px;margin:0 auto;padding:14px 16px 32px;display:flex;flex-direction:column;gap:14px;}
+.kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+@media(max-width:980px){.kgrid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:560px){.kgrid{grid-template-columns:1fr;}}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:0 1px 2px rgba(15,23,42,.04);}
+.klbl{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:700;margin-bottom:4px;}
+.kval{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.ksub{font-size:11.5px;color:var(--muted);}
+.g2{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;}
+@media(max-width:1024px){.g2{grid-template-columns:1fr;}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 1px 2px rgba(15,23,42,.04);}
+.ctitle{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.csub{font-size:11.5px;color:var(--muted);font-weight:500;}
+.bar-list{display:flex;flex-direction:column;gap:7px;margin-bottom:10px;}
+.bar-row{display:grid;grid-template-columns:108px 1fr 112px;gap:8px;align-items:center;font-size:12px;}
+.bar-lbl{font-weight:600;color:#334155;}
+.bar-track{background:#e2e8f0;height:9px;border-radius:999px;overflow:hidden;}
+.bar-track.thin{height:6px;}
+.bar-fill{height:100%;border-radius:999px;}
+.bar-val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;}
+.oi-wrap{display:flex;flex-direction:column;gap:7px;margin-top:8px;}
+.oi-row{display:grid;grid-template-columns:82px 1fr;gap:8px;align-items:center;padding:5px 8px;background:#f8fafc;border:1px solid #eef2f7;border-radius:7px;}
+.oi-part{font-weight:700;font-size:12px;color:#1e293b;}
+.oi-bars{display:flex;flex-direction:column;gap:4px;}
+.oi-line{display:grid;grid-template-columns:46px 1fr 76px;gap:6px;align-items:center;font-size:11px;}
+.oi-tag{color:var(--muted);font-weight:600;}
+.oi-num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;}
+.note-box{margin-top:10px;padding:8px 10px;background:#f8fafc;border-left:3px solid #94a3b8;border-radius:6px;font-size:11.5px;color:#334155;}
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px;margin-bottom:10px;}
+.sec-tile{border-radius:8px;padding:7px 9px;border:1px solid var(--line);}
+.sec-bull2{background:#ecfdf5;border-color:#a7f3d0;color:#065f46;}
+.sec-bull1{background:#f0fdf4;border-color:#bbf7d0;color:#166534;}
+.sec-flat{background:#f8fafc;border-color:#e2e8f0;color:#334155;}
+.sec-bear1{background:#fff7ed;border-color:#fed7aa;color:#9a3412;}
+.sec-bear2{background:#fef2f2;border-color:#fecaca;color:#991b1b;}
+.sec-name{font-weight:700;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sec-1d{font-size:12.5px;font-weight:800;margin-top:2px;}
+.sec-5d{font-size:10.5px;opacity:.85;}
+.p5grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;}
+@media(max-width:1180px){.p5grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:720px){.p5grid{grid-template-columns:1fr;}}
+.pcard{border:1px solid var(--line);border-top:3px solid #2563eb;border-radius:9px;padding:10px 11px;background:#fff;cursor:pointer;transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;gap:5px;}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,23,42,.08);}
+.pcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;}
+.rank-dot{font-size:11px;font-weight:800;color:#2563eb;margin-right:3px;}
+.psym{font-size:14px;font-weight:800;color:var(--ink);}
+.pcap{font-size:10px;color:var(--muted);font-weight:700;margin-left:4px;}
+.pmetrics{display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:#334155;}
+.pplan{font-size:11px;color:#1e293b;background:#f8fafc;padding:4px 6px;border-radius:5px;}
+.pnote{font-size:11px;color:var(--muted);}
+.plinks{display:flex;gap:8px;font-size:11px;font-weight:600;margin-top:auto;padding-top:2px;}
+.strip2{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:12px;}
+@media(max-width:860px){.strip2{grid-template-columns:1fr;}}
+.avoid-row{padding:5px 7px;border-radius:6px;background:#fef2f2;border:1px solid #fecaca;margin-bottom:5px;font-size:11.5px;cursor:pointer;}
+.tve-box{padding:10px 12px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;font-size:12px;}
+.pill{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;}
+.p-g{background:#dcfce7;color:#166534;}
+.p-b{background:#dbeafe;color:#1e40af;}
+.p-a{background:#fef3c7;color:#92400e;}
+.p-r{background:#fee2e2;color:#991b1b;}
+.p-gy{background:#e2e8f0;color:#334155;}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.chips{display:flex;flex-wrap:wrap;gap:5px;}
+.chip{border:1px solid #cbd5e1;background:#f8fafc;color:#334155;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:600;cursor:pointer;}
+.chip.on{background:#0f172a;color:#fff;border-color:#0f172a;}
+.srch-wrap{display:flex;align-items:center;gap:8px;}
+#srch{border:1px solid #cbd5e1;border-radius:7px;padding:5px 10px;font-size:12px;min-width:210px;}
+.tscroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:#f1f5f9;color:#334155;font-weight:700;text-align:left;padding:7px 8px;border-bottom:2px solid #cbd5e1;white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.3px;}
+td{padding:7px 8px;border-bottom:1px solid #eef2f7;vertical-align:top;}
+tr.mRow:hover{background:#f8fafc;}
+tr.hi-row{background:#eff6ff !important;}
+.pos{color:var(--pos);font-weight:700;}
+.neg{color:var(--neg);font-weight:700;}
+.neu{color:#475569;}
+.muted{color:var(--muted);}
+.expBtn{border:1px solid #cbd5e1;background:#fff;border-radius:5px;width:24px;height:24px;font-weight:800;cursor:pointer;color:#0f172a;}
+.hid{display:none;}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;}
+@media(max-width:860px){.dgrid{grid-template-columns:1fr;}}
+.dbox{background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:9px 11px;font-size:11.5px;}
+.dbox h4{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#1e293b;margin-bottom:5px;border-bottom:1px solid #f1f5f9;padding-bottom:3px;}
+.slinks{font-size:10.5px;margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;}
+details.card{padding:10px 14px;}
+details summary{cursor:pointer;font-weight:700;font-size:13.5px;color:#0f172a;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+details summary::-webkit-details-marker{display:none;}
+details[open] summary{margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line);}
+.disc{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;font-size:11.5px;color:#78350f;}
+</style>
+</head>
+<body>
+<header class="ribbon">
+  <div>
+    <h1>Prudhvi Reddy — Common Sense IBI Intelligence Briefing</h1>
+    <div class="ribbon-sub">
+      <span class="rbadge">Data As Of: 2026-12-21</span>
+      <span class="rbadge" style="background:#1e40af;">Session State: POST_CLOSE</span>
+      <span class="rbadge">Regime Gate: SELECTIVE</span>
+      <span class="rbadge">Delivery Lag: 0 session(s)</span>
+      <span class="rbadge">Coverage: 90 / 91 (0 excl)</span>
+    </div>
+  </div>
+  <div class="ribbon-right">
+    <div>Generated: <b>2026-12-22 21:50 IST</b></div>
+    <div>Open-World Intake + Market Reality Validation · Cap Priority: LARGE &gt; MID &gt; SMALL &gt; MICRO</div>
+    <button id="szBtn" class="btn-mini" type="button">Check HTML Size</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- KPI Strip -->
+  <section class="kgrid">
+    <div class="kcard">
+      <div class="klbl">1. Market Regime &amp; Volatility</div>
+      <div class="kval">BROAD RISK-OFF <span class="pill p-r">SELECTIVE</span></div>
+      <div class="ksub">India VIX: <b>13.62</b> · Nifty vs 200 DMA: <b>+6.45%</b> · Sectors: <b>1A / 8D</b></div>
+    </div>
+    <div class="kcard">
+      <div class="klbl">2. FII / DII Cash Flows</div>
+      <div class="kval">+₹797.13 Cr <span class="pill p-gy">Provisional (NSE)</span></div>
+      <div class="ksub">Date: <b>22-Dec-2026</b> · FII: <b>-₹2,534.31 Cr</b> · DII: <b>+₹3,331.44 Cr</b></div>
+    </div>
+    <div class="kcard">
+      <div class="klbl">3. FII Derivatives OI</div>
+      <div class="kval">Idx -104,670 | Stk +724,406</div>
+      <div class="ksub">Source: NSE Clearing participant OI · Compare index hedging vs single-stock exposure carefully</div>
+    </div>
+    <div class="kcard">
+      <div class="klbl">4. Decision Queue &amp; S1 Footprints</div>
+      <div class="kval">23 Stocks <span class="pill p-b">5 WATCH · 6 WAIT · 12 AVOID</span></div>
+      <div class="ksub">BUY/Eligible: <b>0</b> · S1 Unusual Delivery: <b>0</b> · Intraday Churn (&lt;25%): <b>0</b></div>
+    </div>
+  </section>
+
+  <!-- Step 1 & 2 Visual Row -->
+  <section class="g2">
+    <div class="card">
+      <div class="ctitle">
+        <span>Step 1 — Institutional Cash &amp; Participant Derivatives OI</span>
+        <span class="csub">22-Dec-2026 · Provisional (NSE)</span>
+      </div>
+      <div class="bar-list"><div class="bar-row"><div class="bar-lbl">FII / FPI Net</div><div class="bar-track"><div class="bar-fill" style="width:76.1%;background:#dc2626;"></div></div><div class="bar-val" style="color:#dc2626;">-₹2,534.31 Cr</div></div><div class="bar-row"><div class="bar-lbl">DII Net</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#059669;"></div></div><div class="bar-val" style="color:#059669;">+₹3,331.44 Cr</div></div><div class="bar-row"><div class="bar-lbl">Combined Net</div><div class="bar-track"><div class="bar-fill" style="width:23.9%;background:#059669;"></div></div><div class="bar-val" style="color:#059669;">+₹797.13 Cr</div></div></div>
+      <div style="font-size:12px;font-weight:700;color:#334155;margin:8px 0 4px;">NSE Participant Futures Net OI (Contracts)</div>
+      <div class="oi-wrap"><div class="oi-row"><div class="oi-part">FII</div><div class="oi-bars">  <div class="oi-line"><span class="oi-tag">Idx Fut</span>    <div class="bar-track thin"><div class="bar-fill" style="width:2.5%;background:#dc2626;"></div></div>    <span class="oi-num" style="color:#dc2626;">-104,670</span></div>  <div class="oi-line"><span class="oi-tag">Stk Fut</span>    <div class="bar-track thin"><div class="bar-fill" style="width:17.3%;background:#0284c7;"></div></div>    <span class="oi-num" style="color:#0284c7;">+724,406</span></div></div></div><div class="oi-row"><div class="oi-part">DII</div><div class="oi-bars">  <div class="oi-line"><span class="oi-tag">Idx Fut</span>    <div class="bar-track thin"><div class="bar-fill" style="width:2.0%;background:#059669;"></div></div>    <span class="oi-num" style="color:#059669;">+8,513</span></div>  <div class="oi-line"><span class="oi-tag">Stk Fut</span>    <div class="bar-track thin"><div class="bar-fill" style="width:100.0%;background:#d97706;"></div></div>    <span class="oi-num" style="color:#d97706;">-4,180,315</span></div></div></div><div class="oi-row"><div class="oi-part">Proprietary</div><div class="oi-bars">  <div class="oi-line"><span class="oi-tag">Idx Fut</span>    <div class="bar-track thin"><div class="bar-fill" style="width:2.0%;background:#dc2626;"></div></div>    <span class="oi-num" style="color:#dc2626;">-24,206</span></div>  <div class="oi-line"><span class="oi-tag">Stk Fut</span>    <div class="bar-track thin"><div class="bar-fill" style="width:7.9%;background:#0284c7;"></div></div>    <span class="oi-num" style="color:#0284c7;">+330,045</span></div></div></div><div class="oi-row"><div class="oi-part">Clients</div><div class="oi-bars">  <div class="oi-line"><span class="oi-tag">Idx Fut</span>    <div class="bar-track thin"><div class="bar-fill" style="width:2.9%;background:#059669;"></div></div>    <span class="oi-num" style="color:#059669;">+120,363</span></div>  <div class="oi-line"><span class="oi-tag">Stk Fut</span>    <div class="bar-track thin"><div class="bar-fill" style="width:74.8%;background:#0284c7;"></div></div>    <span class="oi-num" style="color:#0284c7;">+3,125,864</span></div></div></div></div>
+      <div class="note-box"><b>Posture Note:</b> Cash (22-Dec-2026, Provisional (NSE)): FII/FPI -2,534.31 Cr vs DII +3,331.44 Cr (combined +797.13 Cr). FII derivatives (2026-12-22): net-short index futures (-104,670) alongside net-long stock futures (724,406). This is compatible with selective single-stock exposure paired with defensive index hedging (plausible interpretation, not proof of intent; options/multi-leg positions cannot establish directional conviction from OI alone).</div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">
+        <span>Step 2 — Sector Heatmap &amp; Benchmark Indices</span>
+        <span class="csub">1D / 5D Sector Transmission</span>
+      </div>
+      <div class="sec-grid"><div class="sec-tile sec-flat"><div class="sec-name">IT</div><div class="sec-1d">1D +0.15%</div><div class="sec-5d">5D -3.52%</div></div><div class="sec-tile sec-bear1"><div class="sec-name">AUTO</div><div class="sec-1d">1D -0.54%</div><div class="sec-5d">5D -1.51%</div></div><div class="sec-tile sec-bear2"><div class="sec-name">PHARMA</div><div class="sec-1d">1D -1.47%</div><div class="sec-5d">5D +1.97%</div></div><div class="sec-tile sec-bear2"><div class="sec-name">METAL</div><div class="sec-1d">1D -1.61%</div><div class="sec-5d">5D -1.94%</div></div><div class="sec-tile sec-bear1"><div class="sec-name">FMCG</div><div class="sec-1d">1D -1.11%</div><div class="sec-5d">5D -0.50%</div></div><div class="sec-tile sec-bear1"><div class="sec-name">ENERGY</div><div class="sec-1d">1D -0.70%</div><div class="sec-5d">5D -0.95%</div></div><div class="sec-tile sec-bear1"><div class="sec-name">INFRA</div><div class="sec-1d">1D -0.58%</div><div class="sec-5d">5D -1.05%</div></div><div class="sec-tile sec-bear2"><div class="sec-name">PSU BANK</div><div class="sec-1d">1D -4.30%</div><div class="sec-5d">5D -4.49%</div></div><div class="sec-tile sec-flat"><div class="sec-name">REALTY</div><div class="sec-1d">1D -0.07%</div><div class="sec-5d">5D -3.26%</div></div><div class="sec-tile sec-flat"><div class="sec-name">MEDIA</div><div class="sec-1d">1D N/A</div><div class="sec-5d">5D N/A</div></div></div>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Benchmark</th><th>Close</th><th>1D %</th><th>5D %</th><th>10D %</th></tr></thead>
+          <tbody><tr><td><b>NIFTY 50</b></td><td>25,562.55</td><td class="neg">-0.65%</td><td class="neg">-1.42%</td><td class="neg">-1.38%</td></tr><tr><td><b>SENSEX</b></td><td>82,756.25</td><td class="neg">-0.63%</td><td class="neg">-2.02%</td><td class="neg">-1.96%</td></tr><tr><td><b>NIFTY BANK</b></td><td>62,906.95</td><td class="neg">-1.57%</td><td class="neg">-2.31%</td><td class="neg">-2.11%</td></tr><tr><td><b>NIFTY SMALLCAP 100</b></td><td>19,594.30</td><td class="pos">N/A</td><td class="pos">N/A</td><td class="pos">N/A</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 3: Top 5 Spotlight + Avoid / TVE Sizing -->
+  <section class="card">
+    <div class="ctitle">
+      <span>Step 3 — Top 5 Priority Spotlight &amp; Next-Session Desk</span>
+      <span class="csub">Click any card to focus &amp; expand its investigation in the Master Ledger below</span>
+    </div>
+    <div class="p5grid">
+            <div class="pcard" style="border-top-color:#94a3b8;background:#f8fafc;cursor:default;">
+              <div class="pcard-top">
+                <span style="font-size:11px;font-weight:700;color:#475569;">Slot 1 · Early Accumulation</span>
+                <span class="pill p-gy">EMPTY SLOT</span>
+              </div>
+              <div class="muted" style="font-size:11.5px;margin-top:6px;">No qualifying non-late candidate in <b>EARLY_DISCOVERY</b> today. Slot preserved unfilled (no backfilling).</div>
+            </div>
+            
+            <div class="pcard" style="border-top-color:#94a3b8;background:#f8fafc;cursor:default;">
+              <div class="pcard-top">
+                <span style="font-size:11px;font-weight:700;color:#475569;">Slot 2 · Developing Absorption</span>
+                <span class="pill p-gy">EMPTY SLOT</span>
+              </div>
+              <div class="muted" style="font-size:11.5px;margin-top:6px;">No qualifying non-late candidate in <b>DEVELOPING_ACCUMULATION</b> today. Slot preserved unfilled (no backfilling).</div>
+            </div>
+            
+        <div class="pcard" onclick="focusStock('HINDALCO')">
+          <div style="font-size:10.5px;font-weight:700;color:#1e40af;">Slot 3 · Catalyst Emerging · <span class="pill p-gy">R0_FILING</span></div>
+          <div class="pcard-top">
+            <div>
+              <span class="psym">HINDALCO</span>
+              <span class="pcap">LARGE (verified)</span>
+            </div>
+            <span class="pill p-a">WAIT</span>
+          </div>
+          <div class="pmetrics">
+            <span>1D: <b class="pos">+0.16%</b></span>
+            <span>Vol: <b>0.59x</b></span>
+            <span>Deliv: <b>56.8%</b></span>
+          </div>
+          <div class="pnote"><b class="pos">Support:</b> Delivery 56.8% &gt;= 50% LARGE threshold (indirect indicator only).; 5D Relati</div>
+          <div class="pnote"><b class="neg">Counter:</b> DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 </div>
+          <div class="pnote"><b>Next:</b> Check opening gap is contained and buyers defend value zone / VWAP.</div>
+          <div class="pnote"><b>Invalidation:</b> Invalidated on close below 20D support Rs 879.30 on rising volume</div>
+          <div class="plinks" onclick="event.stopPropagation();">
+            <a href="https://gocharting.com/terminal?ticker=NSE:HINDALCO" target="_blank" rel="noopener">GoChart</a>
+            <a href="https://www.screener.in/company/HINDALCO/consolidated/" target="_blank" rel="noopener">Screener</a>
+            <a href="https://www.nseindia.com/get-quotes/equity?symbol=HINDALCO" target="_blank" rel="noopener">NSE</a>
+          </div>
+        </div>
+        
+            <div class="pcard" style="border-top-color:#94a3b8;background:#f8fafc;cursor:default;">
+              <div class="pcard-top">
+                <span style="font-size:11px;font-weight:700;color:#475569;">Slot 4 · Confirmed Momentum</span>
+                <span class="pill p-gy">EMPTY SLOT</span>
+              </div>
+              <div class="muted" style="font-size:11.5px;margin-top:6px;">No qualifying non-late candidate in <b>CONFIRMED_MOMENTUM</b> today. Slot preserved unfilled (no backfilling).</div>
+            </div>
+            
+        <div class="pcard" onclick="focusStock('INDUSINDBK')">
+          <div style="font-size:10.5px;font-weight:700;color:#1e40af;">Slot 5 · Top Eligible / High-Conviction · <span class="pill p-gy">R0_FILING</span></div>
+          <div class="pcard-top">
+            <div>
+              <span class="psym">INDUSINDBK</span>
+              <span class="pcap">LARGE (verified)</span>
+            </div>
+            <span class="pill p-a">WAIT</span>
+          </div>
+          <div class="pmetrics">
+            <span>1D: <b class="neg">-0.48%</b></span>
+            <span>Vol: <b>0.78x</b></span>
+            <span>Deliv: <b>46.6%</b></span>
+          </div>
+          <div class="pnote"><b class="pos">Support:</b> 5D Relative Strength vs NIFTY: +4.24%.</div>
+          <div class="pnote"><b class="neg">Counter:</b> DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 </div>
+          <div class="pnote"><b>Next:</b> Check opening gap is contained and buyers defend value zone / VWAP.</div>
+          <div class="pnote"><b>Invalidation:</b> Invalidated on close below 20D support Rs 895.40 on rising volume</div>
+          <div class="plinks" onclick="event.stopPropagation();">
+            <a href="https://gocharting.com/terminal?ticker=NSE:INDUSINDBK" target="_blank" rel="noopener">GoChart</a>
+            <a href="https://www.screener.in/company/INDUSINDBK/consolidated/" target="_blank" rel="noopener">Screener</a>
+            <a href="https://www.nseindia.com/get-quotes/equity?symbol=INDUSINDBK" target="_blank" rel="noopener">NSE</a>
+          </div>
+        </div>
+        </div>
+
+    <div class="strip2">
+      <div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:#991b1b;">Distribution / AVOID Watch (8 flagged)</div>
+        <div class="avoid-row" onclick="focusStock('ONIXSOLAR')"><b>ONIXSOLAR</b> <span class="pill p-r">AVOID</span> <span class="muted">Institutional selling: are institutions reducing exposure? (Disclosed SELL deal(s) in ONIX</span></div><div class="avoid-row" onclick="focusStock('CRAFTSMAN')"><b>CRAFTSMAN</b> <span class="pill p-r">AVOID</span> <span class="muted">DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); rout</span></div><div class="avoid-row" onclick="focusStock('HNDFDS')"><b>HNDFDS</b> <span class="pill p-r">AVOID</span> <span class="muted">20D avg turnover Rs 4.31 Cr &lt; MID gate (Rs 5.0 Cr).</span></div><div class="avoid-row" onclick="focusStock('MINDTECK')"><b>MINDTECK</b> <span class="pill p-r">AVOID</span> <span class="muted">20D avg turnover Rs 0.16 Cr &lt; MICRO gate (Rs 1.0 Cr).; DMA structure gate failed for EARLY</span></div><div class="avoid-row" onclick="focusStock('POLYMED')"><b>POLYMED</b> <span class="pill p-r">AVOID</span> <span class="muted">Substantial prior expansion already occurred (5D 16.03%, 10D 20.7%).</span></div><div class="avoid-row" onclick="focusStock('BLS')"><b>BLS</b> <span class="pill p-r">AVOID</span> <span class="muted">Substantial prior expansion already occurred (5D 17.52%, 10D 18.66%).</span></div>
+      </div>
+      <div class="tve-box">
+        <div style="font-weight:700;color:#1e40af;margin-bottom:4px;">TVE Position Sizing &amp; Session Guidance (Additive)</div>
+        <div><b>Formula:</b> <code>Qty = floor(Max Risk ₹ / (Entry − Stop Loss))</code></div>
+        <div style="margin-top:3px;"><b>Default Plan:</b> Capital ₹100,000 · Risk 1.0% = <b>₹1,000</b> max risk/trade (excludes STT, brokerage &amp; overnight gap slippage).</div>
+        <div style="margin-top:4px;"><b>Current Window:</b> Post-Close: Review full-day closing strength, delivery %, and next-day value zones.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 4 & 5: Unified Master Stock Ledger -->
+  <section class="card" id="ledgerCard">
+    <div class="ctitle">
+      <span>Step 4 &amp; 5 — Unified Master Stock Ledger (23 Evaluated Stocks)</span>
+      <span class="csub" id="rcnt">Showing 23 of 23 symbols</span>
+    </div>
+    <div class="toolbar">
+      <div class="chips">
+        <button type="button" class="chip on" data-f="ALL">ALL (23)</button>
+        <button type="button" class="chip" data-f="WATCH">WATCH</button>
+        <button type="button" class="chip" data-f="WAIT">WAIT</button>
+        <button type="button" class="chip" data-f="AVOID">AVOID</button>
+        <button type="button" class="chip" data-f="A">A · Early Accum</button>
+        <button type="button" class="chip" data-f="B">B · Momentum</button>
+        <button type="button" class="chip" data-f="C">C · Value/Absorb</button>
+        <button type="button" class="chip" data-f="D">D · Pre-Cat/Break</button>
+        <button type="button" class="chip" data-f="DIST">DIST Warning</button>
+        <button type="button" class="chip" data-f="HDEL">Deliv ≥ 50%</button>
+      </div>
+      <div class="srch-wrap">
+        <input id="srch" type="search" placeholder="Search stock, sector, or catalyst..."/>
+      </div>
+    </div>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Stock &amp; Charts</th>
+            <th>Cap</th>
+            <th>1D / 5D</th>
+            <th>Vol 20D</th>
+            <th>Deliv %</th>
+            <th>RS 5D (N / Sec)</th>
+            <th>TVE / IBI</th>
+            <th>Decision</th>
+            <th>Entry / SL / Target</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="mtb"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Step 6: Collapsible Appendices -->
+  <details class="card" open>
+    <summary><span>Appendix A — NSE S1 High-Delivery Unusual Volume Leaders (0)</span><span class="csub">Official NSE sec_bhavdata_full</span></summary>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Symbol &amp; Links</th><th>1D %</th><th>Turnover</th><th>Deliv %</th><th>RVOL 20D</th><th>Deliv Ratio</th><th>Action</th></tr></thead>
+        <tbody id="s1tb"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span>Appendix B — Low-Delivery / Intraday Churn Watch (&lt;25% Delivery · 0)</span><span class="csub">High volume with weak delivery requires strict verification</span></summary>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Symbol &amp; Links</th><th>1D %</th><th>Turnover</th><th>Deliv %</th><th>RVOL 20D</th><th>Risk Warning</th></tr></thead>
+        <tbody id="chtb"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span>Appendix C — Reconciled NSE Bulk &amp; Block Deals (25)</span><span class="csub">Counterparty &amp; matched-trade reconciliation preserved</span></summary>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Deal &amp; Client</th><th>Classification</th><th>Disclosed Activity &amp; Interpretation</th></tr></thead>
+        <tbody id="dltb"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <section class="disc">
+    <b>Methodological &amp; Risk Safeguards:</b> Common Sense Strategy separates observed S1/exchange facts, calculated indicators (50/200 DMA, RVOL, Delivery %, RS, Floor Pivots), and hypotheses. Provisional NSE FII/DII figures, unverified media catalysts, and delivery percentages do not independently prove institutional intent. Existing 50/200 DMA, gap, VWAP, and stop-loss rules remain authoritative. This report is an analytical research briefing, not automated order execution.
+  </section>
+</main>
+
+<script>
+const S = [{"rank": 1, "sym": "HINDALCO", "cap": "LARGE", "cap_verified": true, "sector": "UNMAPPED / NSE CASH", "indices": "None mapped", "prov": "R0_FILING", "mat": "LOW", "is_proc": false, "stage": "CATALYST_EMERGING", "exec_stance": "DEFER_WAIT", "pv_hyp": "ORDINARY", "claim": "[R0_FILING] Claimed Exchange Corporate Disclosure: Board Meeting (Financial Results) on 12-Feb-2027 — To inter-alia consider and approve the Unaudited Financial", "ret1": 0.16, "ret1_s": "+0.16%", "ret5_s": "-0.27%", "vol": 0.59, "vol_s": "0.59x", "deliv": 56.79, "deliv_s": "56.8%", "rs_n_s": "+1.15 pp", "rs_s_s": "N/A", "af": "C", "af_desc": "C — Value Entry Ready", "ibi_cls": "PRE-CATALYST WATCH", "dec": "WAIT", "entry": "₹926.11", "max_entry": "₹940.00", "sl": "₹905.75", "tgt": "₹991.90", "rr": "3.23R", "catalyst": "Board Meeting (Financial Results) on 12-Feb-2027 — To inter-alia consider and approve the Unaudited Financial results of the Company for the Quarter and nine mo", "cat_type": "Corporate Actions (NSE Board Meeting)", "src_type": "Official Announcement", "verif": "CONFIRMED EXCHANGE FILING", "reaction": "EARLY DISCOVERY", "btime": "22-Dec-2026 17:26:52", "sig_dates": "1st Vol: N/A | 1st Deliv: 2026-12-22 | Earliest: 2026-12-14 (7 sess)", "tve_trends": "M:DOWNTREND · W:ESTABLISHED_UPTREND · D:UPTREND", "dma": "20D: 917.94 | 50D: 913.97 | 200D: 975.4", "cpr": "Pivot 924.83 | BC 922.42 – TC 927.25", "zones": "Near 20 DMA (+0.4%), Near 50 DMA (+0.8%), Inside/Near CPR (922.4–927.2)", "liq": "LIQUID_PASS (20D Avg ₹581.8 Cr)", "tve_qty": "49 sh (₹45,379)", "support": "Delivery 56.8% >= 50% LARGE threshold (indirect indicator only).; 5D Relative Strength vs NIFTY: +1.15%.", "contra": "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.", "inval": "Invalidated on close below 20D support Rs 879.30 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negativ", "next_chk": "Check opening gap is contained and buyers defend value zone / VWAP.", "src_url": "https://nsearchives.nseindia.in/corporate/HINDALCOIND_22122026172621_BM_Intimation_Dec26_final_signed.pdf", "gochart": "https://gocharting.com/terminal?ticker=NSE:HINDALCO", "screener": "https://www.screener.in/company/HINDALCO/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=HINDALCO"}, {"rank": 2, "sym": "INDUSINDBK", "cap": "LARGE", "cap_verified": true, "sector": "UNMAPPED / NSE CASH", "indices": "None mapped", "prov": "R0_FILING", "mat": "LOW", "is_proc": false, "stage": "CATALYST_EMERGING", "exec_stance": "DEFER_WAIT", "pv_hyp": "ORDINARY", "claim": "[R0_FILING] Claimed Exchange Corporate Disclosure: Board Meeting (Financial Results) on 23-Jan-2027 — IndusInd Bank Limited has informed NSE that the meeting of", "ret1": -0.48, "ret1_s": "-0.48%", "ret5_s": "+2.82%", "vol": 0.78, "vol_s": "0.78x", "deliv": 46.59, "deliv_s": "46.6%", "rs_n_s": "+4.24 pp", "rs_s_s": "N/A", "af": "C", "af_desc": "C — Value Entry Ready", "ibi_cls": "PRE-CATALYST WATCH", "dec": "WAIT", "entry": "₹995.80", "max_entry": "₹1,010.74", "sl": "₹956.79", "tgt": "₹1,073.82", "rr": "2.00R", "catalyst": "Board Meeting (Financial Results) on 23-Jan-2027 — IndusInd Bank Limited has informed NSE that the meeting of the Board of Directors of the Company is scheduled", "cat_type": "Corporate Actions (NSE Board Meeting)", "src_type": "Official Announcement", "verif": "CONFIRMED EXCHANGE FILING", "reaction": "EARLY DISCOVERY", "btime": "22-Dec-2026 16:43:13", "sig_dates": "1st Vol: 2026-12-18 | 1st Deliv: N/A | Earliest: 2026-12-09 (10 sess)", "tve_trends": "M:UPTREND · W:ESTABLISHED_UPTREND · D:UPTREND", "dma": "20D: 965.05 | 50D: 916.49 | 200D: 926.63", "cpr": "Pivot 997.33 | BC 996.49 – TC 998.18", "zones": "Inside/Near CPR (996.5–998.2)", "liq": "LIQUID_PASS (20D Avg ₹285.1 Cr)", "tve_qty": "25 sh (₹24,895)", "support": "5D Relative Strength vs NIFTY: +4.24%.", "contra": "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.", "inval": "Invalidated on close below 20D support Rs 895.40 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negativ", "next_chk": "Check opening gap is contained and buyers defend value zone / VWAP.", "src_url": "https://nsearchives.nseindia.in/corporate/INDUSINDBK3_22122026164154_Final.pdf", "gochart": "https://gocharting.com/terminal?ticker=NSE:INDUSINDBK", "screener": "https://www.screener.in/company/INDUSINDBK/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=INDUSINDBK"}, {"rank": 3, "sym": "DRREDDY", "cap": "LARGE", "cap_verified": true, "sector": "NIFTY PHARMA", "indices": "NIFTY PHARMA", "prov": "R0_FILING", "mat": "LOW", "is_proc": false, "stage": "CATALYST_EMERGING", "exec_stance": "DEFER_WAIT", "pv_hyp": "ORDINARY", "claim": "[R0_FILING] Claimed Exchange Corporate Disclosure: Board Meeting (Financial Results) on 21-Jan-2027 — To consider and approve the Unaudited Standalone andConsol", "ret1": -0.44, "ret1_s": "-0.44%", "ret5_s": "-4.50%", "vol": 0.67, "vol_s": "0.67x", "deliv": 50.46, "deliv_s": "50.5%", "rs_n_s": "-3.08 pp", "rs_s_s": "-6.47 pp", "af": "A", "af_desc": "A — Early Accumulation", "ibi_cls": "PRE-CATALYST WATCH", "dec": "WAIT", "entry": "₹1,327.81", "max_entry": "₹1,347.73", "sl": "₹1,304.54", "tgt": "₹1,452.30", "rr": "5.35R", "catalyst": "Board Meeting (Financial Results) on 21-Jan-2027 — To consider and approve the Unaudited Standalone andConsolidated Financial Results of the Company for the qua", "cat_type": "Corporate Actions (NSE Board Meeting)", "src_type": "Official Announcement", "verif": "CONFIRMED EXCHANGE FILING", "reaction": "EARLY DISCOVERY", "btime": "22-Dec-2026 17:35:46", "sig_dates": "1st Vol: 2026-12-21 | 1st Deliv: 2026-12-22 | Earliest: 2026-12-17 (4 sess)", "tve_trends": "M:UPTREND · W:SIDEWAYS · D:DOWNTREND", "dma": "20D: 1387.0 | 50D: 1347.4 | 200D: 1267.29", "cpr": "Pivot 1335.0 | BC 1331.0 – TC 1339.0", "zones": "Near 50 DMA (-1.9%), Inside/Near CPR (1331.0–1339.0), Near 20D Demand/Support (Rs 1313.0)", "liq": "LIQUID_PASS (20D Avg ₹353.1 Cr)", "tve_qty": "42 sh (₹55,768)", "support": "Delivery 50.5% >= 50% LARGE threshold (indirect indicator only).", "contra": "Is the broader market supportive? (Regime=Bearish (Nifty 5D=-1.42%)); DRREDDY exposure requires manual busines", "inval": "Invalidated on close below 20D support Rs 1311.10 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative cata", "next_chk": "Monitor whether delivery accumulation persists and an official catalyst emerges.", "src_url": "https://nsearchives.nseindia.in/corporate/DRREDDY_22122026173521_DRL_SE_intimation_Trading_window_closure_signed.pdf", "gochart": "https://gocharting.com/terminal?ticker=NSE:DRREDDY", "screener": "https://www.screener.in/company/DRREDDY/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=DRREDDY"}, {"rank": 4, "sym": "ONESOURCE", "cap": "MID", "cap_verified": true, "sector": "UNMAPPED / NSE CASH", "indices": "None mapped", "prov": "R0_FILING", "mat": "MEDIUM", "is_proc": false, "stage": "CATALYST_EMERGING", "exec_stance": "DEFER_WAIT", "pv_hyp": "ORDINARY", "claim": "[R0_FILING] Claimed Exchange Corporate Disclosure: Updates: 'Intimation of ESG Rating from NSE Sustainability Ratings & Analytics Limited'.", "ret1": -2.73, "ret1_s": "-2.73%", "ret5_s": "-6.02%", "vol": 0.85, "vol_s": "0.85x", "deliv": 53.78, "deliv_s": "53.8%", "rs_n_s": "-4.60 pp", "rs_s_s": "N/A", "af": "A", "af_desc": "A — Early Accumulation", "ibi_cls": "PRE-CATALYST WATCH", "dec": "WAIT", "entry": "₹1,322.08", "max_entry": "₹1,341.91", "sl": "₹1,299.37", "tgt": "₹1,688.00", "rr": "16.11R", "catalyst": "Updates: 'Intimation of ESG Rating from NSE Sustainability Ratings & Analytics Limited'.", "cat_type": "Sector Developments (NSE Announcement)", "src_type": "Official Announcement", "verif": "CONFIRMED EXCHANGE FILING", "reaction": "EARLY DISCOVERY", "btime": "2026-12-22 19:56:13", "sig_dates": "1st Vol: 2026-12-11 | 1st Deliv: N/A | Earliest: 2026-12-11 (8 sess)", "tve_trends": "M:DOWNTREND · W:ESTABLISHED_DOWNTREND · D:DOWNTREND", "dma": "20D: 1447.28 | 50D: 1493.38 | 200D: 1577.17", "cpr": "Pivot 1357.93 | BC 1355.17 – TC 1360.7", "zones": "Near 20D Demand/Support (Rs 1336.7)", "liq": "LIQUID_PASS (20D Avg ₹50.2 Cr)", "tve_qty": "44 sh (₹58,172)", "support": "Wait on ONESOURCE: market confirmation is Deferred, regime alignment is Adverse", "contra": "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.", "inval": "Invalidated on close below 20D support Rs 1305.90 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negati", "next_chk": "Monitor whether delivery accumulation persists and an official catalyst emerges.", "src_url": "https://nsearchives.nseindia.in/corporate/ONESOURCECDMO_22122026195528_OS_NSE_ESG_Ratings_Intimation.pdf", "gochart": "https://gocharting.com/terminal?ticker=NSE:ONESOURCE", "screener": "https://www.screener.in/company/ONESOURCE/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=ONESOURCE"}, {"rank": 5, "sym": "CANFINHOME", "cap": "MID", "cap_verified": true, "sector": "UNMAPPED / NSE CASH", "indices": "None mapped", "prov": "R0_FILING", "mat": "LOW", "is_proc": false, "stage": "CATALYST_EMERGING", "exec_stance": "DEFER_WAIT", "pv_hyp": "ORDINARY", "claim": "[R0_FILING] Claimed Exchange Corporate Disclosure: Record Date: Can Fin Homes Limited has informed the Exchange that Record date for the purpose of Dividend is ", "ret1": -3.26, "ret1_s": "-3.26%", "ret5_s": "-1.04%", "vol": 0.88, "vol_s": "0.88x", "deliv": 38.94, "deliv_s": "38.9%", "rs_n_s": "+0.38 pp", "rs_s_s": "N/A", "af": "C", "af_desc": "C — Value Entry Ready", "ibi_cls": "PRE-CATALYST WATCH", "dec": "WAIT", "entry": "₹758.52", "max_entry": "₹769.90", "sl": "₹735.21", "tgt": "₹808.85", "rr": "2.16R", "catalyst": "Record Date: Can Fin Homes Limited has informed the Exchange that Record date for the purpose of Dividend is 29-Dec-2026.", "cat_type": "Corporate Actions (NSE Announcement)", "src_type": "Official Announcement", "verif": "CONFIRMED EXCHANGE FILING", "reaction": "EARLY DISCOVERY", "btime": "2026-12-22 19:59:25", "sig_dates": "1st Vol: 2026-12-21 | 1st Deliv: N/A | Earliest: 2026-12-17 (4 sess)", "tve_trends": "M:CONSOLIDATION · W:SIDEWAYS · D:UPTREND_PULLBACK", "dma": "20D: 772.2 | 50D: 756.17 | 200D: 810.74", "cpr": "Pivot 769.25 | BC 763.8 – TC 774.7", "zones": "Near 20 DMA (-2.3%), Near 50 DMA (-0.2%), Near 20D Demand/Support (Rs 738.9)", "liq": "LIQUID_PASS (20D Avg ₹11.2 Cr)", "tve_qty": "42 sh (₹31,858)", "support": "5D Relative Strength vs NIFTY: +0.38%.", "contra": "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.", "inval": "Invalidated on close below 20D support Rs 738.90 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negativ", "next_chk": "Check opening gap is contained and buyers defend value zone / VWAP.", "src_url": "https://nsearchives.nseindia.in/corporate/CANFINHOME_22122026195847_OUTCOMEOFBM.pdf", "gochart": "https://gocharting.com/terminal?ticker=NSE:CANFINHOME", "screener": "https://www.screener.in/company/CANFINHOME/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=CANFINHOME"}, {"rank": 6, "sym": "MAHLIFE", "cap": "MID", "cap_verified": true, "sector": "UNMAPPED / NSE CASH", "indices": "None mapped", "prov": "R0_FILING", "mat": "LOW", "is_proc": false, "stage": "CATALYST_EMERGING", "exec_stance": "DEFER_WAIT", "pv_hyp": "ORDINARY", "claim": "[R0_FILING] Claimed Exchange Corporate Disclosure: Board Meeting (Financial Results/Other business matters) on 28-Jan-2027 — To, inter-alia, consider and approv", "ret1": -0.72, "ret1_s": "-0.72%", "ret5_s": "-1.39%", "vol": 0.8, "vol_s": "0.80x", "deliv": 41.93, "deliv_s": "41.9%", "rs_n_s": "+0.03 pp", "rs_s_s": "N/A", "af": "A", "af_desc": "A — Early Accumulation", "ibi_cls": "PRE-CATALYST WATCH", "dec": "WAIT", "entry": "₹289.29", "max_entry": "₹293.63", "sl": "₹281.14", "tgt": "₹364.85", "rr": "9.27R", "catalyst": "Board Meeting (Financial Results/Other business matters) on 28-Jan-2027 — To, inter-alia, consider and approve the the Unaudited Standalone and Consolidated Fin", "cat_type": "Corporate Actions (NSE Board Meeting)", "src_type": "Official Announcement", "verif": "CONFIRMED EXCHANGE FILING", "reaction": "EARLY DISCOVERY", "btime": "22-Dec-2026 16:40:22", "sig_dates": "1st Vol: 2026-12-15 | 1st Deliv: N/A | Earliest: 2026-12-15 (6 sess)", "tve_trends": "M:DOWNTREND · W:ESTABLISHED_DOWNTREND · D:DOWNTREND", "dma": "20D: 295.54 | 50D: 312.85 | 200D: 341.73", "cpr": "Pivot 289.18 | BC 288.8 – TC 289.57", "zones": "Inside/Near CPR (288.8–289.6)", "liq": "LIQUID_PASS (20D Avg ₹8.9 Cr)", "tve_qty": "122 sh (₹35,293)", "support": "5D Relative Strength vs NIFTY: +0.03%.", "contra": "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.", "inval": "Invalidated on close below 20D support Rs 276.70 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negativ", "next_chk": "Monitor whether delivery accumulation persists and an official catalyst emerges.", "src_url": "https://nsearchives.nseindia.in/corporate/MAHLIFE1_22122026163954_IntimationofBoardMeetingandTradingWindowClosure.pdf", "gochart": "https://gocharting.com/terminal?ticker=NSE:MAHLIFE", "screener": "https://www.screener.in/company/MAHLIFE/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=MAHLIFE"}, {"rank": 7, "sym": "FSL", "cap": "LARGE", "cap_verified": true, "sector": "NIFTY IT", "indices": "NIFTY IT", "prov": "R3_FOOTPRINT_ONLY", "mat": "LOW", "is_proc": false, "stage": "CATALYST_EMERGING", "exec_stance": "INVESTIGATE_EARLY", "pv_hyp": "ORDINARY", "claim": "[R3_FOOTPRINT_ONLY] Claimed Price / Volume Participation Signal: PRE-CATALYST WATCH: 1.74x 20D volume, 1D 1.97%, 5D 4.9% (no confirmed filing)", "ret1": 1.97, "ret1_s": "+1.97%", "ret5_s": "+4.90%", "vol": 1.74, "vol_s": "1.74x", "deliv": 40.67, "deliv_s": "40.7%", "rs_n_s": "+6.32 pp", "rs_s_s": "+8.42 pp", "af": "D", "af_desc": "D — Breakout Ready", "ibi_cls": "PRE-CATALYST WATCH", "dec": "WATCH", "entry": "₹304.90", "max_entry": "₹309.47", "sl": "₹293.72", "tgt": "₹327.26", "rr": "2.00R", "catalyst": "PRE-CATALYST WATCH: 1.74x 20D volume, 1D 1.97%, 5D 4.9% (no confirmed filing)", "cat_type": "Pre News Activity (Multi-Horizon Footprint Detector)", "src_type": "Participation Detector", "verif": "UNVERIFIED (PARTICIPATION DETECTOR — KEEP UNCERTAINTY VISIBLE)", "reaction": "UNVERIFIED", "btime": "2026-12-22T15:30:00+05:30", "sig_dates": "1st Vol: 2026-12-22 | 1st Deliv: N/A | Earliest: 2026-12-09 (10 sess)", "tve_trends": "M:UPTREND · W:ESTABLISHED_UPTREND · D:UPTREND", "dma": "20D: 291.33 | 50D: 289.37 | 200D: 259.87", "cpr": "Pivot 298.22 | BC 297.83 – TC 298.61", "zones": "Breakout / Retest Zone (20D High Rs 302.6)", "liq": "LIQUID_PASS (20D Avg ₹28.7 Cr)", "tve_qty": "89 sh (₹27,136)", "support": "Volume 1.74x 20D avg (Turnover Rs 51.95 Cr vs avg Rs 28.37 Cr).; 5D Relative Strength vs NIFTY: +6.32%.", "contra": "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.", "inval": "Invalidated on close below 20D support Rs 272.00 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst ", "next_chk": "Confirm breakout holds above resistance on sustained volume/VWAP in next session.", "src_url": "", "gochart": "https://gocharting.com/terminal?ticker=NSE:FSL", "screener": "https://www.screener.in/company/FSL/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=FSL"}, {"rank": 8, "sym": "AMBUJACEM", "cap": "LARGE", "cap_verified": true, "sector": "NIFTY INFRA", "indices": "NIFTY INFRA", "prov": "R3_FOOTPRINT_ONLY", "mat": "LOW", "is_proc": false, "stage": "CATALYST_EMERGING", "exec_stance": "INVESTIGATE_EARLY", "pv_hyp": "ORDINARY", "claim": "[R3_FOOTPRINT_ONLY] Claimed Price / Volume Participation Signal: PRE-CATALYST WATCH: 1.69x 20D volume, 1D -0.17%, 5D -9.71% (no confirmed filing)", "ret1": -0.17, "ret1_s": "-0.17%", "ret5_s": "-9.71%", "vol": 1.69, "vol_s": "1.69x", "deliv": 43.28, "deliv_s": "43.3%", "rs_n_s": "-8.29 pp", "rs_s_s": "-8.66 pp", "af": "A", "af_desc": "A — Early Accumulation", "ibi_cls": "PRE-CATALYST WATCH", "dec": "WATCH", "entry": "₹325.32", "max_entry": "₹330.20", "sl": "₹313.92", "tgt": "₹405.00", "rr": "6.99R", "catalyst": "PRE-CATALYST WATCH: 1.69x 20D volume, 1D -0.17%, 5D -9.71% (no confirmed filing)", "cat_type": "Pre News Activity (Multi-Horizon Footprint Detector)", "src_type": "Participation Detector", "verif": "UNVERIFIED (PARTICIPATION DETECTOR — KEEP UNCERTAINTY VISIBLE)", "reaction": "UNVERIFIED", "btime": "2026-12-22T15:30:00+05:30", "sig_dates": "1st Vol: 2026-12-16 | 1st Deliv: N/A | Earliest: 2026-12-16 (5 sess)", "tve_trends": "M:DOWNTREND · W:ESTABLISHED_DOWNTREND · D:DOWNTREND", "dma": "20D: 365.76 | 50D: 368.37 | 200D: 410.14", "cpr": "Pivot 330.28 | BC 327.27 – TC 333.3", "zones": "Near 20D Demand/Support (Rs 324.2)", "liq": "LIQUID_PASS (20D Avg ₹81.8 Cr)", "tve_qty": "87 sh (₹28,303)", "support": "Volume 1.69x 20D avg (Turnover Rs 138.35 Cr vs avg Rs 93.31 Cr).", "contra": "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.", "inval": "Invalidated on close below 20D support Rs 315.50 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative cataly", "next_chk": "Monitor whether delivery accumulation persists and an official catalyst emerges.", "src_url": "", "gochart": "https://gocharting.com/terminal?ticker=NSE:AMBUJACEM", "screener": "https://www.screener.in/company/AMBUJACEM/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=AMBUJACEM"}, {"rank": 9, "sym": "RVNL", "cap": "LARGE", "cap_verified": true, "sector": "NIFTY INFRA", "indices": "NIFTY INFRA", "prov": "R2_CHANNEL_LEAD", "mat": "LOW", "is_proc": false, "stage": "CATALYST_EMERGING", "exec_stance": "INVESTIGATE_EARLY", "pv_hyp": "ORDINARY", "claim": "[R2_CHANNEL_LEAD] Claimed Unconfirmed Media / Rumour / Theme: RVNL dividend 2026: Stock with over 400% returns in 5 yrs fixes board meeting date to announce amo", "ret1": -0.16, "ret1_s": "-0.16%", "ret5_s": "-1.23%", "vol": 1.18, "vol_s": "1.18x", "deliv": 24.04, "deliv_s": "24.0%", "rs_n_s": "+0.19 pp", "rs_s_s": "-0.18 pp", "af": "A", "af_desc": "A — Early Accumulation", "ibi_cls": "PRE-CATALYST WATCH", "dec": "WATCH", "entry": "₹182.51", "max_entry": "₹185.25", "sl": "₹175.92", "tgt": "₹220.32", "rr": "5.74R", "catalyst": "RVNL dividend 2026: Stock with over 400% returns in 5 yrs fixes board meeting date to announce amount, record date", "cat_type": "General Update (LiveMint RSS)", "src_type": "Media Report", "verif": "UNVERIFIED (MEDIA REPORT — KEEP UNCERTAINTY VISIBLE)", "reaction": "UNVERIFIED", "btime": "2026-12-22T13:13:34+05:30", "sig_dates": "1st Vol: 2026-12-17 | 1st Deliv: N/A | Earliest: 2026-12-17 (4 sess)", "tve_trends": "M:DOWNTREND · W:ESTABLISHED_DOWNTREND · D:DOWNTREND", "dma": "20D: 186.45 | 50D: 189.64 | 200D: 231.23", "cpr": "Pivot 183.06 | BC 182.48 – TC 183.64", "zones": "Inside/Near CPR (182.5–183.6), Near 20D Demand/Support (Rs 178.6)", "liq": "CAUTION_THIN (20D Avg ₹102.0 Cr)", "tve_qty": "151 sh (₹27,559)", "support": "5D Relative Strength vs NIFTY: +0.19%.", "contra": "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.", "inval": "Invalidated on close below 20D support Rs 176.80 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative cataly", "next_chk": "High volume with low delivery; watch next session delivery % and price stability.", "src_url": "https://www.livemint.com/market/stock-market-news/rvnl-dividend-2026-stock-with-over-400-returns-in-5-yrs-fixed-board-meeting-date-to-announce-amount-check-record-date-11797924790794.html", "gochart": "https://gocharting.com/terminal?ticker=NSE:RVNL", "screener": "https://www.screener.in/company/RVNL/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=RVNL"}, {"rank": 10, "sym": "HAL", "cap": "LARGE", "cap_verified": true, "sector": "NIFTY INFRA", "indices": "NIFTY INFRA", "prov": "R2_CHANNEL_LEAD", "mat": "LOW", "is_proc": false, "stage": "CATALYST_EMERGING", "exec_stance": "INVESTIGATE_EARLY", "pv_hyp": "ORDINARY", "claim": "[R2_CHANNEL_LEAD] Claimed Unconfirmed Media / Rumour / Theme: Religare's 10 stock picks for 2027: M&amp;M, HAL, PNB among stocks with up to 31% upside. Right ti", "ret1": -0.22, "ret1_s": "-0.22%", "ret5_s": "+4.37%", "vol": 0.78, "vol_s": "0.78x", "deliv": 35.15, "deliv_s": "35.1%", "rs_n_s": "+5.79 pp", "rs_s_s": "+5.42 pp", "af": "C", "af_desc": "C — Value Entry Ready", "ibi_cls": "PRE-CATALYST WATCH", "dec": "WATCH", "entry": "₹5,778.75", "max_entry": "₹5,865.43", "sl": "₹5,591.30", "tgt": "₹6,153.65", "rr": "2.00R", "catalyst": "Religare's 10 stock picks for 2027: M&amp;M, HAL, PNB among stocks with up to 31% upside. Right time to invest?", "cat_type": "General Update (LiveMint RSS)", "src_type": "Media Report", "verif": "UNVERIFIED (MEDIA REPORT — KEEP UNCERTAINTY VISIBLE)", "reaction": "UNVERIFIED", "btime": "2026-12-22T20:24:14+05:30", "sig_dates": "1st Vol: 2026-12-10 | 1st Deliv: N/A | Earliest: 2026-12-10 (9 sess)", "tve_trends": "M:UPTREND · W:ESTABLISHED_UPTREND · D:UPTREND", "dma": "20D: 5415.92 | 50D: 5082.18 | 200D: 4602.44", "cpr": "Pivot 5811.83 | BC 5787.17 – TC 5836.5", "zones": "Inside/Near CPR (5787.2–5836.5)", "liq": "LIQUID_PASS (20D Avg ₹680.6 Cr)", "tve_qty": "5 sh (₹28,894)", "support": "5D Relative Strength vs NIFTY: +5.79%.", "contra": "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.", "inval": "Invalidated on close below 20D support Rs 4791.70 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catal", "next_chk": "Check opening gap is contained and buyers defend value zone / VWAP.", "src_url": "https://www.livemint.com/market/stock-market-news/religares-10-stock-picks-for-2027-m-m-hal-pnb-among-stocks-with-up-to-31-upside-right-time-to-invest-11797950041318.html", "gochart": "https://gocharting.com/terminal?ticker=NSE:HAL", "screener": "https://www.screener.in/company/HAL/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=HAL"}, {"rank": 11, "sym": "BELRISE", "cap": "LARGE", "cap_verified": true, "sector": "NIFTY AUTO", "indices": "NIFTY AUTO", "prov": "R3_FOOTPRINT_ONLY", "mat": "LOW", "is_proc": false, "stage": "LATE_MOMENTUM", "exec_stance": "INVESTIGATE_EARLY", "pv_hyp": "CHURN", "claim": "[R3_FOOTPRINT_ONLY] Claimed Price / Volume Participation Signal: LATE DISCOVERY: 5.08x 20D volume, 1D -0.3%, 5D 15.27% (no confirmed filing)", "ret1": -0.3, "ret1_s": "-0.30%", "ret5_s": "+15.27%", "vol": 5.08, "vol_s": "5.08x", "deliv": 9.97, "deliv_s": "10.0%", "rs_n_s": "+16.69 pp", "rs_s_s": "+16.78 pp", "af": "E", "af_desc": "E — Wait / Avoid", "ibi_cls": "LATE DISCOVERY", "dec": "WATCH", "entry": "₹280.23", "max_entry": "₹284.43", "sl": "₹268.32", "tgt": "₹304.05", "rr": "2.00R", "catalyst": "LATE DISCOVERY: 5.08x 20D volume, 1D -0.3%, 5D 15.27% (no confirmed filing)", "cat_type": "Pre News Activity (Multi-Horizon Footprint Detector)", "src_type": "Participation Detector", "verif": "UNVERIFIED (PARTICIPATION DETECTOR — KEEP UNCERTAINTY VISIBLE)", "reaction": "UNVERIFIED", "btime": "2026-12-22T15:30:00+05:30", "sig_dates": "1st Vol: 2026-12-16 | 1st Deliv: N/A | Earliest: 2026-12-10 (9 sess)", "tve_trends": "M:UPTREND · W:ESTABLISHED_UPTREND · D:UPTREND", "dma": "20D: 244.4 | 50D: 230.98 | 200D: 224.14", "cpr": "Pivot 271.02 | BC 266.7 – TC 275.35", "zones": "No nearby 20/50 DMA or CPR zone", "liq": "CAUTION_THIN (20D Avg ₹358.4 Cr)", "tve_qty": "83 sh (₹23,259)", "support": "Volume 5.08x 20D avg (Turnover Rs 1502.21 Cr vs avg Rs 286.58 Cr).; 5D Relative Strength vs NIFTY: +16.69%.; Intraday churn hypothesis: 5.08x volume with only 10.0% delivery (<25%).", "contra": "Substantial prior expansion already occurred (5D 15.27%, 10D 17.14%).", "inval": "Invalidated on close below 20D support Rs 231.50 on rising volume, RS breakdown vs NIFTY/NIFTY AUTO, or negative catalys", "next_chk": "Extended move; wait for healthy pullback or tight consolidation near 20 DMA.", "src_url": "", "gochart": "https://gocharting.com/terminal?ticker=NSE:BELRISE", "screener": "https://www.screener.in/company/BELRISE/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=BELRISE"}, {"rank": 12, "sym": "ONIXSOLAR", "cap": "SMALL", "cap_verified": true, "sector": "NIFTY ENERGY", "indices": "NIFTY ENERGY", "prov": "R3_FOOTPRINT_ONLY", "mat": "LOW", "is_proc": false, "stage": "DEVELOPING_ACCUMULATION", "exec_stance": "DO_NOT_CHASE", "pv_hyp": "TRANSFER", "claim": "[R3_FOOTPRINT_ONLY] Claimed Price / Volume Participation Signal: POSSIBLE ABSORPTION: 2.08x 20D volume, 1D -0.05%, 5D 5.58% (no confirmed filing)", "ret1": -0.05, "ret1_s": "-0.05%", "ret5_s": "+5.58%", "vol": 2.08, "vol_s": "2.08x", "deliv": 69.54, "deliv_s": "69.5%", "rs_n_s": "+7.00 pp", "rs_s_s": "+6.53 pp", "af": "DIST", "af_desc": "A — Early Accumulation", "ibi_cls": "POSSIBLE ABSORPTION", "dec": "AVOID", "entry": "₹315.35", "max_entry": "₹320.08", "sl": "₹299.58", "tgt": "₹392.50", "rr": "4.89R", "catalyst": "POSSIBLE ABSORPTION: 2.08x 20D volume, 1D -0.05%, 5D 5.58% (no confirmed filing)", "cat_type": "Pre News Activity (Multi-Horizon Footprint Detector)", "src_type": "Participation Detector", "verif": "UNVERIFIED (PARTICIPATION DETECTOR — KEEP UNCERTAINTY VISIBLE)", "reaction": "UNVERIFIED", "btime": "2026-12-22T15:30:00+05:30", "sig_dates": "1st Vol: 2026-12-15 | 1st Deliv: 2026-12-22 | Earliest: 2026-12-09 (10 sess)", "tve_trends": "M:INSUFFICIENT · W:EARLY_UPTREND · D:RANGE", "dma": "20D: 290.67 | 50D: 303.94 | 200D: N/A", "cpr": "Pivot 310.17 | BC 307.68 – TC 312.66", "zones": "Inside/Near CPR (307.7–312.7), Breakout / Retest Zone (20D High Rs 315.4)", "liq": "LIQUID_PASS (20D Avg ₹10.1 Cr)", "tve_qty": "63 sh (₹19,867)", "support": "Volume 2.08x 20D avg (Turnover Rs 21.00 Cr vs avg Rs 9.54 Cr).; Delivery 69.5% >= 60% SMALL threshold (indirect indicator only).; 5D Relative Strength vs NIFTY: +7.00%.", "contra": "Institutional selling: are institutions reducing exposure? (Disclosed SELL deal(s) in ONIXSOLAR: [{'symbol': '", "inval": "Invalidated on close below 20D support Rs 243.00 on rising volume, RS breakdown vs NIFTY/NIFTY ENERGY, or negative catal", "next_chk": "Monitor whether delivery accumulation persists and an official catalyst emerges.", "src_url": "", "gochart": "https://gocharting.com/terminal?ticker=NSE:ONIXSOLAR", "screener": "https://www.screener.in/company/ONIXSOLAR/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=ONIXSOLAR"}, {"rank": 13, "sym": "CRAFTSMAN", "cap": "LARGE", "cap_verified": true, "sector": "UNMAPPED / NSE CASH", "indices": "None mapped", "prov": "R0_FILING", "mat": "LOW", "is_proc": false, "stage": "CATALYST_EMERGING", "exec_stance": "DO_NOT_CHASE", "pv_hyp": "ORDINARY", "claim": "[R0_FILING] Claimed Exchange Corporate Disclosure: General Updates: Craftsman Automation Limited has informed the Exchange that pursuant to Regulation 30 read w", "ret1": 1.11, "ret1_s": "+1.11%", "ret5_s": "+1.64%", "vol": 0.54, "vol_s": "0.54x", "deliv": 45.22, "deliv_s": "45.2%", "rs_n_s": "+3.06 pp", "rs_s_s": "N/A", "af": "DIST", "af_desc": "A — Early Accumulation", "ibi_cls": "PRE-CATALYST WATCH", "dec": "AVOID", "entry": "₹13,235.85", "max_entry": "₹13,434.39", "sl": "₹12,815.60", "tgt": "₹14,076.35", "rr": "2.00R", "catalyst": "General Updates: Craftsman Automation Limited has informed the Exchange that pursuant to Regulation 30 read with Schedule III of the Securities and Exchange Boa", "cat_type": "Corporate Developments (NSE Announcement)", "src_type": "Official Announcement", "verif": "CONFIRMED EXCHANGE FILING", "reaction": "EARLY DISCOVERY", "btime": "2026-12-22 20:54:32", "sig_dates": "1st Vol: 2026-12-11 | 1st Deliv: N/A | Earliest: 2026-12-10 (9 sess)", "tve_trends": "M:UPTREND · W:ESTABLISHED_UPTREND · D:UPTREND", "dma": "20D: 12644.9 | 50D: 11597.84 | 200D: 9727.99", "cpr": "Pivot 13084.0 | BC 13054.5 – TC 13113.5", "zones": "Inside/Near CPR (13054.5–13113.5)", "liq": "LIQUID_PASS (20D Avg ₹61.2 Cr)", "tve_qty": "2 sh (₹26,472)", "support": "5D Relative Strength vs NIFTY: +3.06%.", "contra": "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.", "inval": "Invalidated on close below 20D support Rs 11360.00 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negat", "next_chk": "Monitor whether delivery accumulation persists and an official catalyst emerges.", "src_url": "https://nsearchives.nseindia.in/corporate/CRAFTSMAN_22122026205043_SEIntimationSBSaleofAssetsofBawallant22122026signed.pdf", "gochart": "https://gocharting.com/terminal?ticker=NSE:CRAFTSMAN", "screener": "https://www.screener.in/company/CRAFTSMAN/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=CRAFTSMAN"}, {"rank": 14, "sym": "HNDFDS", "cap": "MID", "cap_verified": true, "sector": "NIFTY FMCG", "indices": "NIFTY FMCG", "prov": "R3_FOOTPRINT_ONLY", "mat": "LOW", "is_proc": false, "stage": "CATALYST_EMERGING", "exec_stance": "DO_NOT_CHASE", "pv_hyp": "ORDINARY", "claim": "[R3_FOOTPRINT_ONLY] Claimed Price / Volume Participation Signal: PRE-CATALYST WATCH: 1.74x 20D volume, 1D -0.43%, 5D -3.79% (no confirmed filing)", "ret1": -0.43, "ret1_s": "-0.43%", "ret5_s": "-3.79%", "vol": 1.74, "vol_s": "1.74x", "deliv": 76.39, "deliv_s": "76.4%", "rs_n_s": "-2.37 pp", "rs_s_s": "-3.29 pp", "af": "DIST", "af_desc": "A — Early Accumulation", "ibi_cls": "PRE-CATALYST WATCH", "dec": "AVOID", "entry": "₹553.81", "max_entry": "₹562.12", "sl": "₹529.24", "tgt": "₹622.95", "rr": "2.81R", "catalyst": "PRE-CATALYST WATCH: 1.74x 20D volume, 1D -0.43%, 5D -3.79% (no confirmed filing)", "cat_type": "Pre News Activity (Multi-Horizon Footprint Detector)", "src_type": "Participation Detector", "verif": "UNVERIFIED (PARTICIPATION DETECTOR — KEEP UNCERTAINTY VISIBLE)", "reaction": "UNVERIFIED", "btime": "2026-12-22T15:30:00+05:30", "sig_dates": "1st Vol: 2026-12-11 | 1st Deliv: 2026-12-22 | Earliest: 2026-12-09 (10 sess)", "tve_trends": "M:DOWNTREND · W:EARLY_UPTREND · D:UPTREND_PULLBACK", "dma": "20D: 557.42 | 50D: 556.96 | 200D: 552.34", "cpr": "Pivot 549.72 | BC 547.85 – TC 551.58", "zones": "Near 20 DMA (-1.1%), Near 50 DMA (-1.1%), Inside/Near CPR (547.9–551.6)", "liq": "CAUTION_THIN (20D Avg ₹4.6 Cr)", "tve_qty": "40 sh (₹22,152)", "support": "Volume 1.74x 20D avg (Turnover Rs 7.37 Cr vs avg Rs 4.31 Cr).; Volume rose over 2-3 consecutive sessions.; Delivery 76.4% >= 55% MID threshold (indirect indicator only).", "contra": "20D avg turnover Rs 4.31 Cr < MID gate (Rs 5.0 Cr).", "inval": "Invalidated on close below 20D support Rs 531.90 on rising volume, RS breakdown vs NIFTY/NIFTY FMCG, or negative catalys", "next_chk": "Monitor whether delivery accumulation persists and an official catalyst emerges.", "src_url": "", "gochart": "https://gocharting.com/terminal?ticker=NSE:HNDFDS", "screener": "https://www.screener.in/company/HNDFDS/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=HNDFDS"}, {"rank": 15, "sym": "MINDTECK", "cap": "MICRO", "cap_verified": true, "sector": "UNMAPPED / NSE CASH", "indices": "None mapped", "prov": "R0_FILING", "mat": "LOW", "is_proc": false, "stage": "CATALYST_EMERGING", "exec_stance": "DO_NOT_CHASE", "pv_hyp": "ORDINARY", "claim": "[R0_FILING] Claimed Exchange Corporate Disclosure: Board Meeting (Financial Results/Other business matters) on 10-Feb-2027 — To consider and approve the financi", "ret1": -3.87, "ret1_s": "-3.87%", "ret5_s": "-4.57%", "vol": 1.17, "vol_s": "1.17x", "deliv": 68.74, "deliv_s": "68.7%", "rs_n_s": "-3.15 pp", "rs_s_s": "N/A", "af": "DIST", "af_desc": "A — Early Accumulation", "ibi_cls": "PRE-CATALYST WATCH", "dec": "AVOID", "entry": "₹122.05", "max_entry": "₹123.88", "sl": "₹119.41", "tgt": "₹159.99", "rr": "14.37R", "catalyst": "Board Meeting (Financial Results/Other business matters) on 10-Feb-2027 — To consider and approve the financial results for the period ended December 31, 2026 a", "cat_type": "Corporate Actions (NSE Board Meeting)", "src_type": "Official Announcement", "verif": "CONFIRMED EXCHANGE FILING", "reaction": "EARLY DISCOVERY", "btime": "22-Dec-2026 17:56:53", "sig_dates": "1st Vol: 2026-12-09 | 1st Deliv: 2026-12-22 | Earliest: 2026-12-09 (10 sess)", "tve_trends": "M:DOWNTREND · W:ESTABLISHED_DOWNTREND · D:DOWNTREND", "dma": "20D: 127.38 | 50D: 132.11 | 200D: 174.04", "cpr": "Pivot 127.12 | BC 126.73 – TC 127.51", "zones": "Near 20D Demand/Support (Rs 124.5)", "liq": "ILLIQUID_FAIL (20D Avg ₹0.2 Cr)", "tve_qty": "378 sh (₹46,135)", "support": "Delivery 68.7% >= 65% MICRO threshold (indirect indicator only).", "contra": "20D avg turnover Rs 0.16 Cr < MICRO gate (Rs 1.0 Cr).; DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.", "inval": "Invalidated on close below 20D support Rs 120.01 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negativ", "next_chk": "Monitor whether delivery accumulation persists and an official catalyst emerges.", "src_url": "https://nsearchives.nseindia.in/corporate/MINDTECK_22122026175645_38BSELetterIntimationofBMDecember222026andTradingWindow.pdf", "gochart": "https://gocharting.com/terminal?ticker=NSE:MINDTECK", "screener": "https://www.screener.in/company/MINDTECK/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=MINDTECK"}, {"rank": 16, "sym": "POLYMED", "cap": "MID", "cap_verified": true, "sector": "NIFTY PHARMA", "indices": "NIFTY PHARMA", "prov": "R3_FOOTPRINT_ONLY", "mat": "LOW", "is_proc": false, "stage": "LATE_MOMENTUM", "exec_stance": "DO_NOT_CHASE", "pv_hyp": "ORDINARY", "claim": "[R3_FOOTPRINT_ONLY] Claimed Price / Volume Participation Signal: LATE DISCOVERY: 1.99x 20D volume, 1D 2.24%, 5D 16.03% (no confirmed filing)", "ret1": 2.24, "ret1_s": "+2.24%", "ret5_s": "+16.03%", "vol": 1.99, "vol_s": "1.99x", "deliv": 37.97, "deliv_s": "38.0%", "rs_n_s": "+17.45 pp", "rs_s_s": "+14.06 pp", "af": "DIST", "af_desc": "E — Wait / Avoid", "ibi_cls": "LATE DISCOVERY", "dec": "AVOID", "entry": "₹1,937.64", "max_entry": "₹1,966.70", "sl": "₹1,843.27", "tgt": "₹2,126.38", "rr": "2.00R", "catalyst": "LATE DISCOVERY: 1.99x 20D volume, 1D 2.24%, 5D 16.03% (no confirmed filing)", "cat_type": "Pre News Activity (Multi-Horizon Footprint Detector)", "src_type": "Participation Detector", "verif": "UNVERIFIED (PARTICIPATION DETECTOR — KEEP UNCERTAINTY VISIBLE)", "reaction": "UNVERIFIED", "btime": "2026-12-22T15:30:00+05:30", "sig_dates": "1st Vol: 2026-12-10 | 1st Deliv: N/A | Earliest: 2026-12-10 (9 sess)", "tve_trends": "Insufficient cached 1Y OHLCV", "dma": "N/A", "cpr": "N/A", "zones": "No nearby 20/50 DMA or CPR zone", "liq": "Verify exchange turnover", "tve_qty": "Blocked / Wait", "support": "Volume 1.99x 20D avg (Turnover Rs 76.41 Cr vs avg Rs 34.63 Cr).; 5D Relative Strength vs NIFTY: +17.45%.", "contra": "Substantial prior expansion already occurred (5D 16.03%, 10D 20.7%).", "inval": "Invalidated on close below 20D support Rs 1525.10 on rising volume, RS breakdown vs NIFTY/NIFTY PHARMA, or negative cata", "next_chk": "Extended move; wait for healthy pullback or tight consolidation near 20 DMA.", "src_url": "", "gochart": "https://gocharting.com/terminal?ticker=NSE:POLYMED", "screener": "https://www.screener.in/company/POLYMED/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=POLYMED"}, {"rank": 17, "sym": "BLS", "cap": "MID", "cap_verified": true, "sector": "NIFTY IT", "indices": "NIFTY IT", "prov": "R3_FOOTPRINT_ONLY", "mat": "LOW", "is_proc": false, "stage": "LATE_MOMENTUM", "exec_stance": "DO_NOT_CHASE", "pv_hyp": "ORDINARY", "claim": "[R3_FOOTPRINT_ONLY] Claimed Price / Volume Participation Signal: LATE DISCOVERY: 1.43x 20D volume, 1D -5.77%, 5D 17.52% (no confirmed filing)", "ret1": -5.77, "ret1_s": "-5.77%", "ret5_s": "+17.52%", "vol": 1.43, "vol_s": "1.43x", "deliv": 21.5, "deliv_s": "21.5%", "rs_n_s": "+18.94 pp", "rs_s_s": "+21.04 pp", "af": "DIST", "af_desc": "E — Wait / Avoid", "ibi_cls": "LATE DISCOVERY", "dec": "AVOID", "entry": "₹278.83", "max_entry": "₹283.01", "sl": "₹264.89", "tgt": "₹306.71", "rr": "2.00R", "catalyst": "LATE DISCOVERY: 1.43x 20D volume, 1D -5.77%, 5D 17.52% (no confirmed filing)", "cat_type": "Pre News Activity (Multi-Horizon Footprint Detector)", "src_type": "Participation Detector", "verif": "UNVERIFIED (PARTICIPATION DETECTOR — KEEP UNCERTAINTY VISIBLE)", "reaction": "UNVERIFIED", "btime": "2026-12-22T15:30:00+05:30", "sig_dates": "1st Vol: 2026-12-15 | 1st Deliv: N/A | Earliest: 2026-12-14 (7 sess)", "tve_trends": "Insufficient cached 1Y OHLCV", "dma": "N/A", "cpr": "N/A", "zones": "No nearby 20/50 DMA or CPR zone", "liq": "Verify exchange turnover", "tve_qty": "Blocked / Wait", "support": "5D Relative Strength vs NIFTY: +18.94%.", "contra": "Substantial prior expansion already occurred (5D 17.52%, 10D 18.66%).", "inval": "Invalidated on close below 20D support Rs 214.05 on rising volume, RS breakdown vs NIFTY/NIFTY IT, or negative catalyst ", "next_chk": "Extended move; wait for healthy pullback or tight consolidation near 20 DMA.", "src_url": "", "gochart": "https://gocharting.com/terminal?ticker=NSE:BLS", "screener": "https://www.screener.in/company/BLS/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=BLS"}, {"rank": 18, "sym": "ASMS", "cap": "MICRO", "cap_verified": true, "sector": "UNMAPPED / NSE CASH", "indices": "None mapped", "prov": "R0_FILING", "mat": "LOW", "is_proc": false, "stage": "LATE_MOMENTUM", "exec_stance": "DO_NOT_CHASE", "pv_hyp": "ORDINARY", "claim": "[R0_FILING] Claimed Exchange Corporate Disclosure: Board Meeting (Fund Raising) on 23-Dec-2026 — To consider Fund Raising", "ret1": -2.01, "ret1_s": "-2.01%", "ret5_s": "+0.69%", "vol": 0.46, "vol_s": "0.46x", "deliv": 79.78, "deliv_s": "79.8%", "rs_n_s": "+2.11 pp", "rs_s_s": "N/A", "af": "DIST", "af_desc": "F — Distribution Alert", "ibi_cls": "POST-REACTION / FADING", "dec": "AVOID", "entry": "₹4.40", "max_entry": "₹4.47", "sl": "₹4.18", "tgt": "₹6.55", "rr": "9.77R", "catalyst": "Board Meeting (Fund Raising) on 23-Dec-2026 — To consider Fund Raising", "cat_type": "Corporate Actions (NSE Board Meeting)", "src_type": "Official Announcement", "verif": "CONFIRMED EXCHANGE FILING", "reaction": "EARLY DISCOVERY", "btime": "22-Dec-2026 21:14:22", "sig_dates": "1st Vol: 2026-12-14 | 1st Deliv: 2026-12-22 | Earliest: 2026-12-14 (7 sess)", "tve_trends": "Insufficient cached 1Y OHLCV", "dma": "N/A", "cpr": "N/A", "zones": "No nearby 20/50 DMA or CPR zone", "liq": "Verify exchange turnover", "tve_qty": "Blocked / Wait", "support": "Delivery 79.8% >= 65% MICRO threshold (indirect indicator only).; 5D Relative Strength vs NIFTY: +2.11%.", "contra": "20D avg turnover Rs 0.13 Cr < MICRO gate (Rs 1.0 Cr).; Gap-up fade / weakening follow-through (gap +2.24%).", "inval": "Invalidated on close below 20D support Rs 4.09 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative ", "next_chk": "Avoid longs; watch whether selling pressure subsides and support holds.", "src_url": "https://nsearchives.nseindia.in/corporate/BARTRONICS1_22122026211336_new_Intimation_of_BM.pdf", "gochart": "https://gocharting.com/terminal?ticker=NSE:ASMS", "screener": "https://www.screener.in/company/ASMS/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=ASMS"}, {"rank": 19, "sym": "ACC", "cap": "MID", "cap_verified": true, "sector": "NIFTY INFRA", "indices": "NIFTY INFRA", "prov": "R3_FOOTPRINT_ONLY", "mat": "HIGH", "is_proc": false, "stage": "DISTRIBUTION_CHURN", "exec_stance": "DO_NOT_CHASE", "pv_hyp": "DISTRIBUTION", "claim": "[R3_FOOTPRINT_ONLY] Claimed Negative / Risk Development: DISTRIBUTION WARNING: 5.0x 20D volume, 1D -1.99%, 5D -10.77% (no confirmed filing)", "ret1": -1.99, "ret1_s": "-1.99%", "ret5_s": "-10.77%", "vol": 5.0, "vol_s": "5.00x", "deliv": 66.91, "deliv_s": "66.9%", "rs_n_s": "-9.35 pp", "rs_s_s": "-9.72 pp", "af": "DIST", "af_desc": "F — Distribution Alert", "ibi_cls": "DISTRIBUTION WARNING", "dec": "AVOID", "entry": "₹1,034.65", "max_entry": "₹1,050.17", "sl": "₹1,012.01", "tgt": "₹1,292.50", "rr": "11.39R", "catalyst": "DISTRIBUTION WARNING: 5.0x 20D volume, 1D -1.99%, 5D -10.77% (no confirmed filing)", "cat_type": "Negative Event (Multi-Horizon Footprint Detector)", "src_type": "Participation Detector", "verif": "UNVERIFIED (PARTICIPATION DETECTOR — KEEP UNCERTAINTY VISIBLE)", "reaction": "UNVERIFIED", "btime": "2026-12-22T15:30:00+05:30", "sig_dates": "1st Vol: 2026-12-16 | 1st Deliv: 2026-12-22 | Earliest: 2026-12-16 (5 sess)", "tve_trends": "Insufficient cached 1Y OHLCV", "dma": "N/A", "cpr": "N/A", "zones": "No nearby 20/50 DMA or CPR zone", "liq": "Verify exchange turnover", "tve_qty": "Blocked / Wait", "support": "Volume 5.00x 20D avg (Turnover Rs 81.35 Cr vs avg Rs 18.32 Cr).; Volume rose over 2-3 consecutive sessions.; Delivery 66.9% >= 55% MID threshold (indirect indicator only).", "contra": "High-volume weakness / distribution signature: 1D -1.99%, Vol 5.0x.", "inval": "Invalidated on close below 20D support Rs 1017.10 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catal", "next_chk": "Avoid longs; watch whether selling pressure subsides and support holds.", "src_url": "", "gochart": "https://gocharting.com/terminal?ticker=NSE:ACC", "screener": "https://www.screener.in/company/ACC/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=ACC"}, {"rank": 20, "sym": "CENTURYPLY", "cap": "MID", "cap_verified": true, "sector": "NIFTY INFRA", "indices": "NIFTY INFRA", "prov": "R3_FOOTPRINT_ONLY", "mat": "HIGH", "is_proc": false, "stage": "DISTRIBUTION_CHURN", "exec_stance": "DO_NOT_CHASE", "pv_hyp": "DISTRIBUTION", "claim": "[R3_FOOTPRINT_ONLY] Claimed Negative / Risk Development: DISTRIBUTION WARNING: 2.73x 20D volume, 1D -1.09%, 5D -1.94% (no confirmed filing)", "ret1": -1.09, "ret1_s": "-1.09%", "ret5_s": "-1.94%", "vol": 2.73, "vol_s": "2.73x", "deliv": 89.24, "deliv_s": "89.2%", "rs_n_s": "-0.52 pp", "rs_s_s": "-0.89 pp", "af": "DIST", "af_desc": "F — Distribution Alert", "ibi_cls": "DISTRIBUTION WARNING", "dec": "AVOID", "entry": "₹610.89", "max_entry": "₹620.05", "sl": "₹602.12", "tgt": "₹722.15", "rr": "12.69R", "catalyst": "DISTRIBUTION WARNING: 2.73x 20D volume, 1D -1.09%, 5D -1.94% (no confirmed filing)", "cat_type": "Negative Event (Multi-Horizon Footprint Detector)", "src_type": "Participation Detector", "verif": "UNVERIFIED (PARTICIPATION DETECTOR — KEEP UNCERTAINTY VISIBLE)", "reaction": "UNVERIFIED", "btime": "2026-12-22T15:30:00+05:30", "sig_dates": "1st Vol: 2026-12-11 | 1st Deliv: 2026-12-22 | Earliest: 2026-12-10 (9 sess)", "tve_trends": "Insufficient cached 1Y OHLCV", "dma": "N/A", "cpr": "N/A", "zones": "No nearby 20/50 DMA or CPR zone", "liq": "Verify exchange turnover", "tve_qty": "Blocked / Wait", "support": "Volume 2.73x 20D avg (Turnover Rs 23.18 Cr vs avg Rs 8.71 Cr).; Delivery 89.2% >= 55% MID threshold (indirect indicator only).", "contra": "High-volume weakness / distribution signature: 1D -1.09%, Vol 2.73x.", "inval": "Invalidated on close below 20D support Rs 605.15 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative cataly", "next_chk": "Avoid longs; watch whether selling pressure subsides and support holds.", "src_url": "", "gochart": "https://gocharting.com/terminal?ticker=NSE:CENTURYPLY", "screener": "https://www.screener.in/company/CENTURYPLY/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=CENTURYPLY"}, {"rank": 21, "sym": "DPSCLTD", "cap": "SMALL", "cap_verified": true, "sector": "UNMAPPED / NSE CASH", "indices": "None mapped", "prov": "R0_FILING", "mat": "HIGH", "is_proc": false, "stage": "DISTRIBUTION_CHURN", "exec_stance": "DO_NOT_CHASE", "pv_hyp": "ORDINARY", "claim": "[R0_FILING] Claimed Negative / Risk Development: Corporate Insolvency Resolution Process: Corporate Insolvency Resolution Process-Order dated 18th December, 202", "ret1": 1.46, "ret1_s": "+1.46%", "ret5_s": "+5.14%", "vol": 0.81, "vol_s": "0.81x", "deliv": null, "deliv_s": "N/A", "rs_n_s": "+6.56 pp", "rs_s_s": "N/A", "af": "DIST", "af_desc": "F — Distribution Alert", "ibi_cls": "DISTRIBUTION WARNING", "dec": "AVOID", "entry": "₹6.98", "max_entry": "₹7.08", "sl": "₹6.63", "tgt": "₹8.60", "rr": "4.63R", "catalyst": "Corporate Insolvency Resolution Process: Corporate Insolvency Resolution Process-Order dated 18th December, 2026 by the Hon ble Supreme Court of India", "cat_type": "Negative Event (NSE Announcement)", "src_type": "Official Announcement", "verif": "CONFIRMED EXCHANGE FILING", "reaction": "EARLY DISCOVERY", "btime": "2026-12-22 20:41:56", "sig_dates": "1st Vol: N/A | 1st Deliv: N/A | Earliest: 2026-12-16 (5 sess)", "tve_trends": "Insufficient cached 1Y OHLCV", "dma": "N/A", "cpr": "N/A", "zones": "No nearby 20/50 DMA or CPR zone", "liq": "Verify exchange turnover", "tve_qty": "Blocked / Wait", "support": "5D Relative Strength vs NIFTY: +6.56%.", "contra": "20D avg turnover Rs 0.12 Cr < SMALL gate (Rs 2.0 Cr).; High-volume weakness / distribution signature: 1D 1.46%, Vol 0.81x.; Official daily delivery % unavailable in current feed.", "inval": "Invalidated on close below 20D support Rs 6.39 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative ", "next_chk": "Avoid longs; watch whether selling pressure subsides and support holds.", "src_url": "https://nsearchives.nseindia.in/corporate/DPSCLTD_22122026204137_IntimationofCourtOrderunderReg30ofLODR22122026.pdf", "gochart": "https://gocharting.com/terminal?ticker=NSE:DPSCLTD", "screener": "https://www.screener.in/company/DPSCLTD/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=DPSCLTD"}, {"rank": 22, "sym": "WENDT", "cap": "SMALL", "cap_verified": true, "sector": "UNMAPPED / NSE CASH", "indices": "None mapped", "prov": "R0_FILING", "mat": "HIGH", "is_proc": false, "stage": "DISTRIBUTION_CHURN", "exec_stance": "DO_NOT_CHASE", "pv_hyp": "ORDINARY", "claim": "[R0_FILING] Claimed Negative / Risk Development: Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company: receipt of an assessment order under", "ret1": -0.77, "ret1_s": "-0.77%", "ret5_s": "-2.09%", "vol": 0.88, "vol_s": "0.88x", "deliv": 72.68, "deliv_s": "72.7%", "rs_n_s": "-0.67 pp", "rs_s_s": "N/A", "af": "DIST", "af_desc": "F — Distribution Alert", "ibi_cls": "DISTRIBUTION WARNING", "dec": "AVOID", "entry": "₹6,553.10", "max_entry": "₹6,651.40", "sl": "₹6,467.50", "tgt": "₹8,803.50", "rr": "26.29R", "catalyst": "Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company: receipt of an assessment order under Tamil Nadu Goods and Services Tax Act, 2017.", "cat_type": "Negative Event (NSE Announcement)", "src_type": "Official Announcement", "verif": "CONFIRMED EXCHANGE FILING", "reaction": "EARLY DISCOVERY", "btime": "2026-12-22 20:34:20", "sig_dates": "1st Vol: 2026-12-09 | 1st Deliv: 2026-12-22 | Earliest: 2026-12-09 (10 sess)", "tve_trends": "Insufficient cached 1Y OHLCV", "dma": "N/A", "cpr": "N/A", "zones": "No nearby 20/50 DMA or CPR zone", "liq": "Verify exchange turnover", "tve_qty": "Blocked / Wait", "support": "Delivery 72.7% >= 60% SMALL threshold (indirect indicator only).", "contra": "20D avg turnover Rs 1.88 Cr < SMALL gate (Rs 2.0 Cr).; High-volume weakness / distribution signature: 1D -0.77%, Vol 0.88x.", "inval": "Invalidated on close below 20D support Rs 6500.00 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negati", "next_chk": "Avoid longs; watch whether selling pressure subsides and support holds.", "src_url": "https://nsearchives.nseindia.in/corporate/WENDT_22122026202938_reg_30_sd.pdf", "gochart": "https://gocharting.com/terminal?ticker=NSE:WENDT", "screener": "https://www.screener.in/company/WENDT/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=WENDT"}, {"rank": 23, "sym": "CLEDUCATE", "cap": "MICRO", "cap_verified": true, "sector": "UNMAPPED / NSE CASH", "indices": "None mapped", "prov": "R0_FILING", "mat": "LOW", "is_proc": false, "stage": "DISTRIBUTION_CHURN", "exec_stance": "DO_NOT_CHASE", "pv_hyp": "DISTRIBUTION", "claim": "[R0_FILING] Claimed Exchange Corporate Disclosure: Updates: 'Update on the Issuance of NCDs, initially disclosed as part of the Outcome of the Board Meeting hel", "ret1": -4.49, "ret1_s": "-4.49%", "ret5_s": "-18.38%", "vol": 6.58, "vol_s": "6.58x", "deliv": 80.39, "deliv_s": "80.4%", "rs_n_s": "-16.96 pp", "rs_s_s": "N/A", "af": "DIST", "af_desc": "F — Distribution Alert", "ibi_cls": "DISTRIBUTION WARNING", "dec": "AVOID", "entry": "₹38.02", "max_entry": "₹38.59", "sl": "₹37.15", "tgt": "₹59.45", "rr": "24.63R", "catalyst": "Updates: 'Update on the Issuance of NCDs, initially disclosed as part of the Outcome of the Board Meeting held on Tuesday, November 03, 2026'.", "cat_type": "Corporate Actions (NSE Announcement)", "src_type": "Official Announcement", "verif": "CONFIRMED EXCHANGE FILING", "reaction": "EARLY DISCOVERY", "btime": "2026-12-22 20:36:27", "sig_dates": "1st Vol: 2026-12-11 | 1st Deliv: 2026-12-22 | Earliest: 2026-12-11 (8 sess)", "tve_trends": "Insufficient cached 1Y OHLCV", "dma": "N/A", "cpr": "N/A", "zones": "No nearby 20/50 DMA or CPR zone", "liq": "Verify exchange turnover", "tve_qty": "Blocked / Wait", "support": "Volume 6.58x 20D avg (Turnover Rs 0.22 Cr vs avg Rs 0.04 Cr).; Volume rose over 2-3 consecutive sessions.; Delivery 80.4% >= 65% MICRO threshold (indirect indicator only).", "contra": "20D avg turnover Rs 0.04 Cr < MICRO gate (Rs 1.0 Cr).; High-volume weakness / distribution signature: 1D -4.49%, Vol 6.58x.", "inval": "Invalidated on close below 20D support Rs 37.34 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative", "next_chk": "Avoid longs; watch whether selling pressure subsides and support holds.", "src_url": "https://nsearchives.nseindia.in/corporate/CLEDUCATE_22122026203547_CLENCDDisclosureSD.pdf", "gochart": "https://gocharting.com/terminal?ticker=NSE:CLEDUCATE", "screener": "https://www.screener.in/company/CLEDUCATE/consolidated/", "nse": "https://www.nseindia.com/get-quotes/equity?symbol=CLEDUCATE"}];
+const S1 = [];
+const CH = [];
+const DL = [["AARNAV", "BULK · AGARWAL AARNAV SUMIT", "ONE_SIDED_BUY", "AGARWAL AARNAV SUMIT bought 313,000 @ Rs 37.49 (~Rs 1.17 Cr) — One-sided disclosed BUY (verify long-only vs client nature)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:AARNAV"], ["AARNAV", "BULK · JASH SUMIT AGARWAL", "ONE_SIDED_BUY", "JASH SUMIT AGARWAL bought 336,000 @ Rs 37.50 (~Rs 1.26 Cr) — One-sided disclosed BUY (verify long-only vs client nature)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:AARNAV"], ["ADD", "BULK · VENKATA NAGARAJU PADALA", "ONE_SIDED_BUY", "VENKATA NAGARAJU PADALA bought 120,000 @ Rs 118.00 (~Rs 1.42 Cr) — One-sided disclosed BUY (verify long-only vs client nature)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:ADD"], ["ADD", "BULK · MINT FOCUSED GROWTH FUND PCC- CELL 1", "ONE_SIDED_BUY", "MINT FOCUSED GROWTH FUND PCC- CELL 1 bought 499,200 @ Rs 123.61 (~Rs 6.17 Cr) — One-sided disclosed BUY (verify long-only vs client nature)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:ADD"], ["AEROPLANE", "BULK · MANSUKH SECURITIES & FINANCE LIMITED", "TWO_SIDED_NET_BUY", "MANSUKH SECURITIES & FINANCE LIMITED bought 549,855 @ Rs 269.81 (~Rs 14.84 Cr) and sold 411,855 @ Rs 265.30 (~Rs 10.93 Cr) — Two-sided activity with net buy tilt (+138,000 shares); client identity caution applies", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:AEROPLANE"], ["ATALREAL", "BULK · ESCORP ASSET MANAGEMENT LIMITED", "ONE_SIDED_BUY", "ESCORP ASSET MANAGEMENT LIMITED bought 1,734,000 @ Rs 13.66 (~Rs 2.37 Cr) — One-sided disclosed BUY (verify long-only vs client nature)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:ATALREAL"], ["ATL", "BULK · RAAJDEEP ENTERPRISES", "ONE_SIDED_BUY", "RAAJDEEP ENTERPRISES bought 1,364,741 @ Rs 24.44 (~Rs 3.34 Cr) — One-sided disclosed BUY (verify long-only vs client nature)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:ATL"], ["ATLPP", "BULK · RAAJDEEP ENTERPRISES", "ONE_SIDED_BUY", "RAAJDEEP ENTERPRISES bought 600,000 @ Rs 8.50 (~Rs 0.51 Cr) — One-sided disclosed BUY (verify long-only vs client nature)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:ATLPP"], ["BAJAJHCARE", "BULK · HRTI PRIVATE LIMITED", "MATCHED_TWO_SIDED", "HRTI PRIVATE LIMITED bought 275,031 @ Rs 476.72 (~Rs 13.11 Cr) and sold 257,953 @ Rs 479.10 (~Rs 12.36 Cr) — Nearly matched two-sided activity; NOT evidence of net institutional accumulation", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:BAJAJHCARE"], ["CURIS", "BULK · MITTAL GROWTH PARTNERS LLP", "ONE_SIDED_BUY", "MITTAL GROWTH PARTNERS LLP bought 206,000 @ Rs 144.56 (~Rs 2.98 Cr) — One-sided disclosed BUY (verify long-only vs client nature)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:CURIS"], ["DASRA", "BULK · HARISH JINDAL", "ONE_SIDED_BUY", "HARISH JINDAL bought 120,000 @ Rs 180.00 (~Rs 2.16 Cr) — One-sided disclosed BUY (verify long-only vs client nature)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:DASRA"], ["DASRA", "BULK · KAMAL KUMAR KABRA", "ONE_SIDED_BUY", "KAMAL KUMAR KABRA bought 96,000 @ Rs 180.00 (~Rs 1.73 Cr) — One-sided disclosed BUY (verify long-only vs client nature)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:DASRA"], ["DHTL", "BULK · GOUTHAMCHANDSIMPAL", "TWO_SIDED_NET_BUY", "GOUTHAMCHANDSIMPAL bought 18,400 @ Rs 16.85 (~Rs 0.03 Cr) and sold 12,800 @ Rs 15.78 (~Rs 0.02 Cr) — Two-sided activity with net buy tilt (+5,600 shares); client identity caution applies", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:DHTL"], ["GCSL", "BULK · MANSUKH SECURITIES & FINANCE LIMITED", "TWO_SIDED_NET_BUY", "MANSUKH SECURITIES & FINANCE LIMITED bought 166,069 @ Rs 884.83 (~Rs 14.69 Cr) and sold 135,869 @ Rs 873.91 (~Rs 11.87 Cr) — Two-sided activity with net buy tilt (+30,200 shares); client identity caution applies", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:GCSL"], ["GUJVICTORY", "BULK · CARE WEALTH ADVISORS LLP .", "TWO_SIDED_NET_SELL", "CARE WEALTH ADVISORS LLP . bought 25,000 @ Rs 166.00 (~Rs 0.41 Cr) and sold 468,076 @ Rs 166.31 (~Rs 7.78 Cr) — Two-sided activity with net sell tilt (-443,076 shares)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:GUJVICTORY"], ["HARSHA", "BULK · MICROCURVES TRADING PRIVATE LIMITED", "MATCHED_TWO_SIDED", "MICROCURVES TRADING PRIVATE LIMITED bought 609,913 @ Rs 495.02 (~Rs 30.19 Cr) and sold 609,913 @ Rs 495.46 (~Rs 30.22 Cr) — Nearly matched two-sided activity; NOT evidence of net institutional accumulation", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:HARSHA"], ["HUBTOWN", "BULK · ARIHANT CAPITAL MARKETS LIMITED", "ONE_SIDED_BUY", "ARIHANT CAPITAL MARKETS LIMITED bought 1,000,829 @ Rs 253.25 (~Rs 25.35 Cr) — One-sided disclosed BUY (verify long-only vs client nature)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:HUBTOWN"], ["IPSL", "BULK · ANKIT PADAMSEE GALA", "ONE_SIDED_BUY", "ANKIT PADAMSEE GALA bought 140,000 @ Rs 183.41 (~Rs 2.57 Cr) — One-sided disclosed BUY (verify long-only vs client nature)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:IPSL"], ["IVALUE", "BULK · QE SECURITIES LLP", "MATCHED_TWO_SIDED", "QE SECURITIES LLP bought 674,743 @ Rs 324.89 (~Rs 21.92 Cr) and sold 688,231 @ Rs 325.71 (~Rs 22.42 Cr) — Nearly matched two-sided activity; NOT evidence of net institutional accumulation", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:IVALUE"], ["IVALUE", "BULK · ALGOCORE TRADING LLP", "MATCHED_TWO_SIDED", "ALGOCORE TRADING LLP bought 558,360 @ Rs 327.67 (~Rs 18.30 Cr) and sold 558,360 @ Rs 327.86 (~Rs 18.31 Cr) — Nearly matched two-sided activity; NOT evidence of net institutional accumulation", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:IVALUE"], ["IVALUE", "BULK · HRTI PRIVATE LIMITED", "MATCHED_TWO_SIDED", "HRTI PRIVATE LIMITED bought 436,857 @ Rs 322.97 (~Rs 14.11 Cr) and sold 493,463 @ Rs 325.70 (~Rs 16.07 Cr) — Nearly matched two-sided activity; NOT evidence of net institutional accumulation", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:IVALUE"], ["IVALUE", "BULK · MICROCURVES TRADING PRIVATE LIMITED", "MATCHED_TWO_SIDED", "MICROCURVES TRADING PRIVATE LIMITED bought 307,653 @ Rs 329.09 (~Rs 10.12 Cr) and sold 307,653 @ Rs 329.60 (~Rs 10.14 Cr) — Nearly matched two-sided activity; NOT evidence of net institutional accumulation", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:IVALUE"], ["IVALUE", "BULK · JUNOMONETA FINSOL PRIVATE LIMITED", "MATCHED_TWO_SIDED", "JUNOMONETA FINSOL PRIVATE LIMITED bought 304,569 @ Rs 325.68 (~Rs 9.92 Cr) and sold 303,648 @ Rs 325.93 (~Rs 9.90 Cr) — Nearly matched two-sided activity; NOT evidence of net institutional accumulation", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:IVALUE"], ["JSIPL", "BULK · KIRTAN MANEKLAL RUPARELIYA", "ONE_SIDED_BUY", "KIRTAN MANEKLAL RUPARELIYA bought 730,000 @ Rs 150.00 (~Rs 10.95 Cr) — One-sided disclosed BUY (verify long-only vs client nature)", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:JSIPL"], ["KALAMANDIR", "BULK · ALGOCORE TRADING LLP", "MATCHED_TWO_SIDED", "ALGOCORE TRADING LLP bought 978,807 @ Rs 96.18 (~Rs 9.41 Cr) and sold 978,807 @ Rs 96.24 (~Rs 9.42 Cr) — Nearly matched two-sided activity; NOT evidence of net institutional accumulation", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "https://gocharting.com/terminal?ticker=NSE:KALAMANDIR"]];
+
+let flt = "ALL";
+let focusedSym = "";
+
+function esc(x){
+  return String(x == null ? "" : x)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function pc(s){
+  if(!s) return "neu";
+  return String(s).startsWith("+") ? "pos" : (String(s).startsWith("-") ? "neg" : "neu");
+}
+function decPill(d){
+  if(d==="BUY"||d==="ELIGIBLE") return "p-g";
+  if(d==="WATCH") return "p-b";
+  if(d==="AVOID") return "p-r";
+  return "p-a";
+}
+function afPill(a){
+  if(a==="A"||a==="B") return "p-g";
+  if(a==="C"||a==="D") return "p-b";
+  if(a==="DIST") return "p-r";
+  return "p-gy";
+}
+
+function matchesFilter(r, q){
+  if(flt==="WATCH" && r.dec!=="WATCH") return false;
+  if(flt==="WAIT" && r.dec!=="WAIT") return false;
+  if(flt==="AVOID" && r.dec!=="AVOID") return false;
+  if(["A","B","C","D","DIST"].includes(flt) && r.af!==flt) return false;
+  if(flt==="HDEL" && (r.deliv==null || r.deliv < 50)) return false;
+  if(q){
+    const hay = (r.sym + " " + r.sector + " " + r.indices + " " + r.prov + " " + r.stage + " " + r.catalyst + " " + r.ibi_cls + " " + r.dec + " " + r.cap).toLowerCase();
+    if(!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function render(){
+  const q = (document.getElementById("srch").value || "").trim().toLowerCase();
+  const tb = document.getElementById("mtb");
+  const rcnt = document.getElementById("rcnt");
+  tb.innerHTML = "";
+  let n = 0;
+  S.forEach((r, idx) => {
+    if(!matchesFilter(r, q)) return;
+    n++;
+    const tr = document.createElement("tr");
+    tr.className = "mRow" + (focusedSym===r.sym ? " hi-row" : "");
+    tr.id = "row-" + r.sym;
+    tr.innerHTML = `
+      <td><b>${esc(r.rank)}</b></td>
+      <td>
+        <div><b>${esc(r.sym)}</b> <span class="muted" style="font-size:10.5px;">Sector: ${esc(r.sector)}</span></div>
+        <div class="muted" style="font-size:10px;">Idx: ${esc(r.indices)} · <span class="pill p-gy" style="padding:0 5px;">${esc(r.prov)}</span></div>
+        <div class="slinks">
+          <a href="${esc(r.gochart)}" target="_blank" rel="noopener">GoChart</a>
+          <a href="${esc(r.screener)}" target="_blank" rel="noopener">Screener</a>
+          <a href="${esc(r.nse)}" target="_blank" rel="noopener">NSE</a>
+        </div>
+      </td>
+      <td><span class="pill p-gy">${esc(r.cap)}</span><div class="muted" style="font-size:10px;">${r.cap_verified ? "Verified" : "Unverified"}</div></td>
+      <td><div class="${pc(r.ret1_s)}">${esc(r.ret1_s)}</div><div class="muted" style="font-size:11px;">5D ${esc(r.ret5_s)}</div></td>
+      <td><b>${esc(r.vol_s)}</b></td>
+      <td>${esc(r.deliv_s)}</td>
+      <td><div class="${pc(r.rs_n_s)}">N ${esc(r.rs_n_s)}</div><div class="${pc(r.rs_s_s)}" style="font-size:11px;">S ${esc(r.rs_s_s)}</div></td>
+      <td><span class="pill ${afPill(r.af)}">${esc(r.af)}</span> <span style="font-size:11px;">${esc(r.stage)}</span></td>
+      <td><span class="pill ${decPill(r.dec)}">${esc(r.dec)}</span><div class="muted" style="font-size:10px;">${esc(r.exec_stance)}</div></td>
+      <td><div><b>${esc(r.entry)}</b></div><div class="muted" style="font-size:11px;">SL ${esc(r.sl)} · Tgt ${esc(r.tgt)} (${esc(r.rr)})</div></td>
+      <td><button type="button" class="expBtn" aria-label="Expand row">${focusedSym===r.sym ? "−" : "+"}</button></td>
+    `;
+    const dr = document.createElement("tr");
+    dr.className = focusedSym===r.sym ? "" : "hid";
+    const srcLink = r.src_url ? `<div><a href="${esc(r.src_url)}" target="_blank" rel="noopener">Open Original Filing / Source ↗</a></div>` : "";
+    dr.innerHTML = `<td colspan="11">
+      <div class="dgrid">
+        <div class="dbox">
+          <h4>Provenance, Claim vs Reality &amp; Chronology</h4>
+          <div><b>Provenance:</b> ${esc(r.prov)} · <b>Materiality:</b> ${esc(r.mat)} · <b>Procedural Notice?</b> ${r.is_proc ? "Yes (Demoted)" : "No"}</div>
+          <div><b>Claim Summary:</b> ${esc(r.claim)}</div>
+          <div><b>Source:</b> ${esc(r.src_type)} · <b>Verification:</b> ${esc(r.verif)}</div>
+          <div><b>Sector / Indices / Cap:</b> ${esc(r.sector)} | ${esc(r.indices)} | ${esc(r.cap)} (${r.cap_verified ? "Verified" : "Unverified"})</div>
+          <div class="muted" style="margin-top:4px;">${esc(r.sig_dates)}</div>
+          ${srcLink}
+        </div>
+        <div class="dbox">
+          <h4>TVE Structure, Value Zones &amp; Sizing</h4>
+          <div><b>M/W/D Trend:</b> ${esc(r.tve_trends)}</div>
+          <div><b>DMAs:</b> ${esc(r.dma)}</div>
+          <div><b>CPR Pivots:</b> ${esc(r.cpr)}</div>
+          <div><b>Value Zones:</b> ${esc(r.zones)}</div>
+          <div><b>Liquidity:</b> ${esc(r.liq)}</div>
+          <div><b>Trade Plan:</b> Entry ${esc(r.entry)} (Max ${esc(r.max_entry)}) · SL ${esc(r.sl)} · Tgt ${esc(r.tgt)} · <b>TVE Qty:</b> ${esc(r.tve_qty)}</div>
+        </div>
+        <div class="dbox">
+          <h4>Common Sense Investigation</h4>
+          <div><b class="pos">Supporting:</b> ${esc(r.support)}</div>
+          <div style="margin-top:3px;"><b class="neg">Contradictions / Risks:</b> ${esc(r.contra)}</div>
+          <div style="margin-top:3px;"><b>Invalidation:</b> ${esc(r.inval)}</div>
+          <div style="margin-top:3px;"><b>Next Session Check:</b> ${esc(r.next_chk)}</div>
+        </div>
+      </div>
+    </td>`;
+    tr.querySelector(".expBtn").onclick = function(){
+      const h = dr.classList.toggle("hid");
+      this.textContent = h ? "+" : "−";
+    };
+    tb.appendChild(tr);
+    tb.appendChild(dr);
+  });
+  rcnt.textContent = `Showing ${n} of ${S.length} symbols`;
+}
+
+function focusStock(sym){
+  flt = "ALL";
+  focusedSym = sym;
+  document.getElementById("srch").value = "";
+  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", x.dataset.f==="ALL"));
+  render();
+  const el = document.getElementById("row-" + sym);
+  if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+render();
+
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  flt = b.dataset.f;
+  focusedSym = "";
+  render();
+});
+document.getElementById("srch").oninput = () => { focusedSym = ""; render(); };
+
+document.getElementById("s1tb").innerHTML = S1.length ? S1.map(x=>`<tr>
+  <td><b>${esc(x[0])}</b> <span class="slinks"><a href="${esc(x[6])}" target="_blank" rel="noopener">GoChart</a> <a href="${esc(x[7])}" target="_blank" rel="noopener">Screener</a> <a href="${esc(x[8])}" target="_blank" rel="noopener">NSE</a></span></td>
+  <td class="${pc(x[1])}">${esc(x[1])}</td>
+  <td>${esc(x[2])}</td>
+  <td><b>${esc(x[3])}</b></td>
+  <td>${esc(x[4])}</td>
+  <td>${esc(x[5])}</td>
+  <td class="neu">Check filings &amp; follow-through</td>
+</tr>`).join("") : '<tr><td colspan="7" class="muted">No S1 unusual high-delivery items cached for this session.</td></tr>';
+
+document.getElementById("chtb").innerHTML = CH.length ? CH.map(x=>`<tr>
+  <td><b>${esc(x[0])}</b> <span class="slinks"><a href="${esc(x[5])}" target="_blank" rel="noopener">GoChart</a> <a href="${esc(x[6])}" target="_blank" rel="noopener">Screener</a> <a href="${esc(x[7])}" target="_blank" rel="noopener">NSE</a></span></td>
+  <td class="${pc(x[1])}">${esc(x[1])}</td>
+  <td>${esc(x[2])}</td>
+  <td class="neg">${esc(x[3])}</td>
+  <td>${esc(x[4])}</td>
+  <td class="neu">Heavy intraday churn (&lt;25% delivery); verify filings &amp; next-session delivery</td>
+</tr>`).join("") : '<tr><td colspan="6" class="muted">No low-delivery churn flags cached.</td></tr>';
+
+document.getElementById("dltb").innerHTML = DL.length ? DL.map(x=>{
+  const cls = x[2]==="ONE_SIDED_BUY" ? "p-g" : (x[2].includes("SELL") ? "p-r" : "p-gy");
+  const ref = x[4] ? ` <a href="${esc(x[4])}" target="_blank" rel="noopener">Disclosure ↗</a>` : "";
+  return `<tr>
+    <td><b>${esc(x[0])}</b> <div class="slinks"><a href="${esc(x[5])}" target="_blank" rel="noopener">GoChart</a></div></td>
+    <td>${esc(x[1])}</td>
+    <td><span class="pill ${cls}">${esc(x[2])}</span></td>
+    <td>${esc(x[3])}${ref}</td>
+  </tr>`;
+}).join("") : '<tr><td colspan="4" class="muted">No bulk/block deal disclosures recorded for this session.</td></tr>';
+
+document.getElementById("szBtn").onclick = function(){
+  const bytes = new Blob([document.documentElement.outerHTML]).size;
+  this.textContent = `Size: ${(bytes/1024).toFixed(1)} KB`;
+};
+</script>
+</body>
+</html>
