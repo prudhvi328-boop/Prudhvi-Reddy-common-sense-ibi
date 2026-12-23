@@ -197,16 +197,86 @@ if section == "1. Regime Gate & Macro Transmission":
                 components.html(ibi_html, height=780, scrolling=True)
 
 elif section == "2. Intelligence & Catalysts":
-    st.subheader("STEP 4 — Company Catalysts & News (Quality vs Regime Alignment)")
-    st.info("Strong fundamental disclosures retain High Catalyst Quality even when near-term Regime Alignment is Adverse. Click Screener, TV, or NSE for company details.")
-    desc_col = "Catalyst_Description" if "Catalyst_Description" in df.columns else "Catalyst"
-    cat_view = attach_research_links(df[["Stock", "Cap_Tier", "Contract_Type", desc_col, "Catalyst_Quality", "Regime_Alignment", "Verification", "Opening_Stance"]], symbol_col="Stock")
-    st.dataframe(
-        cat_view,
-        column_config=research_link_columns(),
-        width="stretch",
-        hide_index=True,
-    )
+    st.subheader("STEP 4 — Global Intelligence, Economic Transmission & Company Catalysts")
+    st.info("Independent global/government/commodity discovery connected to NSE 1st-order, 2nd-order & negative exposures alongside exchange filings.")
+    gi = fl.get("global_intelligence") or {}
+    intel_tabs = st.tabs([
+        "Company Catalysts & Filings",
+        "Opportunity Discovery Cases",
+        "Global Events & Transmission Radar",
+        "Source Registry & Health",
+    ])
+    with intel_tabs[0]:
+        desc_col = "Catalyst_Description" if "Catalyst_Description" in df.columns else "Catalyst"
+        cat_view = attach_research_links(df[["Stock", "Cap_Tier", "Contract_Type", desc_col, "Catalyst_Quality", "Regime_Alignment", "Verification", "Opening_Stance"]], symbol_col="Stock")
+        st.dataframe(
+            cat_view,
+            column_config=research_link_columns(),
+            width="stretch",
+            hide_index=True,
+        )
+    with intel_tabs[1]:
+        cases = gi.get("discovery_cases") or []
+        if not cases:
+            try:
+                from global_intelligence.storage import load_recent_cases
+
+                cases = load_recent_cases(limit=20)
+            except Exception:
+                cases = []
+        if cases:
+            for c in cases[:12]:
+                w1 = ", ".join(x.get("symbol", "") for x in (c.get("first_order_winners") or [])) or "None"
+                w2 = ", ".join(x.get("symbol", "") for x in (c.get("second_order_winners") or [])) or "None"
+                neg = ", ".join(x.get("symbol", "") for x in (c.get("negative_exposures") or [])) or "None"
+                with st.expander(f"{c.get('case_id')} — {c.get('title', '')[:90]} [{c.get('outcome_label')}]", expanded=False):
+                    st.write(f"**1st-Order Winners (+):** {w1} | **2nd-Order Beneficiaries (+):** {w2} | **Negative Risk Exposures (-):** {neg}")
+                    for se in (c.get("supporting_evidence") or [])[:4]:
+                        st.write(f"- **Support:** {se}")
+                    for ce in (c.get("contradicting_evidence") or [])[:3]:
+                        st.write(f"- **Contradiction / Caution:** {ce}")
+                    for q in (c.get("outstanding_questions") or [])[:3]:
+                        st.write(f"- *Question:* {q}")
+        else:
+            st.info("Run live workflow to generate Opportunity Discovery Cases from global & official sources.")
+    with intel_tabs[2]:
+        radar = gi.get("radar_alerts") or []
+        if radar:
+            st.markdown("**Global Event Radar (Converging Situations)**")
+            st.dataframe(pd.DataFrame(radar)[["theme", "event_count", "signal_strength"]], width="stretch", hide_index=True)
+        ev_rows = gi.get("events") or []
+        if ev_rows:
+            st.markdown("**Deduplicated Global & India Events (1 Event vs N Supporting Articles)**")
+            st.dataframe(
+                pd.DataFrame(ev_rows)[["event_id", "canonical_title", "categories", "tender_stage", "reliability_tier", "source_count", "independent_sources", "event_date"]],
+                width="stretch",
+                hide_index=True,
+            )
+        else:
+            st.info("No deduplicated global events in current snapshot yet.")
+    with intel_tabs[3]:
+        try:
+            from global_intelligence.source_registry import load_sources_registry
+
+            reg = load_sources_registry()
+        except Exception:
+            reg = []
+        health_map = {h["source_id"]: h for h in (gi.get("source_health") or []) if h.get("source_id")}
+        if reg:
+            reg_rows = [
+                {
+                    "Source": s["name"],
+                    "Group": s["group"],
+                    "Reliability": s["reliability_tier"],
+                    "Method": s["method"],
+                    "Enabled": s.get("enabled", True),
+                    "Live Status": health_map.get(s["source_id"], {}).get("status", "REGISTERED"),
+                    "Articles": health_map.get(s["source_id"], {}).get("articles_fetched", 0),
+                    "Licensing Note": s.get("licensing_note", ""),
+                }
+                for s in reg
+            ]
+            st.dataframe(pd.DataFrame(reg_rows), width="stretch", hide_index=True)
 
 elif section == "3. FII/DII, Derivatives & Bulk/Block Deals":
     st.subheader("STEP 1 & 3 — FII/DII Cash Flows, Participant Derivatives OI & Bulk/Block Deals")

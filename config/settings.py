@@ -19,6 +19,10 @@ HYPOTHESES_PATH = DATA_DIR / "prior_hypotheses.json"
 DISCOVERY_HISTORY_PATH = DATA_DIR / "discovery_history.jsonl"
 BRIEFING_JSON_PATH = DATA_DIR / "latest_briefing.json"
 UNIVERSE_CSV_PATH = DATA_DIR / "nse_universe.csv"
+GLOBAL_DB_PATH = DATA_DIR / "global_intelligence.db"
+SOURCES_REGISTRY_PATH = BASE_DIR / "config" / "sources_registry.json"
+COMPANY_MASTER_PATH = BASE_DIR / "config" / "company_exposure_master.json"
+ECONOMIC_RELATIONSHIPS_PATH = BASE_DIR / "config" / "economic_relationships.json"
 
 CAP_TIER_ORDER = ("LARGE", "MID", "SMALL", "MICRO")
 

@@ -182,6 +182,29 @@ def run_workflow(
     )
     fp_by_sym: Dict[str, AccumulationFootprint] = {fp.symbol: fp for fp in footprints}
 
+    # Re-evaluate Global Intelligence Opportunity Discovery Cases with live scanned IBI footprints (Engines 7 & 8)
+    gi_payload = flows.get("global_intelligence")
+    if isinstance(gi_payload, dict) and gi_payload.get("events") and gi_payload.get("transmission_chains"):
+        try:
+            from global_intelligence.case_builder import build_opportunity_discovery_cases
+            from global_intelligence.storage import persist_processed_intelligence
+
+            validated_cases = build_opportunity_discovery_cases(
+                events=gi_payload["events"],
+                impacts=gi_payload["transmission_chains"],
+                footprints=footprints,
+                data_as_of=macro_regime.latest_nse_trade_date,
+            )
+            gi_payload["discovery_cases"] = validated_cases
+            persist_processed_intelligence(
+                raw_articles=[],
+                events=[],
+                impacts=[],
+                cases=validated_cases,
+            )
+        except Exception:
+            pass
+
     # Promote notable participation footprints without filings into candidate review
     interesting_classes = {
         SignalClassification.EARLY_ACCUMULATION,

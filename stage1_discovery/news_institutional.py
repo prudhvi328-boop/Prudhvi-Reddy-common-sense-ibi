@@ -330,6 +330,7 @@ def fetch_flows_and_macro_catalysts(enable_live: bool = True) -> dict:
         "block_deals": [],
         "deal_analysis": [],
         "news_events": [],
+        "global_intelligence": {},
     }
     if not enable_live:
         return base
@@ -446,47 +447,96 @@ def fetch_flows_and_macro_catalysts(enable_live: bool = True) -> dict:
     except Exception as exc:
         logger.debug("NSE flows fetch failed: %s", exc)
 
-    # Strict Company-First News Mapping via LiveMint RSS
+    # Independent Global & India Intelligence Pipeline (Engines 1-8) + Strict Company-First Mapping
     news_events: List[dict] = []
     keywords = _load_json(KEYWORDS_PATH)
     sector_cfg = _load_json(SECTOR_INDICES_PATH)
     polled_at = datetime.now(IST).isoformat()
+    global_intel: dict = {}
 
     try:
-        resp = requests.get(LIVEMINT_RSS, headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
-        if resp.status_code == 200:
-            root = ET.fromstring(resp.content)
-            for item in root.findall("./channel/item")[:40]:
-                title = (item.findtext("title") or "").strip()
-                desc = (item.findtext("description") or "").strip()
-                link = (item.findtext("link") or "").strip()
-                pub = _parse_pubdate_iso((item.findtext("pubDate") or "").strip(), polled_at)
-                syms, matched_cat, is_thematic, sent = map_news_article_to_symbols(
-                    title=title,
-                    description=desc,
-                    link=link,
-                    sector_cfg=sector_cfg,
-                    keywords=keywords,
+        from global_intelligence import run_global_intelligence_pipeline
+
+        global_intel = run_global_intelligence_pipeline(enable_live=enable_live)
+        # Apply strict company-first mapping on collected multi-source articles (in addition to LiveMint)
+        for ev in global_intel.get("events", []):
+            title = str(ev.get("canonical_title") or "")
+            desc = str(ev.get("summary") or "")
+            link = str(ev.get("primary_url") or "")
+            pub = str(ev.get("published_at") or polled_at)
+            src_name = str(ev.get("primary_source_name") or "Global RSS")
+            syms, matched_cat, is_thematic, sent = map_news_article_to_symbols(
+                title=title,
+                description=desc,
+                link=link,
+                sector_cfg=sector_cfg,
+                keywords=keywords,
+            )
+            for sym in syms:
+                news_events.append(
+                    {
+                        "symbol": sym,
+                        "category": matched_cat,
+                        "headline": f"[Thematic Sector Lead] {title}" if is_thematic else title,
+                        "broadcast_time": pub,
+                        "polled_time": polled_at,
+                        "verified_exchange_filing": False,
+                        "source": f"{src_name} (Thematic)" if is_thematic else src_name,
+                        "source_url": link,
+                        "order_value_cr": None,
+                        "is_recurring": False,
+                        "sentiment": sent,
+                        "is_thematic_lead": is_thematic,
+                        "corroborated": int(ev.get("independent_sources", 1)) >= 2 or ev.get("reliability_tier") == "S1",
+                    }
                 )
-                for sym in syms:
-                    news_events.append(
-                        {
-                            "symbol": sym,
-                            "category": matched_cat,
-                            "headline": f"[Thematic Sector Lead] {title}" if is_thematic else title,
-                            "broadcast_time": pub,
-                            "polled_time": polled_at,
-                            "verified_exchange_filing": False,
-                            "source": "LiveMint RSS (Thematic)" if is_thematic else "LiveMint RSS",
-                            "source_url": link,
-                            "order_value_cr": None,
-                            "is_recurring": False,
-                            "sentiment": sent,
-                            "is_thematic_lead": is_thematic,
-                        }
-                    )
+        # Add Economic-Transmission-discovered 1st/2nd-order & Negative Exposure leads
+        seen_pairs = {(e["symbol"], e["headline"][:80]) for e in news_events}
+        for lead in global_intel.get("mapped_leads", []):
+            k = (lead["symbol"], lead["headline"][:80])
+            if k not in seen_pairs:
+                seen_pairs.add(k)
+                news_events.append(lead)
     except Exception as exc:
-        logger.debug("LiveMint RSS fetch skipped: %s", exc)
+        logger.debug("Global Intelligence pipeline skipped: %s", exc)
+
+    # Ensure LiveMint direct fallback runs if global collector yielded no articles
+    if not news_events:
+        try:
+            resp = requests.get(LIVEMINT_RSS, headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
+            if resp.status_code == 200:
+                root = ET.fromstring(resp.content)
+                for item in root.findall("./channel/item")[:40]:
+                    title = (item.findtext("title") or "").strip()
+                    desc = (item.findtext("description") or "").strip()
+                    link = (item.findtext("link") or "").strip()
+                    pub = _parse_pubdate_iso((item.findtext("pubDate") or "").strip(), polled_at)
+                    syms, matched_cat, is_thematic, sent = map_news_article_to_symbols(
+                        title=title,
+                        description=desc,
+                        link=link,
+                        sector_cfg=sector_cfg,
+                        keywords=keywords,
+                    )
+                    for sym in syms:
+                        news_events.append(
+                            {
+                                "symbol": sym,
+                                "category": matched_cat,
+                                "headline": f"[Thematic Sector Lead] {title}" if is_thematic else title,
+                                "broadcast_time": pub,
+                                "polled_time": polled_at,
+                                "verified_exchange_filing": False,
+                                "source": "LiveMint RSS (Thematic)" if is_thematic else "LiveMint RSS",
+                                "source_url": link,
+                                "order_value_cr": None,
+                                "is_recurring": False,
+                                "sentiment": sent,
+                                "is_thematic_lead": is_thematic,
+                            }
+                        )
+        except Exception as exc:
+            logger.debug("LiveMint RSS fallback skipped: %s", exc)
 
     deal_analysis = analyze_bulk_block_deals(bulk_deals, block_deals)
 
@@ -508,6 +558,7 @@ def fetch_flows_and_macro_catalysts(enable_live: bool = True) -> dict:
             "block_deals": block_deals,
             "deal_analysis": deal_analysis,
             "news_events": news_events,
+            "global_intelligence": global_intel,
         }
     )
     return base

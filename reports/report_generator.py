@@ -590,6 +590,23 @@ class ReportGenerator:
         generated_at = b.macro_regime.generated_at or b.macro_regime.report_timestamp
         session_state = b.macro_regime.market_session_state or str(b.macro_regime.session_type or "").upper()
 
+        flows_clean = {k: v for k, v in b.flows.items() if k not in ("news_events", "global_intelligence")}
+        gi_raw = b.flows.get("global_intelligence") or {}
+        if isinstance(gi_raw, dict) and gi_raw:
+            flows_clean["global_intelligence"] = {
+                "sources_count": gi_raw.get("sources_count", 0),
+                "raw_articles_count": gi_raw.get("raw_articles_count", 0),
+                "events": [
+                    {k: v for k, v in ev.items() if k != "supporting_articles"}
+                    for ev in (gi_raw.get("events") or [])[:25]
+                ],
+                "radar_alerts": (gi_raw.get("radar_alerts") or [])[:15],
+                "transmission_chains": (gi_raw.get("transmission_chains") or [])[:25],
+                "discovery_cases": (gi_raw.get("discovery_cases") or [])[:20],
+                "source_health": gi_raw.get("source_health") or [],
+                "learning_review": gi_raw.get("learning_review") or {},
+            }
+
         payload = {
             "briefing_date": b.briefing_date,
             "data_as_of": data_as_of,
@@ -624,7 +641,7 @@ class ReportGenerator:
                 "sector_performance": [asdict(sp) for sp in b.macro_regime.sector_performance],
                 "transmissions": [asdict(t) for t in b.macro_regime.transmissions],
             },
-            "flows": {k: v for k, v in b.flows.items() if k != "news_events"},
+            "flows": flows_clean,
             "coverage": asdict(b.coverage),
             "footprints": [
                 {**asdict(fp), "classification": fp.classification.value}

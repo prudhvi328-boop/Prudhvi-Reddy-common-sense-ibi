@@ -1,0 +1,169 @@
+{
+  "version": "1.0",
+  "description": "Editable Economic Relationship Master mapping Global/Govt/Commodity/Trade developments to 1st-Order Winners, 2nd-Order Beneficiaries, and Negatively Affected Companies.",
+  "relationships": [
+    {
+      "id": "REL_CRUDE_SURGE",
+      "title": "Crude Oil Supply Shock / Brent Price Surge",
+      "categories": ["Energy", "Geopolitical"],
+      "trigger_keywords": ["crude oil", "brent", "opec", "oil supply", "strait of hormuz", "refinery outage", "oil surge", "opec+ cut"],
+      "negative_modifiers": ["fall", "slump", "drop", "plunge", "glut", "oversupply"],
+      "economic_variable": "Brent Crude Oil & Aviation/Petrochemical Input Costs",
+      "transmission_chain": "Global oil supply tightening -> Higher Brent & ATF/naphtha feedstock -> Upstream producers gain while OMCs (if pump prices freeze), airlines, paint & tyre makers face margin compression",
+      "first_order_positive": ["ONGC", "VEDL"],
+      "second_order_positive": ["POWERGRID", "NTPC"],
+      "negative_affected": ["IOC", "BPCL", "ASIANPAINT", "INDIGO"],
+      "horizon": "Short to Medium-Term (1-8 weeks)",
+      "questions": [
+        "Is OPEC/geopolitical supply shock structural or temporary?",
+        "Are OMCs allowed retail pump pass-through or absorbing marketing losses?",
+        "Do paint/chemical leaders have inventory gains or immediate margin compression?"
+      ]
+    },
+    {
+      "id": "REL_CRUDE_DROP",
+      "title": "Crude Oil Price Decline / Benign Energy Costs",
+      "categories": ["Energy", "Macro"],
+      "trigger_keywords": ["crude falls", "oil slump", "brent drops", "oil glut", "oil price decline", "lower crude"],
+      "economic_variable": "Lower Imported Energy & Feedstock Costs",
+      "transmission_chain": "Falling crude -> Lower ATF, bitumen & naphtha costs -> Gross margin expansion for OMCs, airlines, paints, adhesives & tyres while India CAD improves",
+      "first_order_positive": ["IOC", "BPCL", "ASIANPAINT", "INDIGO"],
+      "second_order_positive": ["HDFCBANK", "SBIN"],
+      "negative_affected": ["ONGC"],
+      "horizon": "Short to Medium-Term",
+      "questions": [
+        "Is the crude drop driven by higher supply (bullish for India) or severe global recession (risk-off)?",
+        "Are OMC marketing margins expanding without excise duty hikes?"
+      ]
+    },
+    {
+      "id": "REL_METALS_COPPER_AL",
+      "title": "Copper / Aluminium Supply Restriction or Global Metal Rally",
+      "categories": ["Geopolitical", "Trade", "Industrial"],
+      "trigger_keywords": ["copper", "aluminium", "aluminum", "china metal", "bauxite", "smelter", "lme rally", "export restriction metal"],
+      "economic_variable": "LME Copper & Aluminium Realisations",
+      "transmission_chain": "China/global export curbs or mine disruption -> Higher LME copper/aluminium -> Primary producers benefit immediately; cable/transformer makers require contract pass-through checks",
+      "first_order_positive": ["HINDALCO", "VEDL"],
+      "second_order_positive": ["BEL"],
+      "negative_affected": ["POLYCAB", "SIEMENS"],
+      "horizon": "Medium-Term (2-12 weeks)",
+      "questions": [
+        "Is the rally caused by supply curtailment vs genuine industrial demand?",
+        "Can downstream cable/transformer companies pass through higher copper costs cleanly?"
+      ]
+    },
+    {
+      "id": "REL_POWER_GRID_CAPEX",
+      "title": "Power Transmission, Grid & Renewable BESS Capex Push",
+      "categories": ["Infrastructure", "Energy", "Fiscal"],
+      "trigger_keywords": ["power transmission", "electricity infrastructure", "grid", "transformer", "hvdc", "discom", "bess", "energy storage", "renewable capacity", "solar park"],
+      "economic_variable": "Power T&D Tenders & Grid Equipment Order Book",
+      "transmission_chain": "Policy/tender allocation -> Grid & generation EPC + transformers + cables win 1st-order orders -> Energy storage (BESS) & PSU lenders finance 2nd-order expansion",
+      "first_order_positive": ["POWERGRID", "NTPC", "SIEMENS", "POLYCAB"],
+      "second_order_positive": ["EXIDEIND", "SBIN", "HINDALCO"],
+      "negative_affected": [],
+      "horizon": "Medium to Long-Term (1-6 months)",
+      "questions": [
+        "Is funding/CEA approval finalised and have tenders moved to LOI/award?",
+        "What is execution timeline and CRGO steel / transformer capacity availability?"
+      ]
+    },
+    {
+      "id": "REL_AGRI_IRRIGATION_MONSOON",
+      "title": "Irrigation Programme, Normal Monsoon & Rural/Agri Stimulus",
+      "categories": ["Agriculture", "Climate", "Fiscal"],
+      "trigger_keywords": ["irrigation", "monsoon", "fertiliser", "fertilizer", "urea", "subsidy", "kharif", "rabi", "rural income", "msp hike"],
+      "negative_modifiers": ["drought", "deficit", "below normal", "flood damage", "el nino"],
+      "economic_variable": "Soil Moisture, Rural Disposable Income & Agri Input Demand",
+      "transmission_chain": "Irrigation & favourable monsoon -> 1st-order fertilisers & agri inputs -> 2nd-order tractors, farm equipment, rural credit & consumer demand",
+      "first_order_positive": ["COROMANDEL", "FACT"],
+      "second_order_positive": ["M&M", "SBIN", "HDFCBANK"],
+      "negative_affected": [],
+      "horizon": "Medium-Term (Seasonal / 1-3 months)",
+      "questions": [
+        "Are fertiliser NBS subsidy allocations & phosphoric acid costs supportive?",
+        "Does reservoir/rainfall spread match key agricultural belts (South, Central, North India)?"
+      ]
+    },
+    {
+      "id": "REL_DROUGHT_STRESS",
+      "title": "International/Domestic Drought, El Nino or Crop Stress",
+      "categories": ["Climate", "Agriculture"],
+      "trigger_keywords": ["drought", "el nino", "monsoon deficit", "heatwave", "crop failure", "weak rainfall"],
+      "economic_variable": "Agricultural Output, Rural Demand & Food Inflation",
+      "transmission_chain": "Drought / deficit rains -> Lower kharif sowing & rural farm income -> Pressure on tractors, fertilisers & rural credit; food inflation narrows RBI rate-cut room",
+      "first_order_positive": [],
+      "second_order_positive": [],
+      "negative_affected": ["M&M", "COROMANDEL", "FACT"],
+      "horizon": "Medium-Term",
+      "questions": [
+        "Could higher global crop prices create export demand for select agrochem players despite domestic stress?",
+        "How will food inflation impact RBI liquidity stance?"
+      ]
+    },
+    {
+      "id": "REL_DEFENCE_RAIL_ORDERS",
+      "title": "Defence Acquisition, Indigenisation & Railway Capex",
+      "categories": ["Industrial", "Infrastructure", "Fiscal"],
+      "trigger_keywords": ["defence acquisition", "dac approval", "aon", "ministry of defence", "indigenisation", "railway", "kavach", "vande bharat", "rolling stock"],
+      "economic_variable": "Defence AoN Pipeline & Rail Capex Visibility",
+      "transmission_chain": "DAC AoN / Railway tender -> Defence electronics, aerospace & Rail EPC backlog growth -> Domestic MSME/cable sub-suppliers gain 2nd-order orders",
+      "first_order_positive": ["BEL", "HAL", "RVNL", "SIEMENS"],
+      "second_order_positive": ["POLYCAB", "DIXON"],
+      "negative_affected": [],
+      "horizon": "Medium to Long-Term",
+      "questions": [
+        "Is the announcement only an AoN/proposed tender or an executable work order?",
+        "Are key foreign subsystems (engines, semiconductors) available on schedule?"
+      ]
+    },
+    {
+      "id": "REL_RATES_EASING",
+      "title": "RBI / US Fed Rate Cut or Banking Liquidity Injection",
+      "categories": ["Monetary"],
+      "trigger_keywords": ["rate cut", "repo cut", "crr cut", "fed cuts", "liquidity injection", "omo purchase", "dovish", "accommodative"],
+      "economic_variable": "Policy Repo Rate, Banking Liquidity & Cost of Funds",
+      "transmission_chain": "Rate cut / liquidity injection -> Lower wholesale funding cost & bond yield drop -> Treasury gains & credit acceleration for Banks, Auto & Capex borrowers",
+      "first_order_positive": ["HDFCBANK", "SBIN", "TCS"],
+      "second_order_positive": ["M&M", "NTPC"],
+      "negative_affected": [],
+      "horizon": "Medium-Term",
+      "questions": [
+        "Does NIM compress temporarily before deposit repricing catches up with repo-linked loans?",
+        "Is US Fed easing lifting global tech IT budgets?"
+      ]
+    },
+    {
+      "id": "REL_SEMICON_EMS",
+      "title": "Semiconductor Policy, Electronics PLI & China+1 Supply Shift",
+      "categories": ["Technology", "Trade", "Industrial"],
+      "trigger_keywords": ["semiconductor", "chip ban", "electronics manufacturing", "pli electronics", "fab", "osat", "ems", "china+1"],
+      "economic_variable": "Domestic EMS Localization & Global Chip Availability",
+      "transmission_chain": "Electronics PLI & supply shift -> Higher localisation orders for Indian EMS assemblers (Dixon etc.); acute chip shortages hurt defence/auto electronics temporarily",
+      "first_order_positive": ["DIXON"],
+      "second_order_positive": ["BEL", "POLYCAB"],
+      "negative_affected": [],
+      "horizon": "Medium to Long-Term",
+      "questions": [
+        "Is import duty protection intact or threatened by tariff cuts?",
+        "Are export sanctions disrupting critical semiconductor components?"
+      ]
+    },
+    {
+      "id": "REL_TARIFF_PHARMA_IT",
+      "title": "US Trade Policy, Tariffs or Healthcare/Visa Rules Shift",
+      "categories": ["Trade", "Geopolitical", "Regulatory"],
+      "trigger_keywords": ["us tariff", "trade tariff", "import duty", "usfda", "biosecure", "customs duty", "export ban", "trade restriction"],
+      "economic_variable": "Export Market Access, Tariffs & Import Competition",
+      "transmission_chain": "Tariff/regulatory shift -> Biosecure/tariff hurdles can penalise generic exporters while supply diversification can aid compliant producers; import duty cuts pressure protected domestic manufacturers",
+      "first_order_positive": ["SUNPHARMA", "CIPLA"],
+      "second_order_positive": [],
+      "negative_affected": ["DIXON", "TCS"],
+      "horizon": "Short to Medium-Term",
+      "questions": [
+        "Is India targeted directly by tariffs or gaining share against higher-tariff rivals (China)?",
+        "Does domestic import-duty reduction threaten local manufacturing margins?"
+      ]
+    }
+  ]
+}

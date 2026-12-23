@@ -299,6 +299,33 @@ def assess_macro_regime(
 
     shocks: List[str] = list(ctx.get("macro_shocks", []))
     transmissions: List[MacroTransmissionItem] = list(ctx.get("transmissions", []))
+    if not transmissions:
+        gi_chains = (fl.get("global_intelligence") or {}).get("transmission_chains", [])
+        seen_rel_ev: set[tuple[str, str]] = set()
+        for ch in gi_chains[:12]:
+            rel_key = (str(ch.get("relationship_id", "")), str(ch.get("event_title", ""))[:60])
+            if rel_key in seen_rel_ev:
+                continue
+            seen_rel_ev.add(rel_key)
+            w1 = [x["symbol"] for x in ch.get("first_order_positive", [])[:4]]
+            w2 = [x["symbol"] for x in ch.get("second_order_positive", [])[:3]]
+            neg = [x["symbol"] for x in ch.get("negative_affected", [])[:3]]
+            groups_parts = []
+            if w1:
+                groups_parts.append("1st+ " + ", ".join(w1))
+            if w2:
+                groups_parts.append("2nd+ " + ", ".join(w2))
+            if neg:
+                groups_parts.append("Risk- " + ", ".join(neg))
+            transmissions.append(
+                MacroTransmissionItem(
+                    macro_development=f"{ch.get('relationship_title', '')}: {str(ch.get('event_title', ''))[:95]}",
+                    sector_transmission=str(ch.get("transmission_chain", "")),
+                    stocks_or_groups=" | ".join(groups_parts) or "Unmapped",
+                    policy_or_exposure_qualification=f"Horizon: {ch.get('horizon', 'Medium-Term')} (Verify exposure & pass-through)",
+                    source=f"{ch.get('primary_source', '')} [{ch.get('reliability_tier', 'S3')}]",
+                )
+            )
     supporting_facts: List[str] = list(ctx.get("supporting_facts", []))
     contradictory: List[str] = list(ctx.get("contradictory_evidence", []))
     data_limitations: List[str] = list(ctx.get("data_limitations", []))

@@ -612,6 +612,30 @@ def build_ibi_briefing_html(
             gocharting_url(str(dl.get("symbol") or "")),
         ])
 
+    # Global Event Intelligence & Economic Transmission Cases
+    gi = flows.get("global_intelligence") or {}
+    gi_cases = list(gi.get("discovery_cases") or [])
+    gi_radar = list(gi.get("radar_alerts") or [])
+    gi_cases_rows_html = ""
+    for c in gi_cases[:15]:
+        w1 = ", ".join(x.get("symbol", "") for x in (c.get("first_order_winners") or [])[:5]) or "None"
+        w2 = ", ".join(x.get("symbol", "") for x in (c.get("second_order_winners") or [])[:5]) or "None"
+        neg = ", ".join(x.get("symbol", "") for x in (c.get("negative_exposures") or [])[:5]) or "None"
+        supp_txt = "; ".join(str(s) for s in (c.get("supporting_evidence") or [])[:2])
+        gi_cases_rows_html += (
+            f"<tr>"
+            f"<td><b>{_esc(c.get('case_id'))}</b><div class=\"muted\" style=\"font-size:10.5px;\">{_esc(c.get('data_as_of'))}</div></td>"
+            f"<td><b>{_esc(_clean_cell(c.get('title'), 95))}</b><div class=\"muted\" style=\"font-size:10.5px;\">{_esc(supp_txt[:140])}</div></td>"
+            f"<td><span class=\"pill p-b\">{_esc(c.get('outcome_label'))}</span></td>"
+            f"<td><span class=\"pos\">1st+</span> {_esc(w1)}<br/><span class=\"neu\">2nd+</span> {_esc(w2)}</td>"
+            f"<td class=\"neg\">{_esc(neg)}</td>"
+            f"</tr>"
+        )
+    gi_radar_badges = " ".join(
+        f'<span class="pill p-a">{_esc(r.get("theme"))} ({_esc(r.get("event_count"))})</span>'
+        for r in gi_radar[:6]
+    )
+
     # Top 5 Stage-Bucketed Spotlight Cards HTML (explicit empty slots instead of backfilling late movers)
     top5_cards_html = ""
     for idx, (slot_key, slot_title, r) in enumerate(spotlight_entries, 1):
@@ -953,6 +977,17 @@ details[open] summary{{margin-bottom:10px;padding-bottom:6px;border-bottom:1px s
       <table>
         <thead><tr><th>Symbol</th><th>Deal &amp; Client</th><th>Classification</th><th>Disclosed Activity &amp; Interpretation</th></tr></thead>
         <tbody id="dltb"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span>Appendix D — Global Event Intelligence &amp; Opportunity Discovery Cases ({len(gi_cases)})</span><span class="csub">Independent Global Events → 1st/2nd-Order &amp; Negative Exposures · Sources: {_esc(gi.get('sources_count', 0))}</span></summary>
+    <div style="margin-bottom:8px;">{gi_radar_badges or '<span class="muted" style="font-size:11.5px;">No converging Global Radar alerts in current snapshot.</span>'}</div>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Case ID</th><th>Global Development &amp; Transmission Evidence</th><th>Research Outcome</th><th>1st &amp; 2nd Order (+)</th><th>Negative Risk (-)</th></tr></thead>
+        <tbody>{gi_cases_rows_html or '<tr><td colspan="5" class="muted">No global transmission cases triggered in current snapshot.</td></tr>'}</tbody>
       </table>
     </div>
   </details>

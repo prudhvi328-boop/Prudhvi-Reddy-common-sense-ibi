@@ -11,6 +11,7 @@ __pycache__/
 .env.*
 .streamlit/secrets.toml
 
-# Ephemeral cache (keep committed data/ briefings & CSVs if synced via GitHub Actions)
+# Ephemeral cache & generated SQLite DBs (keep committed JSON/CSV/HTML briefings if synced via GitHub Actions)
 data/cache/
+data/*.db
 *.log

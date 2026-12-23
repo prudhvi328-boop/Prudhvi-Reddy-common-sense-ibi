@@ -1,0 +1,270 @@
+{
+  "version": "1.0",
+  "description": "NSE Company Business Exposure Master moving beyond generic sector names to underlying business drivers, inputs, customers, and policy/commodity sensitivity.",
+  "companies": {
+    "ONGC": {
+      "sector": "NIFTY ENERGY",
+      "sub_sector": "Upstream Oil & Gas Exploration",
+      "products_services": ["Crude oil", "Natural gas"],
+      "raw_materials": ["Oilfield drilling services", "Rig leases"],
+      "geographic_exposure": ["India", "Overseas OVL"],
+      "govt_dependence": "High (regulated gas pricing, windfall tax risk)",
+      "import_export_exposure": "Import parity pricing beneficiary on higher Brent crude",
+      "tailwinds": ["crude_oil_up", "gas_price_reform"],
+      "headwinds": ["crude_oil_crash", "windfall_tax"]
+    },
+    "IOC": {
+      "sector": "NIFTY ENERGY",
+      "sub_sector": "Oil Refining & Marketing (OMC)",
+      "products_services": ["Diesel", "Petrol", "ATF", "Petrochemicals"],
+      "raw_materials": ["Imported Crude Oil"],
+      "geographic_exposure": ["India"],
+      "govt_dependence": "High (retail fuel price freezes risk)",
+      "import_export_exposure": "Net crude importer; marketing margins compress on sharp crude spikes",
+      "tailwinds": ["crude_oil_down", "strong_grm"],
+      "headwinds": ["crude_oil_up", "marketing_margin_freeze"]
+    },
+    "BPCL": {
+      "sector": "NIFTY ENERGY",
+      "sub_sector": "Oil Refining & Marketing (OMC)",
+      "products_services": ["Refined fuels", "ATF", "LPG"],
+      "raw_materials": ["Imported Crude Oil"],
+      "geographic_exposure": ["India"],
+      "govt_dependence": "High",
+      "import_export_exposure": "Crude importer; hurt by sharp Brent spike without retail pass-through",
+      "tailwinds": ["crude_oil_down", "strong_grm"],
+      "headwinds": ["crude_oil_up"]
+    },
+    "ASIANPAINT": {
+      "sector": "NIFTY CONSUMER",
+      "sub_sector": "Decorative & Industrial Paints",
+      "products_services": ["Decorative paints", "Coatings"],
+      "raw_materials": ["Titanium dioxide", "Crude oil derivatives", "Solvents", "Monomers"],
+      "geographic_exposure": ["India", "Middle East", "Asia"],
+      "govt_dependence": "Low (housing/infra indirect)",
+      "import_export_exposure": "Crude-linked petrochemical input importer",
+      "tailwinds": ["crude_oil_down", "urban_housing_demand"],
+      "headwinds": ["crude_oil_up", "paint_competition"]
+    },
+    "INDIGO": {
+      "sector": "NIFTY SERVICES",
+      "sub_sector": "Aviation",
+      "products_services": ["Domestic & international air passenger transport"],
+      "raw_materials": ["Aviation Turbine Fuel (ATF)", "USD aircraft leases"],
+      "geographic_exposure": ["India", "International routes"],
+      "govt_dependence": "Moderate (DGCA, ATF tax)",
+      "import_export_exposure": "High sensitivity to Brent crude & INR depreciation",
+      "tailwinds": ["crude_oil_down", "inr_stability"],
+      "headwinds": ["crude_oil_up", "usd_inr_depreciation"]
+    },
+    "HINDALCO": {
+      "sector": "NIFTY METAL",
+      "sub_sector": "Integrated Aluminium & Copper",
+      "products_services": ["Primary aluminium", "Flat rolled products (Novelis)", "Copper cathodes"],
+      "raw_materials": ["Bauxite", "Coal", "Power", "Copper concentrate"],
+      "geographic_exposure": ["India", "North America", "Europe"],
+      "govt_dependence": "Moderate (import duties, coal linkages)",
+      "import_export_exposure": "LME-linked producer; benefits from global aluminium/copper price increases",
+      "tailwinds": ["aluminium_up", "copper_up", "china_metal_supply_curb"],
+      "headwinds": ["metal_demand_slump", "import_duty_cut_metals"]
+    },
+    "VEDL": {
+      "sector": "NIFTY METAL",
+      "sub_sector": "Diversified Metals & Oil",
+      "products_services": ["Aluminium", "Zinc", "Copper", "Crude oil"],
+      "raw_materials": ["Bauxite", "Coal", "Power"],
+      "geographic_exposure": ["India"],
+      "govt_dependence": "Moderate",
+      "import_export_exposure": "Global LME & Brent beneficiary",
+      "tailwinds": ["aluminium_up", "copper_up", "crude_oil_up", "china_metal_supply_curb"],
+      "headwinds": ["metal_demand_slump"]
+    },
+    "POLYCAB": {
+      "sector": "NIFTY INFRA",
+      "sub_sector": "Wires, Cables & FMEG",
+      "products_services": ["Power cables", "Wires", "FMEG"],
+      "raw_materials": ["Copper", "Aluminium", "PVC resin"],
+      "geographic_exposure": ["India", "Exports"],
+      "govt_dependence": "High indirect (power T&D capex, railways, housing)",
+      "import_export_exposure": "Commodity consumer (margin sensitivity if copper spikes rapidly before pass-through)",
+      "tailwinds": ["power_grid_capex", "infra_capex", "irrigation_pumps"],
+      "headwinds": ["copper_up_margin_squeeze", "import_duty_cut_cables"]
+    },
+    "BEL": {
+      "sector": "NIFTY INFRA",
+      "sub_sector": "Defence Electronics & Radars",
+      "products_services": ["Defence radars", "Electronic warfare", "C4I systems"],
+      "raw_materials": ["Semiconductors", "Speciality electronics", "Rare metals"],
+      "geographic_exposure": ["India MoD", "Exports"],
+      "govt_dependence": "Very High (Ministry of Defence orders)",
+      "import_export_exposure": "Import substitution beneficiary; semiconductor supply sensitive",
+      "tailwinds": ["defence_capex", "indigenisation_orders"],
+      "headwinds": ["semiconductor_shortage", "budget_deferral"]
+    },
+    "HAL": {
+      "sector": "NIFTY INFRA",
+      "sub_sector": "Aerospace & Defence Manufacturing",
+      "products_services": ["Fighter aircraft", "Helicopters", "Aero engines", "MRO"],
+      "raw_materials": ["Aero alloys", "Avionics", "Jet engines (GE)"],
+      "geographic_exposure": ["India MoD", "Exports"],
+      "govt_dependence": "Very High",
+      "import_export_exposure": "Engine supply-chain exposed",
+      "tailwinds": ["defence_capex", "indigenisation_orders"],
+      "headwinds": ["aerospace_supply_delay"]
+    },
+    "SIEMENS": {
+      "sector": "NIFTY INFRA",
+      "sub_sector": "Power Transmission, Grid & Industrial Automation",
+      "products_services": ["Transformers", "Switchgear", "Grid automation", "Rolling stock"],
+      "raw_materials": ["CRGO electrical steel", "Copper", "Electronic components"],
+      "geographic_exposure": ["India", "Exports"],
+      "govt_dependence": "High (PowerGrid, Railways, State Discoms)",
+      "import_export_exposure": "Technology parent exports + CRGO steel import sensitive",
+      "tailwinds": ["power_grid_capex", "rail_capex"],
+      "headwinds": ["copper_up_margin_squeeze"]
+    },
+    "COROMANDEL": {
+      "sector": "NIFTY COMMODITIES",
+      "sub_sector": "Fertilisers & Crop Protection",
+      "products_services": ["NPK complex fertilisers", "SSP", "Crop protection"],
+      "raw_materials": ["Phosphoric acid", "Ammonia", "Rock phosphate"],
+      "geographic_exposure": ["India (AP, Telangana, South & West India)"],
+      "govt_dependence": "High (NBS nutrient subsidy policy)",
+      "import_export_exposure": "Phosphoric acid importer; benefits from normal monsoon & agri/irrigation capex",
+      "tailwinds": ["monsoon_agri_push", "fertiliser_subsidy", "irrigation_program"],
+      "headwinds": ["drought_crop_stress", "raw_material_spike"]
+    },
+    "FACT": {
+      "sector": "NIFTY COMMODITIES",
+      "sub_sector": "Fertilisers & Chemicals",
+      "products_services": ["Factamfos", "Ammonium sulphate", "Caprolactam"],
+      "raw_materials": ["Natural gas / LNG", "Phosphoric acid", "Ammonia"],
+      "geographic_exposure": ["South India"],
+      "govt_dependence": "High (PSU fertiliser subsidy)",
+      "import_export_exposure": "LNG / phosphoric acid sensitive",
+      "tailwinds": ["monsoon_agri_push", "fertiliser_subsidy"],
+      "headwinds": ["gas_price_spike"]
+    },
+    "M&M": {
+      "sector": "NIFTY AUTO",
+      "sub_sector": "Tractors & SUVs",
+      "products_services": ["Farm tractors", "Utility vehicles", "Farm equipment"],
+      "raw_materials": ["Steel", "Aluminium", "Castings", "Semiconductors"],
+      "geographic_exposure": ["India (strong rural market)", "Exports"],
+      "govt_dependence": "Low-Moderate (rural infra & irrigation demand driver)",
+      "import_export_exposure": "Rural income & monsoon second-order beneficiary",
+      "tailwinds": ["monsoon_agri_push", "irrigation_program", "rate_cut"],
+      "headwinds": ["drought_crop_stress", "steel_up"]
+    },
+    "SUNPHARMA": {
+      "sector": "NIFTY PHARMA",
+      "sub_sector": "Specialty & Generic Pharmaceuticals",
+      "products_services": ["Specialty dermatology/oncology", "US & India generics"],
+      "raw_materials": ["APIs", "KSMs (China import exposure)"],
+      "geographic_exposure": ["US", "India", "Emerging Markets"],
+      "govt_dependence": "Moderate (USFDA, NLEM India)",
+      "import_export_exposure": "US exporter beneficiary of USD strength; tariff/API supply sensitive",
+      "tailwinds": ["usd_inr_up", "us_pharma_supply_shift"],
+      "headwinds": ["us_tariff_pharma", "china_api_disruption"]
+    },
+    "CIPLA": {
+      "sector": "NIFTY PHARMA",
+      "sub_sector": "Respiratory & Generic Pharmaceuticals",
+      "products_services": ["Respiratory inhalers", "India branded Rx", "US generics"],
+      "raw_materials": ["APIs", "KSMs"],
+      "geographic_exposure": ["India", "US", "South Africa"],
+      "govt_dependence": "Moderate (USFDA, NLEM)",
+      "import_export_exposure": "US & EM exporter",
+      "tailwinds": ["usd_inr_up", "us_pharma_supply_shift"],
+      "headwinds": ["us_tariff_pharma", "china_api_disruption"]
+    },
+    "TCS": {
+      "sector": "NIFTY IT",
+      "sub_sector": "Enterprise IT Services",
+      "products_services": ["BFSI IT", "Cloud", "AI transformation"],
+      "raw_materials": ["Skilled engineering talent"],
+      "geographic_exposure": ["North America ~50%", "UK/Europe", "India"],
+      "govt_dependence": "Low",
+      "import_export_exposure": "USD/EUR revenue exporter; US Fed easing & enterprise capex sensitive",
+      "tailwinds": ["us_rate_cut_tech_spend", "usd_inr_up"],
+      "headwinds": ["us_recession", "visa_trade_curbs"]
+    },
+    "DIXON": {
+      "sector": "NIFTY IT",
+      "sub_sector": "Electronics Manufacturing Services (EMS)",
+      "products_services": ["Smartphones", "TVs", "IT hardware", "Telecom gear"],
+      "raw_materials": ["Semiconductors", "Display panels", "PCB components"],
+      "geographic_exposure": ["India domestic", "Global OEM exports"],
+      "govt_dependence": "High (PLI Electronics & Import duty protection)",
+      "import_export_exposure": "Benefits from China+1 EMS & PLI; hurt by import duty cuts or chip shortage",
+      "tailwinds": ["semicon_ems_pli", "china_plus_one"],
+      "headwinds": ["semiconductor_shortage", "electronics_import_duty_cut"]
+    },
+    "HDFCBANK": {
+      "sector": "NIFTY BANK",
+      "sub_sector": "Private Banking",
+      "products_services": ["Corporate & Retail Credit", "Deposits"],
+      "raw_materials": ["Wholesale & CASA funding"],
+      "geographic_exposure": ["India"],
+      "govt_dependence": "High regulatory (RBI CRR/Repo/LCR)",
+      "import_export_exposure": "Domestic liquidity & RBI rate-cycle sensitive",
+      "tailwinds": ["rbi_rate_cut_liquidity", "rural_credit_growth"],
+      "headwinds": ["rate_hike_tightening", "asset_quality_stress"]
+    },
+    "SBIN": {
+      "sector": "NIFTY PSU BANK",
+      "sub_sector": "Public Sector Banking",
+      "products_services": ["Corporate, Infra, Agri & Retail Lending"],
+      "raw_materials": ["Retail CASA deposits", "Govt treasury"],
+      "geographic_exposure": ["India"],
+      "govt_dependence": "Very High (PSU capex, agri credit, treasury yields)",
+      "import_export_exposure": "Domestic rate & bond-yield MTM beneficiary on rate cuts",
+      "tailwinds": ["rbi_rate_cut_liquidity", "infra_capex", "irrigation_program"],
+      "headwinds": ["bond_yield_spike", "agri_loan_waiver"]
+    },
+    "NTPC": {
+      "sector": "NIFTY ENERGY",
+      "sub_sector": "Power Generation & Renewables",
+      "products_services": ["Thermal power", "Solar", "BESS"],
+      "raw_materials": ["Coal", "Solar cells/modules", "Transformers"],
+      "geographic_exposure": ["India"],
+      "govt_dependence": "Very High (Ministry of Power, regulated ROE)",
+      "import_export_exposure": "Equipment import & domestic coal exposed",
+      "tailwinds": ["power_grid_capex", "solar_bess_push"],
+      "headwinds": ["coal_disruption", "discom_dues"]
+    },
+    "POWERGRID": {
+      "sector": "NIFTY ENERGY",
+      "sub_sector": "Inter-State Power Transmission",
+      "products_services": ["HVDC & High-Voltage Grid Transmission"],
+      "raw_materials": ["Conductors", "Transformers", "EPC"],
+      "geographic_exposure": ["India"],
+      "govt_dependence": "Very High",
+      "import_export_exposure": "Domestic transmission capex beneficiary",
+      "tailwinds": ["power_grid_capex", "solar_bess_push"],
+      "headwinds": ["execution_delay"]
+    },
+    "RVNL": {
+      "sector": "NIFTY INFRA",
+      "sub_sector": "Railways & Metro EPC",
+      "products_services": ["Railway electrification", "Tracks", "Rolling stock JV"],
+      "raw_materials": ["Steel", "Cement", "Signalling systems"],
+      "geographic_exposure": ["India", "Global rail bids"],
+      "govt_dependence": "Very High (Ministry of Railways)",
+      "import_export_exposure": "Steel cost sensitive on fixed-price bids",
+      "tailwinds": ["rail_capex", "infra_capex"],
+      "headwinds": ["steel_up", "tender_delay"]
+    },
+    "EXIDEIND": {
+      "sector": "NIFTY AUTO",
+      "sub_sector": "Lead-Acid & Lithium-Ion Batteries",
+      "products_services": ["Auto batteries", "Industrial UPS/BESS", "Li-ion cell plant"],
+      "raw_materials": ["Lead", "Lithium chemicals", "Electrolytes"],
+      "geographic_exposure": ["India"],
+      "govt_dependence": "Moderate (EV & ACC/BESS policy)",
+      "import_export_exposure": "Lithium & lead import cost sensitive",
+      "tailwinds": ["solar_bess_push", "ev_adoption"],
+      "headwinds": ["lithium_lead_spike"]
+    }
+  }
+}
