@@ -1,106 +1,106 @@
 Stock,Decision,Opening_Stance,Q_ID,Investigation_Area,Question,Status,Evidence_Type,Answer,Critical_Concern
-INFY,WAIT,WAIT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,General Updates: stepdown majority owned subsidiary Stater Belgium N.V./S.A. has entered into a joint venture agreement with HypoPass CV. [Attachment topic: Infosys 24122026205900 SE Intimation 24122026 Hypopass],False
-INFY,WAIT,WAIT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/Infosys_24122026205900_SE_Intimation_24122026_Hypopass.pdf),False
-INFY,WAIT,WAIT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
-INFY,WAIT,WAIT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 20:59:19 | Status: EARLY DISCOVERY,False
-INFY,WAIT,WAIT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
-INFY,WAIT,WAIT,A6,A. News and information investigation,Is there any conflicting information?,SUPPORTIVE,Confirmed Fact,No direct contradiction detected,False
-INFY,WAIT,WAIT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
-INFY,WAIT,WAIT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,INFY (NIFTY IT),False
-INFY,WAIT,WAIT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
-INFY,WAIT,WAIT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
-INFY,WAIT,WAIT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for INFY.,False
-INFY,WAIT,WAIT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
-INFY,WAIT,WAIT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
-INFY,WAIT,WAIT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
-INFY,WAIT,WAIT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,CONCERN,Indirect Indicator,"Delivery 43.5% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
-INFY,WAIT,WAIT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,SUPPORTIVE,Confirmed Fact,"Today 6,044,106 vs Yesterday 4,656,985",False
-INFY,WAIT,WAIT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,CONCERN,Confirmed Fact,"Latest step: 7,179,112 -> 4,656,985 -> 6,044,106",False
-INFY,WAIT,WAIT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.56x 20D average,False
-INFY,WAIT,WAIT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,CONCERN,Confirmed Fact,"1D price -2.03%, vol 0.56x",False
-INFY,WAIT,WAIT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,CONCERN,Confirmed Fact,Warning: heavy volume on red day,False
-INFY,WAIT,WAIT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,CONCERN,Indirect Indicator,Delivery=43.5%,False
-INFY,WAIT,WAIT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,CONCERN,Indirect Indicator,Distribution warning,False
-INFY,WAIT,WAIT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D -2.83% | 5D -1.07% | 10D -11.77%,False
-INFY,WAIT,WAIT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,CONCERN,Confirmed Fact,HH/HL=False,False
-INFY,WAIT,WAIT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,CONCERN,Confirmed Fact,+0.42% above 20D low (Rs 1079.00),False
-INFY,WAIT,WAIT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,16.43% below 20D high (Breakout=False),False
-INFY,WAIT,WAIT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D -11.77%),False
-INFY,WAIT,WAIT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,SUPPORTIVE,Confirmed Fact,"vs Nifty: True, vs NIFTY IT: True",False
-INFY,WAIT,WAIT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=0.51x,False
-INFY,WAIT,WAIT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,CONCERN,Confirmed Fact,Post-news 1D -2.03% (Deferred),False
-INFY,WAIT,WAIT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY IT,False
-INFY,WAIT,WAIT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,INFY exposure requires manual business check,False
-INFY,WAIT,WAIT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,INFY,False
-INFY,WAIT,WAIT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
-INFY,WAIT,WAIT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
-INFY,WAIT,WAIT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
-INFY,WAIT,WAIT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
-INFY,WAIT,WAIT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
-INFY,WAIT,WAIT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY IT 5D=-2.09%,False
-INFY,WAIT,WAIT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,SUPPORTIVE,Confirmed Fact,Stock 5D=-1.07% vs Sector=-2.09%,False
-INFY,WAIT,WAIT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
-INFY,WAIT,WAIT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.56x,False
-INFY,WAIT,WAIT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap -0.02% | Reversal=False,False
-INFY,WAIT,WAIT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 1083.50 | VWAP Deferred, Vol 0.56x 20D avg, 5D ret -1.07% vs NIFTY IT (-2.09%), Regime alignment: Adverse.",False
-INFY,WAIT,WAIT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
-INFY,WAIT,WAIT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
-INFY,WAIT,WAIT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: -1.07%),False
-INFY,WAIT,WAIT,G4,G. Risk and final judgement,Is there enough liquidity?,SUPPORTIVE,Confirmed Fact,Avg turnover Rs 1263.63 Cr | Price Rs 1083.50,False
-INFY,WAIT,WAIT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 1073.61, loses VWAP on rising volume, or 'corporate_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
-INFY,WAIT,WAIT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 1.41% | Target +15.85% | R:R 11.27,False
-INFY,WAIT,WAIT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
-MANKIND,WAIT,WAIT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,General Updates: General Updates [Attachment topic: Intimation GST Order 24122026 sd],False
-MANKIND,WAIT,WAIT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/MANKIND1_24122026212031_Intimation_GST_Order_24122026_sd.pdf),False
-MANKIND,WAIT,WAIT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
-MANKIND,WAIT,WAIT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 21:20:41 | Status: EARLY DISCOVERY,False
-MANKIND,WAIT,WAIT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
-MANKIND,WAIT,WAIT,A6,A. News and information investigation,Is there any conflicting information?,SUPPORTIVE,Confirmed Fact,No direct contradiction detected,False
-MANKIND,WAIT,WAIT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
-MANKIND,WAIT,WAIT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,MANKIND (NIFTY 50),False
-MANKIND,WAIT,WAIT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
-MANKIND,WAIT,WAIT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
-MANKIND,WAIT,WAIT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for MANKIND.,False
-MANKIND,WAIT,WAIT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
-MANKIND,WAIT,WAIT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
-MANKIND,WAIT,WAIT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
-MANKIND,WAIT,WAIT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,CONCERN,Indirect Indicator,"Delivery 39.4% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
-MANKIND,WAIT,WAIT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,CONCERN,Confirmed Fact,"Today 167,200 vs Yesterday 346,943",False
-MANKIND,WAIT,WAIT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,CONCERN,Confirmed Fact,"Latest step: 179,729 -> 346,943 -> 167,200",False
-MANKIND,WAIT,WAIT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.40x 20D average,False
-MANKIND,WAIT,WAIT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,CONCERN,Confirmed Fact,"1D price -1.06%, vol 0.40x",False
-MANKIND,WAIT,WAIT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,SUPPORTIVE,Confirmed Fact,No high-volume selloff today,False
-MANKIND,WAIT,WAIT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,CONCERN,Indirect Indicator,Delivery=39.4%,False
-MANKIND,WAIT,WAIT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,SUPPORTIVE,Indirect Indicator,Mixed / quiet volume,False
-MANKIND,WAIT,WAIT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D +0.48% | 5D -0.02% | 10D +2.78%,False
-MANKIND,WAIT,WAIT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,SUPPORTIVE,Confirmed Fact,HH/HL=True,False
-MANKIND,WAIT,WAIT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,SUPPORTIVE,Confirmed Fact,+5.11% above 20D low (Rs 2673.30),False
-MANKIND,WAIT,WAIT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,SUPPORTIVE,Confirmed Fact,1.95% below 20D high (Breakout=False),False
-MANKIND,WAIT,WAIT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D +2.78%),False
-MANKIND,WAIT,WAIT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,SUPPORTIVE,Confirmed Fact,"vs Nifty: True, vs NIFTY 50: True",False
-MANKIND,WAIT,WAIT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=0.51x,False
-MANKIND,WAIT,WAIT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,CONCERN,Confirmed Fact,Post-news 1D -1.06% (Deferred),False
-MANKIND,WAIT,WAIT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
-MANKIND,WAIT,WAIT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,MANKIND exposure requires manual business check,False
-MANKIND,WAIT,WAIT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,MANKIND,False
-MANKIND,WAIT,WAIT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
-MANKIND,WAIT,WAIT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
-MANKIND,WAIT,WAIT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
-MANKIND,WAIT,WAIT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
-MANKIND,WAIT,WAIT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
-MANKIND,WAIT,WAIT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
-MANKIND,WAIT,WAIT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,SUPPORTIVE,Confirmed Fact,Stock 5D=-0.02% vs Sector=-1.48%,False
-MANKIND,WAIT,WAIT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
-MANKIND,WAIT,WAIT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.40x,False
-MANKIND,WAIT,WAIT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap +0.40% | Reversal=False,False
-MANKIND,WAIT,WAIT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 2810.00 | VWAP Deferred, Vol 0.40x 20D avg, 5D ret -0.02% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
-MANKIND,WAIT,WAIT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
-MANKIND,WAIT,WAIT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
-MANKIND,WAIT,WAIT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: -0.02%),False
-MANKIND,WAIT,WAIT,G4,G. Risk and final judgement,Is there enough liquidity?,SUPPORTIVE,Confirmed Fact,Avg turnover Rs 116.96 Cr | Price Rs 2810.00,False
-MANKIND,WAIT,WAIT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 2736.75, loses VWAP on rising volume, or 'sector_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
-MANKIND,WAIT,WAIT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 3.09% | Target +6.18% | R:R 2.00,False
-MANKIND,WAIT,WAIT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
+CHOLAFIN,WAIT,WAIT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,Qualified Institutional Placement: qualified Institutional Placement [Attachment topic: lakshmits 24122026222036 Intimation Issue Close],False
+CHOLAFIN,WAIT,WAIT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/lakshmits_24122026222036_Intimation_Issue_Close.pdf),False
+CHOLAFIN,WAIT,WAIT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
+CHOLAFIN,WAIT,WAIT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 22:20:52 | Status: EARLY DISCOVERY,False
+CHOLAFIN,WAIT,WAIT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
+CHOLAFIN,WAIT,WAIT,A6,A. News and information investigation,Is there any conflicting information?,SUPPORTIVE,Confirmed Fact,No direct contradiction detected,False
+CHOLAFIN,WAIT,WAIT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
+CHOLAFIN,WAIT,WAIT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,CHOLAFIN (NIFTY 50),False
+CHOLAFIN,WAIT,WAIT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
+CHOLAFIN,WAIT,WAIT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
+CHOLAFIN,WAIT,WAIT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for CHOLAFIN.,False
+CHOLAFIN,WAIT,WAIT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
+CHOLAFIN,WAIT,WAIT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
+CHOLAFIN,WAIT,WAIT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
+CHOLAFIN,WAIT,WAIT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,SUPPORTIVE,Indirect Indicator,"Delivery 53.7% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
+CHOLAFIN,WAIT,WAIT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,SUPPORTIVE,Confirmed Fact,"Today 1,382,491 vs Yesterday 1,039,728",False
+CHOLAFIN,WAIT,WAIT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,SUPPORTIVE,Confirmed Fact,Progressive 3-day volume buildup,False
+CHOLAFIN,WAIT,WAIT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.96x 20D average,False
+CHOLAFIN,WAIT,WAIT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,SUPPORTIVE,Confirmed Fact,"1D price +0.52%, vol 0.96x",False
+CHOLAFIN,WAIT,WAIT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,SUPPORTIVE,Confirmed Fact,No high-volume selloff today,False
+CHOLAFIN,WAIT,WAIT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,SUPPORTIVE,Indirect Indicator,Delivery=53.7%,False
+CHOLAFIN,WAIT,WAIT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,SUPPORTIVE,Indirect Indicator,"Early accumulation footprint (requires verification, not an automatic BUY)",False
+CHOLAFIN,WAIT,WAIT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D +0.01% | 5D +0.07% | 10D -1.35%,False
+CHOLAFIN,WAIT,WAIT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,SUPPORTIVE,Confirmed Fact,HH/HL=True,False
+CHOLAFIN,WAIT,WAIT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,SUPPORTIVE,Confirmed Fact,+2.53% above 20D low (Rs 1700.10),False
+CHOLAFIN,WAIT,WAIT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,6.21% below 20D high (Breakout=False),False
+CHOLAFIN,WAIT,WAIT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D -1.35%),False
+CHOLAFIN,WAIT,WAIT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,SUPPORTIVE,Confirmed Fact,"vs Nifty: True, vs NIFTY 50: True",False
+CHOLAFIN,WAIT,WAIT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=0.7x,False
+CHOLAFIN,WAIT,WAIT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,SUPPORTIVE,Confirmed Fact,Post-news 1D +0.52% (Deferred),False
+CHOLAFIN,WAIT,WAIT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
+CHOLAFIN,WAIT,WAIT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,CHOLAFIN exposure requires manual business check,False
+CHOLAFIN,WAIT,WAIT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,CHOLAFIN,False
+CHOLAFIN,WAIT,WAIT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
+CHOLAFIN,WAIT,WAIT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
+CHOLAFIN,WAIT,WAIT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
+CHOLAFIN,WAIT,WAIT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
+CHOLAFIN,WAIT,WAIT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
+CHOLAFIN,WAIT,WAIT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
+CHOLAFIN,WAIT,WAIT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,SUPPORTIVE,Confirmed Fact,Stock 5D=+0.07% vs Sector=-1.48%,False
+CHOLAFIN,WAIT,WAIT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
+CHOLAFIN,WAIT,WAIT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.96x,False
+CHOLAFIN,WAIT,WAIT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap +0.15% | Reversal=False,False
+CHOLAFIN,WAIT,WAIT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 1743.10 | VWAP Deferred, Vol 0.96x 20D avg, 5D ret +0.07% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
+CHOLAFIN,WAIT,WAIT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
+CHOLAFIN,WAIT,WAIT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
+CHOLAFIN,WAIT,WAIT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: 0.07%),False
+CHOLAFIN,WAIT,WAIT,G4,G. Risk and final judgement,Is there enough liquidity?,SUPPORTIVE,Confirmed Fact,Avg turnover Rs 253.16 Cr | Price Rs 1743.10,False
+CHOLAFIN,WAIT,WAIT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 1692.49, loses VWAP on rising volume, or 'corporate_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
+CHOLAFIN,WAIT,WAIT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 3.39% | Target +8.60% | R:R 2.54,False
+CHOLAFIN,WAIT,WAIT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
+GABRIEL,WAIT,WAIT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,General Updates: Update on Joint Venture with Faurecia Automotive Seating India Private Limited. [Attachment topic: SE Intimation JVA execution signed],False
+GABRIEL,WAIT,WAIT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/GABRIEL_24122026220442_SE_Intimation_JVA_execution_signed.pdf),False
+GABRIEL,WAIT,WAIT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
+GABRIEL,WAIT,WAIT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 22:07:29 | Status: EARLY DISCOVERY,False
+GABRIEL,WAIT,WAIT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
+GABRIEL,WAIT,WAIT,A6,A. News and information investigation,Is there any conflicting information?,SUPPORTIVE,Confirmed Fact,No direct contradiction detected,False
+GABRIEL,WAIT,WAIT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
+GABRIEL,WAIT,WAIT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,GABRIEL (NIFTY 50),False
+GABRIEL,WAIT,WAIT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
+GABRIEL,WAIT,WAIT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
+GABRIEL,WAIT,WAIT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for GABRIEL.,False
+GABRIEL,WAIT,WAIT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
+GABRIEL,WAIT,WAIT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
+GABRIEL,WAIT,WAIT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
+GABRIEL,WAIT,WAIT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,SUPPORTIVE,Indirect Indicator,"Delivery 52.5% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
+GABRIEL,WAIT,WAIT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,CONCERN,Confirmed Fact,"Today 109,034 vs Yesterday 127,834",False
+GABRIEL,WAIT,WAIT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,CONCERN,Confirmed Fact,"Latest step: 210,118 -> 127,834 -> 109,034",False
+GABRIEL,WAIT,WAIT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.46x 20D average,False
+GABRIEL,WAIT,WAIT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,CONCERN,Confirmed Fact,"1D price -2.04%, vol 0.46x",False
+GABRIEL,WAIT,WAIT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,SUPPORTIVE,Confirmed Fact,No high-volume selloff today,False
+GABRIEL,WAIT,WAIT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,SUPPORTIVE,Indirect Indicator,Delivery=52.5%,False
+GABRIEL,WAIT,WAIT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,SUPPORTIVE,Indirect Indicator,Mixed / quiet volume,False
+GABRIEL,WAIT,WAIT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D -4.35% | 5D -6.21% | 10D -3.17%,False
+GABRIEL,WAIT,WAIT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,CONCERN,Confirmed Fact,HH/HL=False,False
+GABRIEL,WAIT,WAIT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,CONCERN,Confirmed Fact,+1.07% above 20D low (Rs 1398.20),False
+GABRIEL,WAIT,WAIT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,12.09% below 20D high (Breakout=False),False
+GABRIEL,WAIT,WAIT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D -3.17%),False
+GABRIEL,WAIT,WAIT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,CONCERN,Confirmed Fact,"vs Nifty: False, vs NIFTY 50: False",False
+GABRIEL,WAIT,WAIT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=0.49x,False
+GABRIEL,WAIT,WAIT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,CONCERN,Confirmed Fact,Post-news 1D -2.04% (Deferred),False
+GABRIEL,WAIT,WAIT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
+GABRIEL,WAIT,WAIT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,GABRIEL exposure requires manual business check,False
+GABRIEL,WAIT,WAIT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,GABRIEL,False
+GABRIEL,WAIT,WAIT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
+GABRIEL,WAIT,WAIT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
+GABRIEL,WAIT,WAIT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
+GABRIEL,WAIT,WAIT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
+GABRIEL,WAIT,WAIT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
+GABRIEL,WAIT,WAIT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
+GABRIEL,WAIT,WAIT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,CONCERN,Confirmed Fact,Stock 5D=-6.21% vs Sector=-1.48%,False
+GABRIEL,WAIT,WAIT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
+GABRIEL,WAIT,WAIT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.46x,False
+GABRIEL,WAIT,WAIT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap +0.36% | Reversal=False,False
+GABRIEL,WAIT,WAIT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 1413.10 | VWAP Deferred, Vol 0.46x 20D avg, 5D ret -6.21% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
+GABRIEL,WAIT,WAIT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
+GABRIEL,WAIT,WAIT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
+GABRIEL,WAIT,WAIT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: -6.21%),False
+GABRIEL,WAIT,WAIT,G4,G. Risk and final judgement,Is there enough liquidity?,SUPPORTIVE,Confirmed Fact,Avg turnover Rs 35.11 Cr | Price Rs 1413.10,False
+GABRIEL,WAIT,WAIT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 1398.07, loses VWAP on rising volume, or 'corporate_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
+GABRIEL,WAIT,WAIT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 1.56% | Target +19.00% | R:R 12.21,False
+GABRIEL,WAIT,WAIT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
 KOTAKBANK,WAIT,WAIT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,"Board Meeting (Financial Results) on 23-Jan-2027 — To consider and approve the financial results for the period ended December 31, 2026",False
 KOTAKBANK,WAIT,WAIT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Board Meeting (https://nsearchives.nseindia.in/corporate/KMBLTAB_24122026172926_PriorIntimation.pdf),False
 KOTAKBANK,WAIT,WAIT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
@@ -152,108 +152,6 @@ KOTAKBANK,WAIT,WAIT,G4,G. Risk and final judgement,Is there enough liquidity?,SU
 KOTAKBANK,WAIT,WAIT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 504.66, loses VWAP on rising volume, or 'corporate_actions' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
 KOTAKBANK,WAIT,WAIT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 1.54% | Target +4.78% | R:R 3.11,False
 KOTAKBANK,WAIT,WAIT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
-SBILIFE,WAIT,WAIT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,General Updates: suspected security event affecting one of our internet facing applications. [Attachment topic: sesbilifeincidentintimationsigned],False
-SBILIFE,WAIT,WAIT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/SBILIFE_24122026202725_sesbilifeincidentintimationsigned.pdf),False
-SBILIFE,WAIT,WAIT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
-SBILIFE,WAIT,WAIT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 20:45:39 | Status: EARLY DISCOVERY,False
-SBILIFE,WAIT,WAIT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
-SBILIFE,WAIT,WAIT,A6,A. News and information investigation,Is there any conflicting information?,SUPPORTIVE,Confirmed Fact,No direct contradiction detected,False
-SBILIFE,WAIT,WAIT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Uncertain / unverified — requires commercial & financial confirmation before treating as tailwind,False
-SBILIFE,WAIT,WAIT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,SBILIFE (NIFTY 50),False
-SBILIFE,WAIT,WAIT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
-SBILIFE,WAIT,WAIT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
-SBILIFE,WAIT,WAIT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for SBILIFE.,False
-SBILIFE,WAIT,WAIT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
-SBILIFE,WAIT,WAIT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
-SBILIFE,WAIT,WAIT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
-SBILIFE,WAIT,WAIT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,SUPPORTIVE,Indirect Indicator,"Delivery 45.3% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
-SBILIFE,WAIT,WAIT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,CONCERN,Confirmed Fact,"Today 455,397 vs Yesterday 707,626",False
-SBILIFE,WAIT,WAIT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,CONCERN,Confirmed Fact,"Latest step: 857,224 -> 707,626 -> 455,397",False
-SBILIFE,WAIT,WAIT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.51x 20D average,False
-SBILIFE,WAIT,WAIT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,CONCERN,Confirmed Fact,"1D price -0.25%, vol 0.51x",False
-SBILIFE,WAIT,WAIT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,SUPPORTIVE,Confirmed Fact,No high-volume selloff today,False
-SBILIFE,WAIT,WAIT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,CONCERN,Indirect Indicator,Delivery=45.3%,False
-SBILIFE,WAIT,WAIT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,SUPPORTIVE,Indirect Indicator,Mixed / quiet volume,False
-SBILIFE,WAIT,WAIT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D -2.89% | 5D -4.03% | 10D -2.79%,False
-SBILIFE,WAIT,WAIT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,CONCERN,Confirmed Fact,HH/HL=False,False
-SBILIFE,WAIT,WAIT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,CONCERN,Confirmed Fact,+0.61% above 20D low (Rs 1729.00),False
-SBILIFE,WAIT,WAIT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,10.12% below 20D high (Breakout=False),False
-SBILIFE,WAIT,WAIT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D -2.79%),False
-SBILIFE,WAIT,WAIT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,SUPPORTIVE,Confirmed Fact,"vs Nifty: True, vs NIFTY 50: True",False
-SBILIFE,WAIT,WAIT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=0.62x,False
-SBILIFE,WAIT,WAIT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,CONCERN,Confirmed Fact,Post-news 1D -0.25% (Deferred),False
-SBILIFE,WAIT,WAIT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
-SBILIFE,WAIT,WAIT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,SBILIFE exposure requires manual business check,False
-SBILIFE,WAIT,WAIT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,SBILIFE,False
-SBILIFE,WAIT,WAIT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
-SBILIFE,WAIT,WAIT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
-SBILIFE,WAIT,WAIT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",UNVERIFIED,Confirmed Fact,Uncertain / unverified — requires commercial & financial confirmation before treating as tailwind,False
-SBILIFE,WAIT,WAIT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
-SBILIFE,WAIT,WAIT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
-SBILIFE,WAIT,WAIT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
-SBILIFE,WAIT,WAIT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,SUPPORTIVE,Confirmed Fact,Stock 5D=-4.03% vs Sector=-1.48%,False
-SBILIFE,WAIT,WAIT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
-SBILIFE,WAIT,WAIT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.51x,False
-SBILIFE,WAIT,WAIT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap -0.11% | Reversal=False,False
-SBILIFE,WAIT,WAIT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 1739.50 | VWAP Deferred, Vol 0.51x 20D avg, 5D ret -4.03% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
-SBILIFE,WAIT,WAIT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
-SBILIFE,WAIT,WAIT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
-SBILIFE,WAIT,WAIT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: -4.03%),False
-SBILIFE,WAIT,WAIT,G4,G. Risk and final judgement,Is there enough liquidity?,SUPPORTIVE,Confirmed Fact,Avg turnover Rs 162.15 Cr | Price Rs 1739.50,False
-SBILIFE,WAIT,WAIT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 1720.36, loses VWAP on rising volume, or 'corporate_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
-SBILIFE,WAIT,WAIT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 1.59% | Target +9.57% | R:R 6.01,False
-SBILIFE,WAIT,WAIT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
-UNIONBANK,WAIT,WAIT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,General Updates: General Updates [Attachment topic: RBI PENALTY 24122026],False
-UNIONBANK,WAIT,WAIT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/UNIONBANK_24122026202656_RBI__PENALTY_24122026.pdf),False
-UNIONBANK,WAIT,WAIT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
-UNIONBANK,WAIT,WAIT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 20:27:39 | Status: EARLY DISCOVERY,False
-UNIONBANK,WAIT,WAIT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
-UNIONBANK,WAIT,WAIT,A6,A. News and information investigation,Is there any conflicting information?,SUPPORTIVE,Confirmed Fact,No direct contradiction detected,False
-UNIONBANK,WAIT,WAIT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Uncertain / unverified — requires commercial & financial confirmation before treating as tailwind,False
-UNIONBANK,WAIT,WAIT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,UNIONBANK (NIFTY 50),False
-UNIONBANK,WAIT,WAIT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
-UNIONBANK,WAIT,WAIT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
-UNIONBANK,WAIT,WAIT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for UNIONBANK.,False
-UNIONBANK,WAIT,WAIT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
-UNIONBANK,WAIT,WAIT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
-UNIONBANK,WAIT,WAIT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
-UNIONBANK,WAIT,WAIT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,CONCERN,Indirect Indicator,"Delivery 44.5% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
-UNIONBANK,WAIT,WAIT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,SUPPORTIVE,Confirmed Fact,"Today 7,988,194 vs Yesterday 6,618,712",False
-UNIONBANK,WAIT,WAIT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,CONCERN,Confirmed Fact,"Latest step: 11,815,453 -> 6,618,712 -> 7,988,194",False
-UNIONBANK,WAIT,WAIT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.50x 20D average,False
-UNIONBANK,WAIT,WAIT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,CONCERN,Confirmed Fact,"1D price -0.16%, vol 0.50x",False
-UNIONBANK,WAIT,WAIT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,SUPPORTIVE,Confirmed Fact,No high-volume selloff today,False
-UNIONBANK,WAIT,WAIT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,CONCERN,Indirect Indicator,Delivery=44.5%,False
-UNIONBANK,WAIT,WAIT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,SUPPORTIVE,Indirect Indicator,Mixed / quiet volume,False
-UNIONBANK,WAIT,WAIT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D +0.68% | 5D -1.26% | 10D -8.17%,False
-UNIONBANK,WAIT,WAIT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,SUPPORTIVE,Confirmed Fact,HH/HL=True,False
-UNIONBANK,WAIT,WAIT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,SUPPORTIVE,Confirmed Fact,+3.28% above 20D low (Rs 190.20),False
-UNIONBANK,WAIT,WAIT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,11.36% below 20D high (Breakout=False),False
-UNIONBANK,WAIT,WAIT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D -8.17%),False
-UNIONBANK,WAIT,WAIT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,SUPPORTIVE,Confirmed Fact,"vs Nifty: True, vs NIFTY 50: True",False
-UNIONBANK,WAIT,WAIT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=0.68x,False
-UNIONBANK,WAIT,WAIT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,CONCERN,Confirmed Fact,Post-news 1D -0.16% (Deferred),False
-UNIONBANK,WAIT,WAIT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
-UNIONBANK,WAIT,WAIT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,UNIONBANK exposure requires manual business check,False
-UNIONBANK,WAIT,WAIT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,UNIONBANK,False
-UNIONBANK,WAIT,WAIT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
-UNIONBANK,WAIT,WAIT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
-UNIONBANK,WAIT,WAIT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",UNVERIFIED,Confirmed Fact,Uncertain / unverified — requires commercial & financial confirmation before treating as tailwind,False
-UNIONBANK,WAIT,WAIT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
-UNIONBANK,WAIT,WAIT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
-UNIONBANK,WAIT,WAIT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
-UNIONBANK,WAIT,WAIT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,SUPPORTIVE,Confirmed Fact,Stock 5D=-1.26% vs Sector=-1.48%,False
-UNIONBANK,WAIT,WAIT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
-UNIONBANK,WAIT,WAIT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.50x,False
-UNIONBANK,WAIT,WAIT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap +0.00% | Reversal=False,False
-UNIONBANK,WAIT,WAIT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 196.44 | VWAP Deferred, Vol 0.50x 20D avg, 5D ret -1.26% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
-UNIONBANK,WAIT,WAIT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
-UNIONBANK,WAIT,WAIT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
-UNIONBANK,WAIT,WAIT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: -1.26%),False
-UNIONBANK,WAIT,WAIT,G4,G. Risk and final judgement,Is there enough liquidity?,SUPPORTIVE,Confirmed Fact,Avg turnover Rs 333.18 Cr | Price Rs 196.44,False
-UNIONBANK,WAIT,WAIT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 189.25, loses VWAP on rising volume, or 'corporate_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
-UNIONBANK,WAIT,WAIT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 4.14% | Target +11.30% | R:R 2.73,False
-UNIONBANK,WAIT,WAIT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
 ANGELONE,WAIT,WAIT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,"Board Meeting (Financial Results) on 14-Jan-2027 — ANGEL ONE LIMITED has informed the Exchange about Board Meeting to be held on January 14, 2027 inter-alia to consider and approve unaudited",False
 ANGELONE,WAIT,WAIT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Board Meeting (https://nsearchives.nseindia.in/corporate/ANGEL8896_24122026161853_Intimation.pdf),False
 ANGELONE,WAIT,WAIT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
@@ -407,108 +305,57 @@ THOMASCOOK,WAIT,WAIT,G4,G. Risk and final judgement,Is there enough liquidity?,S
 THOMASCOOK,WAIT,WAIT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 118.10, loses VWAP on rising volume, or 'corporate_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
 THOMASCOOK,WAIT,WAIT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 2.04% | Target +28.57% | R:R 14.00,False
 THOMASCOOK,WAIT,WAIT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
-CESC,WAIT,WAIT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,"Updates: 'Disclosure under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 Completion of acquisition of 6 (six) companies by Purvah Green Power Private Limited, a subsidiary of CESC Limited'.",False
-CESC,WAIT,WAIT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/CESC_24122026205521_1.pdf),False
-CESC,WAIT,WAIT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
-CESC,WAIT,WAIT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 20:55:53 | Status: EARLY DISCOVERY,False
-CESC,WAIT,WAIT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
-CESC,WAIT,WAIT,A6,A. News and information investigation,Is there any conflicting information?,SUPPORTIVE,Confirmed Fact,No direct contradiction detected,False
-CESC,WAIT,WAIT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
-CESC,WAIT,WAIT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,CESC (NIFTY 50),False
-CESC,WAIT,WAIT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
-CESC,WAIT,WAIT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
-CESC,WAIT,WAIT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for CESC.,False
-CESC,WAIT,WAIT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
-CESC,WAIT,WAIT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
-CESC,WAIT,WAIT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
-CESC,WAIT,WAIT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,SUPPORTIVE,Indirect Indicator,"Delivery 49.3% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
-CESC,WAIT,WAIT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,CONCERN,Confirmed Fact,"Today 1,078,879 vs Yesterday 3,527,335",False
-CESC,WAIT,WAIT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,CONCERN,Confirmed Fact,"Latest step: 2,536,339 -> 3,527,335 -> 1,078,879",False
-CESC,WAIT,WAIT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.45x 20D average,False
-CESC,WAIT,WAIT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,CONCERN,Confirmed Fact,"1D price -1.36%, vol 0.45x",False
-CESC,WAIT,WAIT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,SUPPORTIVE,Confirmed Fact,No high-volume selloff today,False
-CESC,WAIT,WAIT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,CONCERN,Indirect Indicator,Delivery=49.3%,False
-CESC,WAIT,WAIT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,SUPPORTIVE,Indirect Indicator,Mixed / quiet volume,False
-CESC,WAIT,WAIT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D -3.26% | 5D -3.55% | 10D +2.24%,False
-CESC,WAIT,WAIT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,CONCERN,Confirmed Fact,HH/HL=False,False
-CESC,WAIT,WAIT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,SUPPORTIVE,Confirmed Fact,+4.27% above 20D low (Rs 122.05),False
-CESC,WAIT,WAIT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,5.56% below 20D high (Breakout=False),False
-CESC,WAIT,WAIT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D +2.24%),False
-CESC,WAIT,WAIT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,CONCERN,Confirmed Fact,"vs Nifty: False, vs NIFTY 50: False",False
-CESC,WAIT,WAIT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=1.07x,False
-CESC,WAIT,WAIT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,CONCERN,Confirmed Fact,Post-news 1D -1.36% (Deferred),False
-CESC,WAIT,WAIT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
-CESC,WAIT,WAIT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,CESC exposure requires manual business check,False
-CESC,WAIT,WAIT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,CESC,False
-CESC,WAIT,WAIT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
-CESC,WAIT,WAIT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
-CESC,WAIT,WAIT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
-CESC,WAIT,WAIT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
-CESC,WAIT,WAIT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
-CESC,WAIT,WAIT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
-CESC,WAIT,WAIT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,CONCERN,Confirmed Fact,Stock 5D=-3.55% vs Sector=-1.48%,False
-CESC,WAIT,WAIT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
-CESC,WAIT,WAIT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.45x,False
-CESC,WAIT,WAIT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap +0.00% | Reversal=False,False
-CESC,WAIT,WAIT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 127.26 | VWAP Deferred, Vol 0.45x 20D avg, 5D ret -3.55% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
-CESC,WAIT,WAIT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
-CESC,WAIT,WAIT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
-CESC,WAIT,WAIT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: -3.55%),False
-CESC,WAIT,WAIT,G4,G. Risk and final judgement,Is there enough liquidity?,SUPPORTIVE,Confirmed Fact,Avg turnover Rs 30.86 Cr | Price Rs 127.26,False
-CESC,WAIT,WAIT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 125.59, loses VWAP on rising volume, or 'corporate_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
-CESC,WAIT,WAIT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 1.81% | Target +9.34% | R:R 5.17,False
-CESC,WAIT,WAIT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
-AONESTEELS,WAIT,WAIT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,General Updates: Update regarding Proposed Acquisition of Equity Shares in Roofsol Rays Private Limited [Attachment topic: SE Intimation Roofsol S],False
-AONESTEELS,WAIT,WAIT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/AONESTEELS_24122026202738_SE_Intimation-Roofsol-S.pdf),False
-AONESTEELS,WAIT,WAIT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
-AONESTEELS,WAIT,WAIT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 20:28:16 | Status: EARLY DISCOVERY,False
-AONESTEELS,WAIT,WAIT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
-AONESTEELS,WAIT,WAIT,A6,A. News and information investigation,Is there any conflicting information?,SUPPORTIVE,Confirmed Fact,No direct contradiction detected,False
-AONESTEELS,WAIT,WAIT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
-AONESTEELS,WAIT,WAIT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,AONESTEELS (NIFTY 50),False
-AONESTEELS,WAIT,WAIT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
-AONESTEELS,WAIT,WAIT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
-AONESTEELS,WAIT,WAIT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for AONESTEELS.,False
-AONESTEELS,WAIT,WAIT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
-AONESTEELS,WAIT,WAIT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
-AONESTEELS,WAIT,WAIT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
-AONESTEELS,WAIT,WAIT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,CONCERN,Indirect Indicator,"Delivery 26.9% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
-AONESTEELS,WAIT,WAIT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,CONCERN,Confirmed Fact,"Today 764,542 vs Yesterday 1,737,296",False
-AONESTEELS,WAIT,WAIT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,CONCERN,Confirmed Fact,"Latest step: 961,469 -> 1,737,296 -> 764,542",False
-AONESTEELS,WAIT,WAIT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.50x 20D average,False
-AONESTEELS,WAIT,WAIT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,CONCERN,Confirmed Fact,"1D price -0.07%, vol 0.50x",False
-AONESTEELS,WAIT,WAIT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,SUPPORTIVE,Confirmed Fact,No high-volume selloff today,False
-AONESTEELS,WAIT,WAIT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,CONCERN,Indirect Indicator,Delivery=26.9%,False
-AONESTEELS,WAIT,WAIT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,SUPPORTIVE,Indirect Indicator,Mixed / quiet volume,False
-AONESTEELS,WAIT,WAIT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D -9.41% | 5D -7.61% | 10D -6.20%,False
-AONESTEELS,WAIT,WAIT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,SUPPORTIVE,Confirmed Fact,HH/HL=True,False
-AONESTEELS,WAIT,WAIT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,SUPPORTIVE,Confirmed Fact,+15.71% above 20D low (Rs 448.75),False
-AONESTEELS,WAIT,WAIT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,12.22% below 20D high (Breakout=False),False
-AONESTEELS,WAIT,WAIT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D -6.20%),False
-AONESTEELS,WAIT,WAIT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,SUPPORTIVE,Confirmed Fact,"vs Nifty: True, vs NIFTY 50: True",False
-AONESTEELS,WAIT,WAIT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=0.82x,False
-AONESTEELS,WAIT,WAIT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,CONCERN,Confirmed Fact,Post-news 1D -0.07% (Deferred),False
-AONESTEELS,WAIT,WAIT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
-AONESTEELS,WAIT,WAIT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,AONESTEELS exposure requires manual business check,False
-AONESTEELS,WAIT,WAIT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,AONESTEELS,False
-AONESTEELS,WAIT,WAIT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
-AONESTEELS,WAIT,WAIT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
-AONESTEELS,WAIT,WAIT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
-AONESTEELS,WAIT,WAIT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
-AONESTEELS,WAIT,WAIT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
-AONESTEELS,WAIT,WAIT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
-AONESTEELS,WAIT,WAIT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,SUPPORTIVE,Confirmed Fact,Stock 5D=-7.61% vs Sector=-1.48%,False
-AONESTEELS,WAIT,WAIT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
-AONESTEELS,WAIT,WAIT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.50x,False
-AONESTEELS,WAIT,WAIT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap +1.15% | Reversal=False,False
-AONESTEELS,WAIT,WAIT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 519.25 | VWAP Deferred, Vol 0.50x 20D avg, 5D ret -7.61% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
-AONESTEELS,WAIT,WAIT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
-AONESTEELS,WAIT,WAIT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
-AONESTEELS,WAIT,WAIT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: -7.61%),False
-AONESTEELS,WAIT,WAIT,G4,G. Risk and final judgement,Is there enough liquidity?,SUPPORTIVE,Confirmed Fact,Avg turnover Rs 81.08 Cr | Price Rs 519.25,False
-AONESTEELS,WAIT,WAIT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 495.76, loses VWAP on rising volume, or 'corporate_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
-AONESTEELS,WAIT,WAIT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 5.00% | Target +11.66% | R:R 2.33,False
-AONESTEELS,WAIT,WAIT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
+ONESOURCE,WAIT,WAIT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,"Trading Window: the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",False
+ONESOURCE,WAIT,WAIT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/ONESOURCECDMO_24122026223444_1_OneSource_TWC_Intimation_s.pdf),False
+ONESOURCE,WAIT,WAIT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
+ONESOURCE,WAIT,WAIT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 22:34:56 | Status: EARLY DISCOVERY,False
+ONESOURCE,WAIT,WAIT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
+ONESOURCE,WAIT,WAIT,A6,A. News and information investigation,Is there any conflicting information?,SUPPORTIVE,Confirmed Fact,No direct contradiction detected,False
+ONESOURCE,WAIT,WAIT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Routine statutory / procedural disclosure — no direct earnings or business catalyst,False
+ONESOURCE,WAIT,WAIT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,ONESOURCE (NIFTY 50),False
+ONESOURCE,WAIT,WAIT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
+ONESOURCE,WAIT,WAIT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
+ONESOURCE,WAIT,WAIT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for ONESOURCE.,False
+ONESOURCE,WAIT,WAIT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
+ONESOURCE,WAIT,WAIT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
+ONESOURCE,WAIT,WAIT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
+ONESOURCE,WAIT,WAIT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,SUPPORTIVE,Indirect Indicator,"Delivery 60.4% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
+ONESOURCE,WAIT,WAIT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,CONCERN,Confirmed Fact,"Today 211,715 vs Yesterday 237,689",False
+ONESOURCE,WAIT,WAIT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,CONCERN,Confirmed Fact,"Latest step: 291,546 -> 237,689 -> 211,715",False
+ONESOURCE,WAIT,WAIT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.60x 20D average,False
+ONESOURCE,WAIT,WAIT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,CONCERN,Confirmed Fact,"1D price -1.31%, vol 0.60x",False
+ONESOURCE,WAIT,WAIT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,SUPPORTIVE,Confirmed Fact,No high-volume selloff today,False
+ONESOURCE,WAIT,WAIT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,SUPPORTIVE,Indirect Indicator,Delivery=60.4%,False
+ONESOURCE,WAIT,WAIT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,SUPPORTIVE,Indirect Indicator,Mixed / quiet volume,False
+ONESOURCE,WAIT,WAIT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D -2.00% | 5D -3.60% | 10D -6.63%,False
+ONESOURCE,WAIT,WAIT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,CONCERN,Confirmed Fact,HH/HL=False,False
+ONESOURCE,WAIT,WAIT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,CONCERN,Confirmed Fact,+1.49% above 20D low (Rs 1305.90),False
+ONESOURCE,WAIT,WAIT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,20.65% below 20D high (Breakout=False),False
+ONESOURCE,WAIT,WAIT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D -6.63%),False
+ONESOURCE,WAIT,WAIT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,CONCERN,Confirmed Fact,"vs Nifty: False, vs NIFTY 50: False",False
+ONESOURCE,WAIT,WAIT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=0.55x,False
+ONESOURCE,WAIT,WAIT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,CONCERN,Confirmed Fact,Post-news 1D -1.31% (Deferred),False
+ONESOURCE,WAIT,WAIT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
+ONESOURCE,WAIT,WAIT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,ONESOURCE exposure requires manual business check,False
+ONESOURCE,WAIT,WAIT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,ONESOURCE,False
+ONESOURCE,WAIT,WAIT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
+ONESOURCE,WAIT,WAIT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
+ONESOURCE,WAIT,WAIT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",UNVERIFIED,Confirmed Fact,Routine statutory / procedural disclosure — no direct earnings or business catalyst,False
+ONESOURCE,WAIT,WAIT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
+ONESOURCE,WAIT,WAIT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
+ONESOURCE,WAIT,WAIT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
+ONESOURCE,WAIT,WAIT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,CONCERN,Confirmed Fact,Stock 5D=-3.60% vs Sector=-1.48%,False
+ONESOURCE,WAIT,WAIT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
+ONESOURCE,WAIT,WAIT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.60x,False
+ONESOURCE,WAIT,WAIT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap +0.15% | Reversal=False,False
+ONESOURCE,WAIT,WAIT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 1325.30 | VWAP Deferred, Vol 0.60x 20D avg, 5D ret -3.60% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
+ONESOURCE,WAIT,WAIT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
+ONESOURCE,WAIT,WAIT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
+ONESOURCE,WAIT,WAIT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: -3.6%),False
+ONESOURCE,WAIT,WAIT,G4,G. Risk and final judgement,Is there enough liquidity?,SUPPORTIVE,Confirmed Fact,Avg turnover Rs 49.87 Cr | Price Rs 1325.30,False
+ONESOURCE,WAIT,WAIT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 1299.37, loses VWAP on rising volume, or 'sector_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
+ONESOURCE,WAIT,WAIT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 2.44% | Target +26.73% | R:R 10.94,False
+ONESOURCE,WAIT,WAIT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
 AMBUJACEM,WATCH,WATCH,A1,A. News and information investigation,What is the actual news or signal?,UNVERIFIED,Unverified / Hypothetical,"PRE-CATALYST WATCH: 1.57x 20D volume, 1D -0.64%, 5D -4.92% (no confirmed filing)",False
 AMBUJACEM,WATCH,WATCH,A2,A. News and information investigation,Where did it originate?,UNVERIFIED,Unverified / Hypothetical,Multi-Horizon Footprint Detector (no URL),False
 AMBUJACEM,WATCH,WATCH,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",UNVERIFIED,Unverified / Hypothetical,UNVERIFIED (PARTICIPATION DETECTOR — KEEP UNCERTAINTY VISIBLE),False
@@ -1529,57 +1376,6 @@ ARE&M,WATCH,WATCH,G4,G. Risk and final judgement,Is there enough liquidity?,SUPP
 ARE&M,WATCH,WATCH,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 682.67, loses VWAP on rising volume, or 'sector_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
 ARE&M,WATCH,WATCH,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 2.68% | Target +13.28% | R:R 4.96,False
 ARE&M,WATCH,WATCH,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",UNVERIFIED,Unverified / Hypothetical,Evaluated qualitatively from evidence above — never by a score.,False
-CEATLTD,AVOID,REJECT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,"Board Meeting (Financial Results/Other business matters) on 14-Jan-2027 — To consider and approve the financial results for the period ending December 31, 2026 and other business matters",False
-CEATLTD,AVOID,REJECT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Board Meeting (https://nsearchives.nseindia.in/corporate/CEATLTD_24122026160331_BMIntimationCEATSELetterDecember2026signed.pdf),False
-CEATLTD,AVOID,REJECT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
-CEATLTD,AVOID,REJECT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 24-Dec-2026 16:04:19 | Status: EARLY DISCOVERY,False
-CEATLTD,AVOID,REJECT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
-CEATLTD,AVOID,REJECT,A6,A. News and information investigation,Is there any conflicting information?,SUPPORTIVE,Confirmed Fact,No direct contradiction detected,False
-CEATLTD,AVOID,REJECT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Uncertain / unverified — requires commercial & financial confirmation before treating as tailwind,False
-CEATLTD,AVOID,REJECT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,CEATLTD (NIFTY 50),False
-CEATLTD,AVOID,REJECT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
-CEATLTD,AVOID,REJECT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
-CEATLTD,AVOID,REJECT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for CEATLTD.,False
-CEATLTD,AVOID,REJECT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
-CEATLTD,AVOID,REJECT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
-CEATLTD,AVOID,REJECT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
-CEATLTD,AVOID,REJECT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,CONCERN,Indirect Indicator,"Delivery 42.7% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
-CEATLTD,AVOID,REJECT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,SUPPORTIVE,Confirmed Fact,"Today 60,961 vs Yesterday 52,084",False
-CEATLTD,AVOID,REJECT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,CONCERN,Confirmed Fact,"Latest step: 65,882 -> 52,084 -> 60,961",False
-CEATLTD,AVOID,REJECT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.85x 20D average,False
-CEATLTD,AVOID,REJECT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,SUPPORTIVE,Confirmed Fact,"1D price +1.02%, vol 0.85x",False
-CEATLTD,AVOID,REJECT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,SUPPORTIVE,Confirmed Fact,No high-volume selloff today,False
-CEATLTD,AVOID,REJECT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,CONCERN,Indirect Indicator,Delivery=42.7%,False
-CEATLTD,AVOID,REJECT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,SUPPORTIVE,Indirect Indicator,"Early accumulation footprint (requires verification, not an automatic BUY)",False
-CEATLTD,AVOID,REJECT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D +1.25% | 5D -1.06% | 10D -1.18%,False
-CEATLTD,AVOID,REJECT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,SUPPORTIVE,Confirmed Fact,HH/HL=True,False
-CEATLTD,AVOID,REJECT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,SUPPORTIVE,Confirmed Fact,+4.84% above 20D low (Rs 3365.00),False
-CEATLTD,AVOID,REJECT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,6.72% below 20D high (Breakout=False),False
-CEATLTD,AVOID,REJECT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D -1.18%),False
-CEATLTD,AVOID,REJECT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,SUPPORTIVE,Confirmed Fact,"vs Nifty: True, vs NIFTY 50: True",False
-CEATLTD,AVOID,REJECT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=0.53x,False
-CEATLTD,AVOID,REJECT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,SUPPORTIVE,Confirmed Fact,Post-news 1D +1.02% (Deferred),False
-CEATLTD,AVOID,REJECT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
-CEATLTD,AVOID,REJECT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,CEATLTD exposure requires manual business check,False
-CEATLTD,AVOID,REJECT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,CEATLTD,False
-CEATLTD,AVOID,REJECT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
-CEATLTD,AVOID,REJECT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
-CEATLTD,AVOID,REJECT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",UNVERIFIED,Confirmed Fact,Uncertain / unverified — requires commercial & financial confirmation before treating as tailwind,False
-CEATLTD,AVOID,REJECT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
-CEATLTD,AVOID,REJECT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
-CEATLTD,AVOID,REJECT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
-CEATLTD,AVOID,REJECT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,SUPPORTIVE,Confirmed Fact,Stock 5D=-1.06% vs Sector=-1.48%,False
-CEATLTD,AVOID,REJECT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
-CEATLTD,AVOID,REJECT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.85x,False
-CEATLTD,AVOID,REJECT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap +0.51% | Reversal=False,False
-CEATLTD,AVOID,REJECT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 3527.90 | VWAP Deferred, Vol 0.85x 20D avg, 5D ret -1.06% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
-CEATLTD,AVOID,REJECT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
-CEATLTD,AVOID,REJECT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
-CEATLTD,AVOID,REJECT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: -1.06%),False
-CEATLTD,AVOID,REJECT,G4,G. Risk and final judgement,Is there enough liquidity?,NEGATIVE,Confirmed Fact,Avg turnover Rs 25.74 Cr | Price Rs 3527.90,True
-CEATLTD,AVOID,REJECT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 3427.99, loses VWAP on rising volume, or 'corporate_actions' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
-CEATLTD,AVOID,REJECT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 3.32% | Target +6.63% | R:R 2.00,False
-CEATLTD,AVOID,REJECT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
 SOMANYCERA,AVOID,REJECT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,"Acquisition: Update on acquisition of additional equity shares in Somany Sanitary Ware Private Limited, a Subsidiary Company",False
 SOMANYCERA,AVOID,REJECT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/SOMANYCERAMICS_24122026212729_Regulation30AcquisitionofsharesSSWPLsd.pdf),False
 SOMANYCERA,AVOID,REJECT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
@@ -1631,6 +1427,57 @@ SOMANYCERA,AVOID,REJECT,G4,G. Risk and final judgement,Is there enough liquidity
 SOMANYCERA,AVOID,REJECT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 481.53, loses VWAP on rising volume, or 'corporate_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
 SOMANYCERA,AVOID,REJECT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 2.86% | Target +27.43% | R:R 9.58,False
 SOMANYCERA,AVOID,REJECT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
+UDS,AVOID,REJECT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,"General Updates: Disclosure Under Regulation 7(2) Of SEBI (Prohibition Of Insider Trading) Regulations, 2015. [Attachment topic: SE Intimation Reg 7 2 PITRT23122026]",False
+UDS,AVOID,REJECT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/COMPLIANCEOFFICERUDS_24122026214011_SE_IntimationReg_7_2_PITRT23122026.pdf),False
+UDS,AVOID,REJECT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
+UDS,AVOID,REJECT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 21:40:47 | Status: EARLY DISCOVERY,False
+UDS,AVOID,REJECT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
+UDS,AVOID,REJECT,A6,A. News and information investigation,Is there any conflicting information?,SUPPORTIVE,Confirmed Fact,No direct contradiction detected,False
+UDS,AVOID,REJECT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Uncertain / unverified — requires commercial & financial confirmation before treating as tailwind,False
+UDS,AVOID,REJECT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,UDS (NIFTY 50),False
+UDS,AVOID,REJECT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
+UDS,AVOID,REJECT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
+UDS,AVOID,REJECT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for UDS.,False
+UDS,AVOID,REJECT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
+UDS,AVOID,REJECT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
+UDS,AVOID,REJECT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
+UDS,AVOID,REJECT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,SUPPORTIVE,Indirect Indicator,"Delivery 62.8% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
+UDS,AVOID,REJECT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,SUPPORTIVE,Confirmed Fact,"Today 97,544 vs Yesterday 80,271",False
+UDS,AVOID,REJECT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,SUPPORTIVE,Confirmed Fact,Progressive 3-day volume buildup,False
+UDS,AVOID,REJECT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.70x 20D average,False
+UDS,AVOID,REJECT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,CONCERN,Confirmed Fact,"1D price -0.53%, vol 0.70x",False
+UDS,AVOID,REJECT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,CONCERN,Confirmed Fact,Warning: heavy volume on red day,False
+UDS,AVOID,REJECT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,SUPPORTIVE,Indirect Indicator,Delivery=62.8%,False
+UDS,AVOID,REJECT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,CONCERN,Indirect Indicator,"Early accumulation footprint (requires verification, not an automatic BUY)",False
+UDS,AVOID,REJECT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D -1.68% | 5D -2.28% | 10D -4.67%,False
+UDS,AVOID,REJECT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,CONCERN,Confirmed Fact,HH/HL=False,False
+UDS,AVOID,REJECT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,SUPPORTIVE,Confirmed Fact,+3.19% above 20D low (Rs 209.79),False
+UDS,AVOID,REJECT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,7.16% below 20D high (Breakout=False),False
+UDS,AVOID,REJECT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D -4.67%),False
+UDS,AVOID,REJECT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,CONCERN,Confirmed Fact,"vs Nifty: False, vs NIFTY 50: False",False
+UDS,AVOID,REJECT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=0.27x,False
+UDS,AVOID,REJECT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,CONCERN,Confirmed Fact,Post-news 1D -0.53% (Deferred),False
+UDS,AVOID,REJECT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
+UDS,AVOID,REJECT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,UDS exposure requires manual business check,False
+UDS,AVOID,REJECT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,UDS,False
+UDS,AVOID,REJECT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
+UDS,AVOID,REJECT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
+UDS,AVOID,REJECT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",UNVERIFIED,Confirmed Fact,Uncertain / unverified — requires commercial & financial confirmation before treating as tailwind,False
+UDS,AVOID,REJECT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
+UDS,AVOID,REJECT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
+UDS,AVOID,REJECT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
+UDS,AVOID,REJECT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,CONCERN,Confirmed Fact,Stock 5D=-2.28% vs Sector=-1.48%,False
+UDS,AVOID,REJECT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
+UDS,AVOID,REJECT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.70x,False
+UDS,AVOID,REJECT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap +0.73% | Reversal=False,False
+UDS,AVOID,REJECT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 216.49 | VWAP Deferred, Vol 0.70x 20D avg, 5D ret -2.28% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
+UDS,AVOID,REJECT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
+UDS,AVOID,REJECT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
+UDS,AVOID,REJECT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: -2.28%),False
+UDS,AVOID,REJECT,G4,G. Risk and final judgement,Is there enough liquidity?,NEGATIVE,Confirmed Fact,Avg turnover Rs 3.10 Cr | Price Rs 216.49,True
+UDS,AVOID,REJECT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 211.94, loses VWAP on rising volume, or 'corporate_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
+UDS,AVOID,REJECT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 2.59% | Target +9.39% | R:R 3.63,False
+UDS,AVOID,REJECT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
 CRAMC,AVOID,REJECT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,"Board Meeting (Financial Results) on 11-Jan-2027 — Canara Robeco Asset Management Company Limited has informed the Exchange about Board Meeting to be held on January 11, 2027 to inter-alia co",False
 CRAMC,AVOID,REJECT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Board Meeting (https://nsearchives.nseindia.in/corporate/CRAMC_24122026163650_BMIntimation11Jan.pdf),False
 CRAMC,AVOID,REJECT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
@@ -1682,57 +1529,6 @@ CRAMC,AVOID,REJECT,G4,G. Risk and final judgement,Is there enough liquidity?,NEG
 CRAMC,AVOID,REJECT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 206.46, loses VWAP on rising volume, or 'corporate_actions' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
 CRAMC,AVOID,REJECT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 1.72% | Target +12.82% | R:R 7.44,False
 CRAMC,AVOID,REJECT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
-MAXESTATES,AVOID,REJECT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,Acquisition: Allotment of equity shares by Max Estates Noida Two Limited and consequential cessation in wholly owned subsidiary status,False
-MAXESTATES,AVOID,REJECT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/MEL_24122026212639_MEL_Equity_Allotment_Intimation_24122026.pdf),False
-MAXESTATES,AVOID,REJECT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
-MAXESTATES,AVOID,REJECT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 21:27:08 | Status: EARLY DISCOVERY,False
-MAXESTATES,AVOID,REJECT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
-MAXESTATES,AVOID,REJECT,A6,A. News and information investigation,Is there any conflicting information?,SUPPORTIVE,Confirmed Fact,No direct contradiction detected,False
-MAXESTATES,AVOID,REJECT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
-MAXESTATES,AVOID,REJECT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,MAXESTATES (NIFTY 50),False
-MAXESTATES,AVOID,REJECT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
-MAXESTATES,AVOID,REJECT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
-MAXESTATES,AVOID,REJECT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for MAXESTATES.,False
-MAXESTATES,AVOID,REJECT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
-MAXESTATES,AVOID,REJECT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
-MAXESTATES,AVOID,REJECT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
-MAXESTATES,AVOID,REJECT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,SUPPORTIVE,Indirect Indicator,"Delivery 53.5% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
-MAXESTATES,AVOID,REJECT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,SUPPORTIVE,Confirmed Fact,"Today 17,260 vs Yesterday 12,534",False
-MAXESTATES,AVOID,REJECT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,CONCERN,Confirmed Fact,"Latest step: 38,808 -> 12,534 -> 17,260",False
-MAXESTATES,AVOID,REJECT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.24x 20D average,False
-MAXESTATES,AVOID,REJECT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,SUPPORTIVE,Confirmed Fact,"1D price +0.28%, vol 0.24x",False
-MAXESTATES,AVOID,REJECT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,SUPPORTIVE,Confirmed Fact,No high-volume selloff today,False
-MAXESTATES,AVOID,REJECT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,SUPPORTIVE,Indirect Indicator,Delivery=53.5%,False
-MAXESTATES,AVOID,REJECT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,SUPPORTIVE,Indirect Indicator,"Early accumulation footprint (requires verification, not an automatic BUY)",False
-MAXESTATES,AVOID,REJECT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D -0.34% | 5D -2.27% | 10D -1.82%,False
-MAXESTATES,AVOID,REJECT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,CONCERN,Confirmed Fact,HH/HL=False,False
-MAXESTATES,AVOID,REJECT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,SUPPORTIVE,Confirmed Fact,+2.78% above 20D low (Rs 571.20),False
-MAXESTATES,AVOID,REJECT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,7.90% below 20D high (Breakout=False),False
-MAXESTATES,AVOID,REJECT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D -1.82%),False
-MAXESTATES,AVOID,REJECT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,SUPPORTIVE,Confirmed Fact,"vs Nifty: True, vs NIFTY 50: True",False
-MAXESTATES,AVOID,REJECT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=0.31x,False
-MAXESTATES,AVOID,REJECT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,SUPPORTIVE,Confirmed Fact,Post-news 1D +0.28% (Deferred),False
-MAXESTATES,AVOID,REJECT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
-MAXESTATES,AVOID,REJECT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,MAXESTATES exposure requires manual business check,False
-MAXESTATES,AVOID,REJECT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,MAXESTATES,False
-MAXESTATES,AVOID,REJECT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
-MAXESTATES,AVOID,REJECT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
-MAXESTATES,AVOID,REJECT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",CONFIRMED,Confirmed Fact,Confirmed business driver (exchange-disclosed),False
-MAXESTATES,AVOID,REJECT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
-MAXESTATES,AVOID,REJECT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
-MAXESTATES,AVOID,REJECT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
-MAXESTATES,AVOID,REJECT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,SUPPORTIVE,Confirmed Fact,Stock 5D=-2.27% vs Sector=-1.48%,False
-MAXESTATES,AVOID,REJECT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
-MAXESTATES,AVOID,REJECT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.24x,False
-MAXESTATES,AVOID,REJECT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap -0.68% | Reversal=False,False
-MAXESTATES,AVOID,REJECT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 587.10 | VWAP Deferred, Vol 0.24x 20D avg, 5D ret -2.27% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
-MAXESTATES,AVOID,REJECT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
-MAXESTATES,AVOID,REJECT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
-MAXESTATES,AVOID,REJECT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: -2.27%),False
-MAXESTATES,AVOID,REJECT,G4,G. Risk and final judgement,Is there enough liquidity?,NEGATIVE,Confirmed Fact,Avg turnover Rs 4.43 Cr | Price Rs 587.10,True
-MAXESTATES,AVOID,REJECT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 568.34, loses VWAP on rising volume, or 'corporate_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
-MAXESTATES,AVOID,REJECT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 3.68% | Target +7.37% | R:R 2.00,False
-MAXESTATES,AVOID,REJECT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
 SHREDIGCEM,AVOID,REJECT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,"Board Meeting (Financial Results) on 27-Jan-2027 — To consider and approve the financial results for the period ended December 31, 2026",False
 SHREDIGCEM,AVOID,REJECT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Board Meeting (https://nsearchives.nseindia.in/corporate/SHREEDIG_24122026182934_L_SDCCL_BM_Intimation_24_12_2026.pdf),False
 SHREDIGCEM,AVOID,REJECT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
@@ -1937,57 +1733,6 @@ POLYMED,AVOID,REJECT,G4,G. Risk and final judgement,Is there enough liquidity?,S
 POLYMED,AVOID,REJECT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 1881.14, loses VWAP on rising volume, or 'general_update' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
 POLYMED,AVOID,REJECT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 5.00% | Target +10.00% | R:R 2.00,False
 POLYMED,AVOID,REJECT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",UNVERIFIED,Unverified / Hypothetical,Evaluated qualitatively from evidence above — never by a score.,False
-HORIZONIND,AVOID,REJECT,A1,A. News and information investigation,What is the actual news or signal?,CONFIRMED,Confirmed Fact,"Acquisition: Intimation under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements)Regulations, 2015: Completion of Acquisitions of Onirique Builders and Developers PrivateLimited and HIP Green Energy Private Limited",False
-HORIZONIND,AVOID,REJECT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/HORIZON_24122026200654_HIPLCompletionofAcquisition.pdf),False
-HORIZONIND,AVOID,REJECT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
-HORIZONIND,AVOID,REJECT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 20:08:21 | Status: EARLY DISCOVERY,False
-HORIZONIND,AVOID,REJECT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
-HORIZONIND,AVOID,REJECT,A6,A. News and information investigation,Is there any conflicting information?,SUPPORTIVE,Confirmed Fact,No direct contradiction detected,False
-HORIZONIND,AVOID,REJECT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Routine statutory / procedural disclosure — no direct earnings or business catalyst,False
-HORIZONIND,AVOID,REJECT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,HORIZONIND (NIFTY 50),False
-HORIZONIND,AVOID,REJECT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
-HORIZONIND,AVOID,REJECT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
-HORIZONIND,AVOID,REJECT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for HORIZONIND.,False
-HORIZONIND,AVOID,REJECT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
-HORIZONIND,AVOID,REJECT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
-HORIZONIND,AVOID,REJECT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
-HORIZONIND,AVOID,REJECT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,SUPPORTIVE,Indirect Indicator,"Delivery 54.4% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
-HORIZONIND,AVOID,REJECT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,CONCERN,Confirmed Fact,"Today 1,624,329 vs Yesterday 2,764,331",False
-HORIZONIND,AVOID,REJECT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,CONCERN,Confirmed Fact,"Latest step: 3,124,051 -> 2,764,331 -> 1,624,329",False
-HORIZONIND,AVOID,REJECT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.75x 20D average,False
-HORIZONIND,AVOID,REJECT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,CONCERN,Confirmed Fact,"1D price -0.56%, vol 0.75x",False
-HORIZONIND,AVOID,REJECT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,SUPPORTIVE,Confirmed Fact,No high-volume selloff today,False
-HORIZONIND,AVOID,REJECT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,SUPPORTIVE,Indirect Indicator,Delivery=54.4%,False
-HORIZONIND,AVOID,REJECT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,SUPPORTIVE,Indirect Indicator,Mixed / quiet volume,False
-HORIZONIND,AVOID,REJECT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D +1.31% | 5D -0.45% | 10D -7.06%,False
-HORIZONIND,AVOID,REJECT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,CONCERN,Confirmed Fact,HH/HL=False,False
-HORIZONIND,AVOID,REJECT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,SUPPORTIVE,Confirmed Fact,+5.81% above 20D low (Rs 41.80),False
-HORIZONIND,AVOID,REJECT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,12.91% below 20D high (Breakout=False),False
-HORIZONIND,AVOID,REJECT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D -7.06%),False
-HORIZONIND,AVOID,REJECT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,SUPPORTIVE,Confirmed Fact,"vs Nifty: True, vs NIFTY 50: True",False
-HORIZONIND,AVOID,REJECT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=0.76x,False
-HORIZONIND,AVOID,REJECT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,CONCERN,Confirmed Fact,Post-news 1D -0.56% (Deferred),False
-HORIZONIND,AVOID,REJECT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
-HORIZONIND,AVOID,REJECT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,HORIZONIND exposure requires manual business check,False
-HORIZONIND,AVOID,REJECT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,HORIZONIND,False
-HORIZONIND,AVOID,REJECT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
-HORIZONIND,AVOID,REJECT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
-HORIZONIND,AVOID,REJECT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",UNVERIFIED,Confirmed Fact,Routine statutory / procedural disclosure — no direct earnings or business catalyst,False
-HORIZONIND,AVOID,REJECT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
-HORIZONIND,AVOID,REJECT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
-HORIZONIND,AVOID,REJECT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
-HORIZONIND,AVOID,REJECT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,SUPPORTIVE,Confirmed Fact,Stock 5D=-0.45% vs Sector=-1.48%,False
-HORIZONIND,AVOID,REJECT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
-HORIZONIND,AVOID,REJECT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.75x,False
-HORIZONIND,AVOID,REJECT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap +0.07% | Reversal=False,False
-HORIZONIND,AVOID,REJECT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 44.23 | VWAP Deferred, Vol 0.75x 20D avg, 5D ret -0.45% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
-HORIZONIND,AVOID,REJECT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
-HORIZONIND,AVOID,REJECT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
-HORIZONIND,AVOID,REJECT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: -0.45%),False
-HORIZONIND,AVOID,REJECT,G4,G. Risk and final judgement,Is there enough liquidity?,NEGATIVE,Confirmed Fact,Avg turnover Rs 10.00 Cr | Price Rs 44.23,True
-HORIZONIND,AVOID,REJECT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 42.54, loses VWAP on rising volume, or 'corporate_developments' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
-HORIZONIND,AVOID,REJECT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 4.30% | Target +17.89% | R:R 4.16,False
-HORIZONIND,AVOID,REJECT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
 COROMANDEL,AVOID,REJECT,A1,A. News and information investigation,What is the actual news or signal?,UNVERIFIED,Unverified / Hypothetical,"[1st-Order Winner · Irrigation Programme, Normal Monsoon & Rural/Agri Stimulus] Foodgrain output loss estimated at 38 million tonnes; Maharashtra sees over 40% of crop loss value: SBI Research",False
 COROMANDEL,AVOID,REJECT,A2,A. News and information investigation,Where did it originate?,UNVERIFIED,Unverified / Hypothetical,Global Intelligence (Economic Times Economy & Policy RSS) (https://economictimes.indiatimes.com/news/economy/agriculture/foodgrain-output-loss-estimated-at-38-million-tonnes-maharashtra-sees-over-40-of-crop-loss-value-sbi-research/articleshow/136890085.cms),False
 COROMANDEL,AVOID,REJECT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",UNVERIFIED,Unverified / Hypothetical,UNVERIFIED (INDUSTRY TRANSMISSION LEAD — KEEP UNCERTAINTY VISIBLE),False
@@ -2090,3 +1835,105 @@ BEL,AVOID,REJECT,G4,G. Risk and final judgement,Is there enough liquidity?,SUPPO
 BEL,AVOID,REJECT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 406.46, loses VWAP on rising volume, or 'general_update' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
 BEL,AVOID,REJECT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 1.93% | Target +3.95% | R:R 2.05,False
 BEL,AVOID,REJECT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",UNVERIFIED,Unverified / Hypothetical,Evaluated qualitatively from evidence above — never by a score.,False
+PANACEABIO,AVOID,REJECT,A1,A. News and information investigation,What is the actual news or signal?,NEGATIVE,Confirmed Fact,Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company: Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company,True
+PANACEABIO,AVOID,REJECT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/PANACEABIO_24122026223605_ReceiptOfDemandOrderByPBPLsigned.pdf),False
+PANACEABIO,AVOID,REJECT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
+PANACEABIO,AVOID,REJECT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 22:37:10 | Status: UNCERTAIN,False
+PANACEABIO,AVOID,REJECT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
+PANACEABIO,AVOID,REJECT,A6,A. News and information investigation,Is there any conflicting information?,NEGATIVE,Confirmed Fact,Adverse development flagged,False
+PANACEABIO,AVOID,REJECT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Unclear or negative,False
+PANACEABIO,AVOID,REJECT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,PANACEABIO (NIFTY 50),False
+PANACEABIO,AVOID,REJECT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
+PANACEABIO,AVOID,REJECT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
+PANACEABIO,AVOID,REJECT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",CONFIRMED,Confirmed Fact,"MICROCURVES TRADING PRIVATE LIMITED bought 325,329 @ Rs 376.62 (~Rs 12.25 Cr) and sold 325,329 @ Rs 376.69 (~Rs 12.25 Cr) — Nearly matched two-sided activity; NOT evidence of net institutional accumulation",False
+PANACEABIO,AVOID,REJECT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
+PANACEABIO,AVOID,REJECT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
+PANACEABIO,AVOID,REJECT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
+PANACEABIO,AVOID,REJECT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,CONCERN,Indirect Indicator,"Delivery 3.5% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
+PANACEABIO,AVOID,REJECT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,SUPPORTIVE,Confirmed Fact,"Today 4,979,407 vs Yesterday 40,076",False
+PANACEABIO,AVOID,REJECT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,CONCERN,Confirmed Fact,"Latest step: 54,008 -> 40,076 -> 4,979,407",False
+PANACEABIO,AVOID,REJECT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,SUPPORTIVE,Confirmed Fact,14.09x 20D average,False
+PANACEABIO,AVOID,REJECT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,SUPPORTIVE,Confirmed Fact,"1D price +8.00%, vol 14.09x",False
+PANACEABIO,AVOID,REJECT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,SUPPORTIVE,Confirmed Fact,No high-volume selloff today,False
+PANACEABIO,AVOID,REJECT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,CONCERN,Indirect Indicator,Delivery=3.5%,False
+PANACEABIO,AVOID,REJECT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,SUPPORTIVE,Indirect Indicator,"Early accumulation footprint (requires verification, not an automatic BUY)",False
+PANACEABIO,AVOID,REJECT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D +8.13% | 5D +4.85% | 10D +3.87%,False
+PANACEABIO,AVOID,REJECT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,SUPPORTIVE,Confirmed Fact,HH/HL=True,False
+PANACEABIO,AVOID,REJECT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,SUPPORTIVE,Confirmed Fact,+12.94% above 20D low (Rs 328.00),False
+PANACEABIO,AVOID,REJECT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,4.94% below 20D high (Breakout=False),False
+PANACEABIO,AVOID,REJECT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,UNCERTAIN (10D +3.87%),False
+PANACEABIO,AVOID,REJECT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,SUPPORTIVE,Confirmed Fact,"vs Nifty: True, vs NIFTY 50: True",False
+PANACEABIO,AVOID,REJECT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,SUPPORTIVE,Confirmed Fact,Pre-news 5D vol=5.2x,False
+PANACEABIO,AVOID,REJECT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,SUPPORTIVE,Confirmed Fact,Post-news 1D +8.00% (Deferred),False
+PANACEABIO,AVOID,REJECT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
+PANACEABIO,AVOID,REJECT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,PANACEABIO exposure requires manual business check,False
+PANACEABIO,AVOID,REJECT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,PANACEABIO,False
+PANACEABIO,AVOID,REJECT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
+PANACEABIO,AVOID,REJECT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
+PANACEABIO,AVOID,REJECT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",UNVERIFIED,Confirmed Fact,Unclear or negative,False
+PANACEABIO,AVOID,REJECT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
+PANACEABIO,AVOID,REJECT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
+PANACEABIO,AVOID,REJECT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
+PANACEABIO,AVOID,REJECT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,SUPPORTIVE,Confirmed Fact,Stock 5D=+4.85% vs Sector=-1.48%,False
+PANACEABIO,AVOID,REJECT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
+PANACEABIO,AVOID,REJECT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 14.09x,False
+PANACEABIO,AVOID,REJECT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap +0.00% | Reversal=False,False
+PANACEABIO,AVOID,REJECT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 370.45 | VWAP Deferred, Vol 14.09x 20D avg, 5D ret +4.85% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
+PANACEABIO,AVOID,REJECT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
+PANACEABIO,AVOID,REJECT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
+PANACEABIO,AVOID,REJECT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,UNCERTAIN (Pre-5D: 4.85%),False
+PANACEABIO,AVOID,REJECT,G4,G. Risk and final judgement,Is there enough liquidity?,SUPPORTIVE,Confirmed Fact,Avg turnover Rs 12.95 Cr | Price Rs 370.45,False
+PANACEABIO,AVOID,REJECT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 351.93, loses VWAP on rising volume, or 'negative_event' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
+PANACEABIO,AVOID,REJECT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 5.00% | Target +10.00% | R:R 2.00,False
+PANACEABIO,AVOID,REJECT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
+SRIT,AVOID,REJECT,A1,A. News and information investigation,What is the actual news or signal?,NEGATIVE,Confirmed Fact,Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company: update on Litigation .,True
+SRIT,AVOID,REJECT,A2,A. News and information investigation,Where did it originate?,CONFIRMED,Confirmed Fact,NSE Announcement (https://nsearchives.nseindia.in/corporate/SRIT_24122026222846_Intimation.pdf),False
+SRIT,AVOID,REJECT,A3,A. News and information investigation,"Is it an official announcement, media report, industry rumour or pre-news signal?",CONFIRMED,Confirmed Fact,CONFIRMED EXCHANGE FILING,False
+SRIT,AVOID,REJECT,A4,A. News and information investigation,Is the information new (before full market repricing)?,SUPPORTIVE,Confirmed Fact,Disclosed 2026-12-24 22:29:35 | Status: EARLY DISCOVERY,False
+SRIT,AVOID,REJECT,A5,A. News and information investigation,Has it appeared in other sources or independent market footprints?,SUPPORTIVE,Confirmed Fact,Exchange filing backed,False
+SRIT,AVOID,REJECT,A6,A. News and information investigation,Is there any conflicting information?,NEGATIVE,Confirmed Fact,Adverse development flagged,False
+SRIT,AVOID,REJECT,A7,A. News and information investigation,What could happen if this information turns out to be correct?,CONFIRMED,Confirmed Fact,Unclear or negative,False
+SRIT,AVOID,REJECT,A8,A. News and information investigation,Who could benefit directly or indirectly?,SUPPORTIVE,Confirmed Fact,SRIT (NIFTY 50),False
+SRIT,AVOID,REJECT,B1,B. Institutional activity — last 3 sessions,Institutional buying: any disclosed institutional purchases?,UNAVAILABLE,Unavailable,No confirmed stock-specific institutional purchase disclosure available today (high volume alone != institutional buying).,False
+SRIT,AVOID,REJECT,B2,B. Institutional activity — last 3 sessions,Institutional selling: are institutions reducing exposure?,UNAVAILABLE,Unavailable,No disclosed bulk/block institutional selling in latest exchange data.,False
+SRIT,AVOID,REJECT,B3,B. Institutional activity — last 3 sessions,"Bulk/block deals: who bought, who sold and at what price?",UNAVAILABLE,Unavailable,No exchange-reported bulk or block deal for SRIT.,False
+SRIT,AVOID,REJECT,B4,B. Institutional activity — last 3 sessions,FII/DII activity: stock-specific evidence vs broad market flow?,SUPPORTIVE,Indirect Indicator,"Broad market only (not stock-specific): FII -1855.2 Cr, DII +2211.2 Cr.",False
+SRIT,AVOID,REJECT,B5,B. Institutional activity — last 3 sessions,Mutual funds: any disclosed changes in holdings?,UNAVAILABLE,Unavailable,Monthly MF disclosure data not updated intraday for this session.,False
+SRIT,AVOID,REJECT,B6,B. Institutional activity — last 3 sessions,"Promoter activity: any buying, selling or pledge changes?",UNAVAILABLE,Unavailable,No fresh promoter trade noted; Promoter pledge data unavailable,False
+SRIT,AVOID,REJECT,B7,B. Institutional activity — last 3 sessions,Delivery participation: is delivery activity increasing?,SUPPORTIVE,Indirect Indicator,"Delivery 52.9% (Indirect indicator only — supports genuine holding when paired with controlled volume, not proof of institutional identity).",False
+SRIT,AVOID,REJECT,C1,C. Volume investigation — last 2–3 sessions,Is today's volume higher than yesterday?,CONCERN,Confirmed Fact,"Today 40,975 vs Yesterday 59,261",False
+SRIT,AVOID,REJECT,C2,C. Volume investigation — last 2–3 sessions,Is volume increasing for two or three consecutive sessions?,CONCERN,Confirmed Fact,"Latest step: 104,542 -> 59,261 -> 40,975",False
+SRIT,AVOID,REJECT,C3,C. Volume investigation — last 2–3 sessions,Is volume significantly above the 20-day average?,CONCERN,Confirmed Fact,0.19x 20D average,False
+SRIT,AVOID,REJECT,C4,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is rising?,CONCERN,Confirmed Fact,"1D price +0.08%, vol 0.19x",False
+SRIT,AVOID,REJECT,C5,C. Volume investigation — last 2–3 sessions,Is volume increasing while price is falling (distribution risk)?,SUPPORTIVE,Confirmed Fact,No high-volume selloff today,False
+SRIT,AVOID,REJECT,C6,C. Volume investigation — last 2–3 sessions,Is the stock showing unusual delivery participation?,SUPPORTIVE,Indirect Indicator,Delivery=52.9%,False
+SRIT,AVOID,REJECT,C7,C. Volume investigation — last 2–3 sessions,Is there evidence of accumulation or distribution?,SUPPORTIVE,Indirect Indicator,Mixed / quiet volume,False
+SRIT,AVOID,REJECT,D1,D. Stock trend and price behaviour,"What happened over the previous 3, 5 and 10 sessions?",SUPPORTIVE,Confirmed Fact,3D -1.12% | 5D -0.82% | 10D -4.27%,False
+SRIT,AVOID,REJECT,D2,D. Stock trend and price behaviour,Is the stock making higher highs and higher lows?,CONCERN,Confirmed Fact,HH/HL=False,False
+SRIT,AVOID,REJECT,D3,D. Stock trend and price behaviour,Is it recovering from a correction?,CONCERN,Confirmed Fact,+0.98% above 20D low (Rs 100.00),False
+SRIT,AVOID,REJECT,D4,D. Stock trend and price behaviour,Is it trading near a major resistance?,CONCERN,Confirmed Fact,31.21% below 20D high (Breakout=False),False
+SRIT,AVOID,REJECT,D5,D. Stock trend and price behaviour,Is it already overextended?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (10D -4.27%),False
+SRIT,AVOID,REJECT,D6,D. Stock trend and price behaviour,Is it outperforming Nifty and its sector?,SUPPORTIVE,Confirmed Fact,"vs Nifty: True, vs NIFTY 50: True",False
+SRIT,AVOID,REJECT,D7,D. Stock trend and price behaviour,Did unusual volume appear before the news?,CONCERN,Confirmed Fact,Pre-news 5D vol=0.17x,False
+SRIT,AVOID,REJECT,D8,D. Stock trend and price behaviour,Did the market react positively or negatively after the news?,SUPPORTIVE,Confirmed Fact,Post-news 1D +0.08% (Deferred),False
+SRIT,AVOID,REJECT,E1,E. Business and sector investigation,Which industry is affected?,SUPPORTIVE,Confirmed Fact,Sector Index: NIFTY 50,False
+SRIT,AVOID,REJECT,E2,E. Business and sector investigation,Which companies have the strongest exposure?,UNVERIFIED,Unverified / Hypothetical,SRIT exposure requires manual business check,False
+SRIT,AVOID,REJECT,E3,E. Business and sector investigation,Who are the likely beneficiaries?,UNVERIFIED,Confirmed Fact,SRIT,False
+SRIT,AVOID,REJECT,E4,E. Business and sector investigation,Who could be negatively affected?,SUPPORTIVE,Unverified / Hypothetical,Legacy / non-compliant competitors without domestic manufacturing or import-dependent rivals.,False
+SRIT,AVOID,REJECT,E5,E. Business and sector investigation,Is the opportunity short-term or long-term?,SUPPORTIVE,Confirmed Fact,Short-term catalyst / developing policy theme,False
+SRIT,AVOID,REJECT,E6,E. Business and sector investigation,"Could the development affect revenue, margins or future orders?",UNVERIFIED,Confirmed Fact,Unclear or negative,False
+SRIT,AVOID,REJECT,E7,E. Business and sector investigation,Are competitors likely to benefit more?,SUPPORTIVE,Indirect Indicator,Check peer relative strength inside sector index before scaling position.,False
+SRIT,AVOID,REJECT,F1,F. Market behaviour and timing,Is the broader market supportive?,NEGATIVE,Confirmed Fact,Regime=Bearish (Nifty 5D=-1.48%),True
+SRIT,AVOID,REJECT,F2,F. Market behaviour and timing,Is the relevant sector gaining strength?,CONCERN,Confirmed Fact,NIFTY 50 5D=-1.48%,False
+SRIT,AVOID,REJECT,F3,F. Market behaviour and timing,Is the stock outperforming its peers / sector index?,SUPPORTIVE,Confirmed Fact,Stock 5D=-0.82% vs Sector=-1.48%,False
+SRIT,AVOID,REJECT,F4,F. Market behaviour and timing,Is price above VWAP?,UNAVAILABLE,Unavailable,VWAP confirmation deferred: reliable timestamped intraday data unavailable.,False
+SRIT,AVOID,REJECT,F5,F. Market behaviour and timing,Is volume supporting the intraday move?,CONCERN,Confirmed Fact,VWAP sustain 0% | Daily vol 0.19x,False
+SRIT,AVOID,REJECT,F6,F. Market behaviour and timing,Is the stock opening with a gap and reversing?,SUPPORTIVE,Confirmed Fact,Gap +0.00% | Reversal=False,False
+SRIT,AVOID,REJECT,F7,F. Market behaviour and timing,Are buyers maintaining control?,CONCERN,Confirmed Fact,"Deferred: Price 100.98 | VWAP Deferred, Vol 0.19x 20D avg, 5D ret -0.82% vs NIFTY 50 (-1.48%), Regime alignment: Adverse.",False
+SRIT,AVOID,REJECT,G1,G. Risk and final judgement,What could make this news irrelevant?,SUPPORTIVE,Unverified / Hypothetical,"Execution delay, low margins, or policy scope narrower than market expects.",False
+SRIT,AVOID,REJECT,G2,G. Risk and final judgement,What happens if the rumour is false?,SUPPORTIVE,Unverified / Hypothetical,Confirmed exchange filing reduces rumour-denial risk.,False
+SRIT,AVOID,REJECT,G3,G. Risk and final judgement,Has the market already priced in the development?,SUPPORTIVE,Confirmed Fact,EARLY DISCOVERY (Pre-5D: -0.82%),False
+SRIT,AVOID,REJECT,G4,G. Risk and final judgement,Is there enough liquidity?,NEGATIVE,Confirmed Fact,Avg turnover Rs 2.39 Cr | Price Rs 100.98,True
+SRIT,AVOID,REJECT,G5,G. Risk and final judgement,Where would our original investment thesis become invalid?,SUPPORTIVE,Confirmed Fact,"Exit immediately if price breaks below structural SL Rs 99.88, loses VWAP on rising volume, or 'negative_event' catalyst thesis is withdrawn/contradicted. Do not widen stop-loss.",False
+SRIT,AVOID,REJECT,G6,G. Risk and final judgement,Is the potential reward worth the risk?,SUPPORTIVE,Confirmed Fact,Risk 1.58% | Target +52.83% | R:R 33.51,False
+SRIT,AVOID,REJECT,G7,G. Risk and final judgement,"Decision readiness check: BUY, WAIT, WATCH or AVOID?",SUPPORTIVE,Confirmed Fact,Evaluated qualitatively from evidence above — never by a score.,False
