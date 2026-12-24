@@ -157,6 +157,34 @@
       "enabled": true
     },
     {
+      "source_id": "nse_mcp_bhavcopy",
+      "name": "NSE India Official Bhavcopy MCP (5Y EOD OHLCV, Breadth, Mood, Corporate Actions)",
+      "group": "D_EXCHANGE",
+      "method": "mcp_jsonrpc",
+      "url": "https://mcp.nseindia.in/bhavcopy/cm/mcp",
+      "rss_url": "",
+      "poll_interval_min": 15,
+      "reliability_tier": "S1",
+      "region": "India",
+      "topics": ["ohlcv_5y", "moving_averages", "market_breadth", "corporate_actions", "index_valuation"],
+      "licensing_note": "Informational non-commercial research only; no AI model training; lacks FII/DII, derivatives OI & delivery%",
+      "enabled": true
+    },
+    {
+      "source_id": "nse_mcp_cmmkt",
+      "name": "NSE India Official CM Market MCP (1-3m Delayed Live Quotes & Movers)",
+      "group": "D_EXCHANGE",
+      "method": "mcp_jsonrpc",
+      "url": "https://mcp.nseindia.in/cmmkt/mcp",
+      "rss_url": "",
+      "poll_interval_min": 3,
+      "reliability_tier": "S1",
+      "region": "India",
+      "topics": ["cm_quotes", "market_movers", "live_indices", "sme_quotes"],
+      "licensing_note": "Informational non-commercial only; 1-3 min delay; no tick/order-book data; not for automated trading",
+      "enabled": true
+    },
+    {
       "source_id": "cppp_tenders",
       "name": "Central Public Procurement Portal (CPPP / eProcure) & GeM",
       "group": "E_TENDERS_PROCUREMENT",

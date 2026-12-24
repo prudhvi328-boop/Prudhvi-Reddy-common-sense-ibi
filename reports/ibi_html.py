@@ -751,6 +751,11 @@ def build_ibi_briefing_html(
     cash_ok = "Unavailable" not in cash_status
     deriv_ok = bool(deriv)
     gi_ok = len(gi_cases) > 0 or int(gi.get("raw_articles_count") or 0) > 0
+    mcp_h = flows.get("nse_mcp_health") or {}
+    mcp_ok = bool(mcp_h.get("healthy"))
+    all_adv = macro.get("all_stock_advances")
+    all_dec = macro.get("all_stock_declines")
+    all_breadth_txt = f"All-NSE: {int(all_adv):,}A / {int(all_dec):,}D · " if (all_adv is not None and all_dec is not None) else ""
 
     no_buy_banner = (
         '<div class="callout warn-box" style="margin-bottom:12px;"><b>No confirmed BUY opportunities today.</b> '
@@ -806,6 +811,7 @@ def build_ibi_briefing_html(
     <span class="int-item"><i class="dot {'d-a' if 'Provisional' in cash_status else ('d-g' if cash_ok else 'd-gy')}"></i>FII/DII: <b>{_esc(cash_status)}</b></span>
     <span class="int-item"><i class="dot {'d-g' if deriv_ok else 'd-gy'}"></i>Derivatives OI: <b>{'Verified' if deriv_ok else 'Unavailable'}</b></span>
     <span class="int-item"><i class="dot {'d-g' if gi_ok else 'd-gy'}"></i>Global intel: <b>{_esc(str(gi.get('sources_count', 0)) + ' sources') if gi_ok else 'Cached / Unavailable'}</b></span>
+    <span class="int-item"><i class="dot {'d-g' if mcp_ok else 'd-gy'}"></i>NSE MCP: <b>{'Connected (Bhavcopy + CM)' if mcp_ok else 'Fallback / Cached'}</b></span>
   </div>
 </div>
 
@@ -821,7 +827,7 @@ def build_ibi_briefing_html(
       <div class="mcard">
         <div class="mlbl">Market Breadth</div>
         <div class="mval">{sec_adv} Advancing / {sec_dec} Declining</div>
-        <div class="msub">Sectors ({_esc(trade_date)}) · Nifty vs 200D: <b>{_esc(_fmt_pct(nifty_200) if nifty_200 is not None else 'N/A')}</b></div>
+        <div class="msub">{_esc(all_breadth_txt)}Sectors ({_esc(trade_date)}) · Nifty vs 200D: <b>{_esc(_fmt_pct(nifty_200) if nifty_200 is not None else 'N/A')}</b></div>
       </div>
       <div class="mcard">
         <div class="mlbl">FII Net Cash</div>

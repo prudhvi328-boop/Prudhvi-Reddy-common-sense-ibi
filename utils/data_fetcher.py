@@ -33,8 +33,9 @@ class DataFetcher:
     NSE_BHAV_URL = "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{ddmmyyyy}.csv"
     NSE_EQUITY_L_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 
-    def __init__(self, cfg: Settings = settings) -> None:
+    def __init__(self, cfg: Settings = settings, use_nse_mcp: bool = True) -> None:
         self.cfg = cfg
+        self.use_nse_mcp = use_nse_mcp
         self.cache_dir = CACHE_DIR
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self._sector_cfg = self._load_sector_cfg()
@@ -130,7 +131,20 @@ class DataFetcher:
 
         ysym = self.to_yahoo_symbol(symbol)
         df = pd.DataFrame()
-        if HAS_YFINANCE:
+
+        # Primary S1 NSE Official Bhavcopy MCP for NSE equities/indices (with graceful fallback)
+        if self.use_nse_mcp:
+            try:
+                from connectors.nse_mcp import fetch_stock_ohlcv_mcp, is_nse_equity_candidate
+
+                if is_nse_equity_candidate(symbol):
+                    rng_months = {"1mo": 1, "3mo": 3, "6mo": 6, "1y": 12, "2y": 24, "5y": 60}.get(range_str.lower(), 12)
+                    df = fetch_stock_ohlcv_mcp(symbol, months=rng_months)
+            except Exception as exc:
+                logger.debug("NSE MCP daily fallback for %s: %s", symbol, exc)
+                df = pd.DataFrame()
+
+        if df.empty and HAS_YFINANCE:
             try:
                 raw = yf.download(ysym, period=range_str, interval="1d", progress=False, threads=False)
                 if isinstance(raw.columns, pd.MultiIndex):
@@ -264,6 +278,26 @@ class DataFetcher:
             out[sym] = entry
         return out
 
+    @staticmethod
+    def fetch_market_breadth(date_iso: Optional[str] = None) -> Optional[dict]:
+        """Fetch official all-NSE market breadth (advances/declines/unchanged) via NSE Bhavcopy MCP."""
+        try:
+            from connectors.nse_mcp import fetch_market_breadth_mcp
+
+            return fetch_market_breadth_mcp(date_iso=date_iso)
+        except Exception:
+            return None
+
+    @staticmethod
+    def fetch_live_cm_quote(symbol: str) -> Optional[dict]:
+        """Fetch delayed ~1-3m NSE CM stock quote via NSE CM Market MCP."""
+        try:
+            from connectors.nse_mcp import fetch_live_stock_quote_mcp
+
+            return fetch_live_stock_quote_mcp(symbol)
+        except Exception:
+            return None
+
     def fetch_indices_map(self, tickers_map: Dict[str, str]) -> Dict[str, pd.DataFrame]:
         """Fetch 1Y daily OHLCV for a mapping of index display names to Yahoo tickers."""
         out: Dict[str, pd.DataFrame] = {}
@@ -273,6 +307,26 @@ class DataFetcher:
             if not df.empty:
                 out[name] = df
         return out
+
+    @staticmethod
+    def fetch_market_breadth(date_iso: Optional[str] = None) -> Optional[dict]:
+        """Fetch official all-NSE market breadth (advances/declines/unchanged) via NSE Bhavcopy MCP."""
+        try:
+            from connectors.nse_mcp import fetch_market_breadth_mcp
+
+            return fetch_market_breadth_mcp(date_iso=date_iso)
+        except Exception:
+            return None
+
+    @staticmethod
+    def fetch_live_cm_quote(symbol: str) -> Optional[dict]:
+        """Fetch delayed ~1-3m NSE CM stock quote via NSE CM Market MCP."""
+        try:
+            from connectors.nse_mcp import fetch_live_stock_quote_mcp
+
+            return fetch_live_stock_quote_mcp(symbol)
+        except Exception:
+            return None
 
     def fetch_nse_delivery_bhavcopy(self) -> tuple[str, Dict[str, dict]]:
         """Attempt to fetch latest official NSE sec_bhavdata_full CSV for delivery qty & %."""

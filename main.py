@@ -112,7 +112,21 @@ def run_workflow(
     fundamentals = fetcher.resolve_fundamentals(all_target_syms, allow_network=enable_live)
     latest_deliv_date, delivery = fetcher.fetch_nse_delivery_bhavcopy() if enable_live else ("", {})
     priors = load_prior_hypotheses()
-    data_source_label = "Yahoo Finance (1Y OHLCV + Market Cap) + NSE Public Filings/Delivery"
+    data_source_label = "Official NSE Bhavcopy MCP + Yahoo Finance (1Y OHLCV) + NSE Public Filings/Delivery"
+
+    market_ctx: Dict[str, object] = {}
+    if enable_live:
+        try:
+            from connectors.nse_mcp import check_nse_mcp_health
+
+            mcp_health = check_nse_mcp_health(enable_live=True)
+            flows["nse_mcp_health"] = mcp_health
+            breadth = fetcher.fetch_market_breadth()
+            if isinstance(breadth, dict) and breadth.get("total_stocks"):
+                market_ctx["all_stock_advances"] = breadth.get("advances")
+                market_ctx["all_stock_declines"] = breadth.get("declines")
+        except Exception:
+            pass
 
     # =========================================================================
     # STAGE 0: MANDATORY MACRO REGIME FIRST GATE
@@ -121,6 +135,7 @@ def run_workflow(
         indices=indices,
         flows=flows,
         global_indices=global_indices,
+        market_context=market_ctx or None,
         session_type=effective_session,
         cfg=settings,
     )
