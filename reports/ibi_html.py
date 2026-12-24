@@ -1,9 +1,7 @@
-"""Self-contained interactive HTML IBI Intelligence Briefing generator.
+"""Self-contained 5-Section Plain-Language HTML Briefing Generator (Common Sense IBI Redesign).
 
-Builds a crisp, responsive, mobile-friendly single-file HTML briefing directly
-from structured Common Sense Strategy outputs (`briefing_data`, `decisions_df`,
-cached S1 NSE unusual volume/delivery data, and TVE assessments) — avoiding
-lossy PDF-to-HTML conversion while preserving every calculation, link, and disclaimer.
+Presentation layer ONLY — consumes existing Common Sense, IBI, TVE, and Global
+Intelligence outputs strictly without modifying classifications, thresholds, or decisions.
 """
 
 from __future__ import annotations
@@ -24,6 +22,7 @@ from reports.ibi_briefing import (
     _map_af_label,
     _what_to_see_next,
 )
+from reports.ibi_html_assets import HTML_CSS, HTML_SCRIPT
 from stage1_discovery.nse_unusual_scanner import (
     gocharting_url,
     nse_quote_url,
@@ -35,6 +34,34 @@ from stage3_decision.tve_framework import (
     get_current_session_window_guidance,
 )
 
+STAGE_PLAIN: Dict[str, str] = {
+    "EARLY_DISCOVERY": "Early buying activity",
+    "DEVELOPING_ACCUMULATION": "Possible accumulation developing",
+    "CATALYST_EMERGING": "Emerging company catalyst",
+    "CONFIRMED_MOMENTUM": "Confirmed momentum",
+    "EXECUTION_READY": "High-conviction / eligible",
+    "LATE_MOMENTUM": "Extended move (late stage)",
+    "DISTRIBUTION_CHURN": "Selling pressure / distribution",
+    "PROCEDURAL_FILING": "Routine statutory notice",
+    "INSUFFICIENT": "Requires more evidence",
+}
+
+PROVENANCE_PLAIN: Dict[str, str] = {
+    "R0_FILING": "Company filing detected",
+    "R1_CORROBORATED": "Multiple sources confirmed",
+    "R2_CHANNEL_LEAD": "News / sector report (unverified)",
+    "R3_FOOTPRINT_ONLY": "Unusual market activity",
+    "R4_NOISE": "Unverified commentary",
+}
+
+CAP_PLAIN: Dict[str, str] = {
+    "LARGE": "Large cap",
+    "MID": "Mid cap",
+    "SMALL": "Small cap",
+    "MICRO": "Micro cap",
+    "UNVERIFIED": "Cap unverified",
+}
+
 
 def _esc(val: Any) -> str:
     return html.escape("" if val is None else str(val), quote=True)
@@ -42,9 +69,7 @@ def _esc(val: Any) -> str:
 
 def _safe_url(url: Any) -> str:
     s = str(url or "").strip()
-    if s.startswith("https://") or s.startswith("http://"):
-        return s
-    return ""
+    return s if (s.startswith("https://") or s.startswith("http://")) else ""
 
 
 def _safe_float(val: Any, default: Optional[float] = None) -> Optional[float]:
@@ -60,14 +85,13 @@ def _safe_float(val: Any, default: Optional[float] = None) -> Optional[float]:
 
 def _json_for_script(obj: Any) -> str:
     """Serialize JSON safely for inline <script> blocks (escapes </ to prevent XSS/breakout)."""
-    raw = json.dumps(obj, ensure_ascii=False, default=str)
-    return raw.replace("</", "<\\/")
+    return json.dumps(obj, ensure_ascii=False, default=str).replace("</", "<\\/")
 
 
 def _fmt_cr(val: Any, signed: bool = True) -> str:
     v = _safe_float(val)
     if v is None:
-        return "Unavailable"
+        return "Data unavailable"
     if signed:
         sign = "+" if v > 0 else ("-" if v < 0 else "")
         return f"{sign}₹{abs(v):,.2f} Cr"
@@ -77,90 +101,127 @@ def _fmt_cr(val: Any, signed: bool = True) -> str:
 def _fmt_int_signed(val: Any) -> str:
     v = _safe_float(val)
     if v is None:
-        return "N/A"
+        return "Data unavailable"
     iv = int(round(v))
-    sign = "+" if iv > 0 else ""
-    return f"{sign}{iv:,}"
+    return f"{'+' if iv > 0 else ''}{iv:,}"
 
 
-def _build_fii_dii_svg(fii_net: Optional[float], dii_net: Optional[float], comb_net: Optional[float]) -> str:
-    vals = [v for v in (fii_net, dii_net, comb_net) if v is not None]
-    if not vals:
-        return '<div class="muted" style="font-size:12px;">FII/DII cash flow values unavailable.</div>'
-    max_abs = max([abs(v) for v in vals] + [1.0])
-    rows = [
-        ("FII / FPI Net", fii_net),
-        ("DII Net", dii_net),
-        ("Combined Net", comb_net),
-    ]
-    bars_html: List[str] = []
-    for label, v in rows:
-        if v is None:
-            pct = 0.0
-            color = "#94a3b8"
-            val_txt = "Unavailable"
+def _format_vol_plain(vol_r: Optional[float]) -> str:
+    if vol_r is None:
+        return "Data unavailable"
+    pct = int(round((vol_r - 1.0) * 100.0))
+    if pct >= 10:
+        return f"{pct}% above avg ({vol_r:.2f}x)"
+    if pct <= -10:
+        return f"{abs(pct)}% below avg ({vol_r:.2f}x)"
+    return f"Near average ({vol_r:.2f}x)"
+
+
+def _plain_market_condition(regime_label: str, gate_status: str) -> tuple[str, str]:
+    up = regime_label.upper()
+    if "SHOCK" in up:
+        return "Market Caution (Shock)", "New immediate long setups suspended"
+    if "RISK-OFF" in up:
+        return "Weak / Risk-Off", "Avoid aggressive buying; prioritize relative strength"
+    if "RISK-ON" in up:
+        return "Constructive / Risk-On", "Supportive backdrop; still verify stock quality"
+    if "SELECTIVE" in gate_status.upper():
+        return "Selective / Mixed", "Be selective with entries; look for standalone strength"
+    return regime_label, "Monitor index and sector breadth closely"
+
+
+def _build_market_interpretation(
+    regime_label: str,
+    sec_adv: int,
+    sec_dec: int,
+    fii_net: Optional[float],
+    dii_net: Optional[float],
+    nifty_200: Optional[float],
+    gate_reason: str,
+) -> str:
+    parts: List[str] = []
+    if sec_adv + sec_dec > 0:
+        if sec_dec > sec_adv:
+            parts.append(f"Indian sector breadth is weak ({sec_adv} advancing vs {sec_dec} declining sectors).")
+        elif sec_adv > sec_dec:
+            parts.append(f"Sector breadth is constructive ({sec_adv} advancing vs {sec_dec} declining sectors).")
         else:
-            pct = min(100.0, max(3.0, (abs(v) / max_abs) * 100.0))
-            color = "#059669" if v >= 0 else "#dc2626"
-            val_txt = _fmt_cr(v, signed=True)
-        bars_html.append(
-            f'<div class="bar-row">'
-            f'<div class="bar-lbl">{_esc(label)}</div>'
-            f'<div class="bar-track"><div class="bar-fill" style="width:{pct:.1f}%;background:{color};"></div></div>'
-            f'<div class="bar-val" style="color:{color};">{_esc(val_txt)}</div>'
-            f"</div>"
+            parts.append(f"Sector breadth is evenly split ({sec_adv} advancing vs {sec_dec} declining).")
+
+    if fii_net is not None and dii_net is not None:
+        fii_side = "net buyers" if fii_net > 0 else ("net sellers" if fii_net < 0 else "flat")
+        dii_side = "net buyers" if dii_net > 0 else ("net sellers" if dii_net < 0 else "flat")
+        parts.append(
+            f"Foreign institutions (FII) were {fii_side} ({_fmt_cr(fii_net, True)}) while domestic institutions (DII) were {dii_side} ({_fmt_cr(dii_net, True)})."
         )
-    return '<div class="bar-list">' + "".join(bars_html) + "</div>"
+    if nifty_200 is not None:
+        pos_rel = "above" if nifty_200 >= 0 else "below"
+        parts.append(f"NIFTY 50 sits {abs(nifty_200):.1f}% {pos_rel} its 200-day moving average.")
+    if gate_reason:
+        parts.append(gate_reason)
+    return " ".join(parts) or "Market regime interpretation generated from latest available exchange benchmarks."
 
 
-def _build_deriv_svg(deriv: Dict[str, Any]) -> str:
-    if not isinstance(deriv, dict) or not deriv:
-        return '<div class="muted" style="font-size:12px;">Derivatives participant OI unavailable.</div>'
-    parts = ["FII", "DII", "Proprietary", "Clients"]
-    idx_fut = deriv.get("index_futures") or {}
-    stk_fut = deriv.get("stock_futures") or {}
-    rows: List[str] = []
-    all_vals = []
-    for p in parts:
-        iv = _safe_float((idx_fut.get(p) or {}).get("net"), 0.0) or 0.0
-        sv = _safe_float((stk_fut.get(p) or {}).get("net"), 0.0) or 0.0
-        all_vals.extend([abs(iv), abs(sv)])
-    max_oi = max(all_vals + [1.0])
+def _load_5session_history(symbol: str, latest_deliv: Optional[float], latest_deliv_date: str) -> List[Dict[str, str]]:
+    """Read last 5 completed trading sessions from local daily CSV cache (never invents missing delivery)."""
+    cache_csv = CACHE_DIR / f"daily_{symbol.upper()}.csv"
+    if not cache_csv.exists():
+        return []
+    try:
+        df = pd.read_csv(cache_csv, index_col=0, parse_dates=True)
+        if df.empty or len(df) < 2:
+            return []
+        closes = pd.to_numeric(df["Close"], errors="coerce")
+        vols = pd.to_numeric(df["Volume"], errors="coerce").fillna(0.0)
+        adv20 = vols.shift(1).rolling(20, min_periods=5).mean().fillna(vols.mean())
+        rows: List[Dict[str, str]] = []
+        tail_count = min(5, len(df) - 1)
+        for idx_pos in range(len(df) - tail_count, len(df)):
+            dt_str = df.index[idx_pos].strftime("%Y-%m-%d") if hasattr(df.index[idx_pos], "strftime") else str(df.index[idx_pos])[:10]
+            c_now = float(closes.iloc[idx_pos])
+            c_prev = float(closes.iloc[idx_pos - 1])
+            chg = ((c_now / c_prev) - 1.0) * 100.0 if c_prev > 0 else 0.0
+            base_v = float(adv20.iloc[idx_pos])
+            vr = (float(vols.iloc[idx_pos]) / base_v) if base_v > 0 else None
+            deliv_txt = f"{latest_deliv:.1f}% delivered" if (latest_deliv is not None and latest_deliv_date == dt_str) else "Unavailable"
+            if vr is not None and vr >= 1.8 and chg > 1.0:
+                note = "Volume expansion + price strength"
+            elif vr is not None and vr >= 1.8 and -1.0 <= chg <= 1.0:
+                note = "High turnover with tight price range"
+            elif vr is not None and vr >= 1.5 and chg < -1.0:
+                note = "Elevated volume with selling pressure"
+            elif chg > 0.5:
+                note = "Constructive close"
+            elif chg < -0.5:
+                note = "Soft close"
+            else:
+                note = "Routine consolidation"
+            rows.append({
+                "date": dt_str,
+                "chg": f"{chg:+.2f}%",
+                "vol_x": f"{vr:.2f}x" if vr is not None else "N/A",
+                "deliv": deliv_txt,
+                "note": note,
+            })
+        return rows
+    except Exception:
+        return []
 
-    for p in parts:
-        iv = _safe_float((idx_fut.get(p) or {}).get("net"))
-        sv = _safe_float((stk_fut.get(p) or {}).get("net"))
-        ic = "#059669" if (iv or 0) >= 0 else "#dc2626"
-        sc = "#0284c7" if (sv or 0) >= 0 else "#d97706"
-        iw = min(100.0, max(2.0, (abs(iv or 0) / max_oi) * 100.0)) if iv is not None else 0.0
-        sw = min(100.0, max(2.0, (abs(sv or 0) / max_oi) * 100.0)) if sv is not None else 0.0
-        rows.append(
-            f'<div class="oi-row">'
-            f'<div class="oi-part">{_esc(p)}</div>'
-            f'<div class="oi-bars">'
-            f'  <div class="oi-line"><span class="oi-tag">Idx Fut</span>'
-            f'    <div class="bar-track thin"><div class="bar-fill" style="width:{iw:.1f}%;background:{ic};"></div></div>'
-            f'    <span class="oi-num" style="color:{ic};">{_esc(_fmt_int_signed(iv))}</span></div>'
-            f'  <div class="oi-line"><span class="oi-tag">Stk Fut</span>'
-            f'    <div class="bar-track thin"><div class="bar-fill" style="width:{sw:.1f}%;background:{sc};"></div></div>'
-            f'    <span class="oi-num" style="color:{sc};">{_esc(_fmt_int_signed(sv))}</span></div>'
-            f"</div></div>"
-        )
-    return '<div class="oi-wrap">' + "".join(rows) + "</div>"
 
-
-def _sector_heat_class(ret_1d: Optional[float]) -> str:
-    if ret_1d is None:
-        return "sec-flat"
-    if ret_1d >= 1.25:
-        return "sec-bull2"
-    if ret_1d > 0.15:
-        return "sec-bull1"
-    if ret_1d <= -1.25:
-        return "sec-bear2"
-    if ret_1d < -0.15:
-        return "sec-bear1"
-    return "sec-flat"
+def _simple_company_event_label(dec_row: Dict[str, Any]) -> tuple[str, str]:
+    """Map corporate filing row cleanly without treating routine board meetings as positive catalysts."""
+    is_proc = bool(dec_row.get("Procedural_Notice"))
+    head_low = str(dec_row.get("Catalyst_Description") or dec_row.get("Catalyst") or "").lower()
+    if is_proc or ("board meeting" in head_low and "result" not in head_low and "order" not in head_low):
+        return "No material impact established", "p-gy"
+    cq = str(dec_row.get("Catalyst_Quality") or "")
+    if cq == "Negative" or dec_row.get("Decision") == "AVOID":
+        return "Potentially negative", "p-r"
+    if cq in ("High", "Moderate") and "CONFIRMED" in str(dec_row.get("Verification") or "").upper():
+        return "Potentially positive", "p-g"
+    if "UNVERIFIED" in str(dec_row.get("Verification") or "").upper():
+        return "Needs verification", "p-a"
+    return "New development", "p-b"
 
 
 def build_ibi_briefing_html(
@@ -171,16 +232,12 @@ def build_ibi_briefing_html(
     capital_inr: float = 100_000.0,
     risk_pct: float = 1.0,
 ) -> str:
-    """Render a complete, self-contained interactive HTML IBI Intelligence Briefing."""
+    """Render the self-contained 5-Section Plain-Language Common Sense IBI HTML Report."""
     macro = briefing_data.get("macro_regime", {}) or {}
     flows = briefing_data.get("flows", {}) or {}
     cov = briefing_data.get("coverage", {}) or {}
     footprints = briefing_data.get("footprints", []) or []
-    fp_by_sym = {
-        str(fp.get("symbol", "")).upper(): fp
-        for fp in footprints
-        if fp.get("symbol")
-    }
+    fp_by_sym = {str(fp.get("symbol", "")).upper(): fp for fp in footprints if fp.get("symbol")}
 
     regime_label = str(macro.get("regime_label") or "SELECTIVE / MIXED")
     gate_status = str(macro.get("regime_gate_status") or "SELECTIVE")
@@ -203,38 +260,37 @@ def build_ibi_briefing_html(
         or macro.get("report_timestamp")
         or ""
     )
-    is_market_closed = session_state in ("WEEKEND", "CLOSED")
+    is_closed = session_state in ("WEEKEND", "CLOSED")
     idx_memberships_cfg = briefing_data.get("index_memberships") or {}
-    vix = str(macro.get("india_vix_display") or "N/A")
-    nifty_200 = _safe_float(macro.get("nifty_vs_200dma_pct"))
-    sec_adv = macro.get("sector_advances", 0)
-    sec_dec = macro.get("sector_declines", 0)
-    deliv_lag = cov.get("delivery_stale_sessions")
-    deliv_lag_txt = f"{deliv_lag} session(s)" if deliv_lag is not None else "N/A"
-    cov_scanned = cov.get("total_scanned", 0)
-    cov_targeted = cov.get("total_targeted", 0)
-    cov_excl = cov.get("excluded_count", 0)
 
-    # FII / DII & Derivatives
+    vix = str(macro.get("india_vix_display") or "Data unavailable")
+    nifty_200 = _safe_float(macro.get("nifty_vs_200dma_pct"))
+    sec_adv = int(macro.get("sector_advances") or 0)
+    sec_dec = int(macro.get("sector_declines") or 0)
+    deliv_date_cov = str(cov.get("latest_delivery_date") or "Unavailable")
+    deliv_lag = cov.get("delivery_stale_sessions")
+    deliv_lag_txt = f"{deliv_lag} session(s)" if deliv_lag is not None else "Unknown"
+
     fii_net = _safe_float(flows.get("fii_net_cr"))
     dii_net = _safe_float(flows.get("dii_net_cr"))
+    fii_buy = _safe_float(flows.get("fii_gross_buy_cr"))
+    fii_sell = _safe_float(flows.get("fii_gross_sell_cr"))
+    dii_buy = _safe_float(flows.get("dii_gross_buy_cr"))
+    dii_sell = _safe_float(flows.get("dii_gross_sell_cr"))
     comb_net = _safe_float(flows.get("combined_net_cr"))
     cash_date = str(flows.get("cash_trade_date") or trade_date)
-    cash_status = str(flows.get("cash_data_status") or "Provisional (NSE)")
+    cash_status = str(flows.get("cash_data_status") or "Unavailable")
+    cash_source = str(flows.get("cash_source") or "NSE")
     deriv = flows.get("derivatives_oi") or {}
-    fii_idx_net = ((deriv.get("index_futures") or {}).get("FII") or {}).get("net")
-    fii_stk_net = ((deriv.get("stock_futures") or {}).get("FII") or {}).get("net")
     posture_summary = str(macro.get("institutional_posture_summary") or "")
 
-    # Cached S1 NSE full-market unusual volume / delivery scan
-    s1_status = ""
+    # Cached S1 NSE Unusual Volume / Delivery
     s1_high_rows: List[List[str]] = []
     s1_churn_rows: List[List[str]] = []
     if nse_s1_items is None:
         try:
             s1_res = scan_nse_s1_unusual_volume(enable_live=False)
             nse_s1_items = list(s1_res.get("items") or [])
-            s1_status = str(s1_res.get("status_note") or "")
         except Exception:
             nse_s1_items = []
     for it in (nse_s1_items or []):
@@ -246,36 +302,22 @@ def build_ibi_briefing_html(
         rvol = _safe_float(getattr(it, "rvol", None))
         deliv = _safe_float(getattr(it, "delivery_pct", None))
         drat = _safe_float(getattr(it, "delivery_ratio", None))
-        links = {
-            "g": gocharting_url(sym),
-            "s": screener_url(sym),
-            "n": nse_quote_url(sym),
-        }
         if deliv is not None and deliv < 25.0 and len(s1_churn_rows) < 25:
             s1_churn_rows.append([
-                sym,
-                _fmt_pct(chg),
-                f"{turn:.1f} Cr" if turn is not None else "N/A",
-                f"{deliv:.1f}%",
-                f"{rvol:.2f}x" if rvol is not None else "N/A",
-                links["g"],
-                links["s"],
-                links["n"],
+                sym, _fmt_pct(chg), f"{turn:.1f} Cr" if turn is not None else "N/A",
+                f"{deliv:.1f}%", f"{rvol:.2f}x" if rvol is not None else "N/A",
+                gocharting_url(sym), screener_url(sym), nse_quote_url(sym),
             ])
         elif len(s1_high_rows) < 25:
             s1_high_rows.append([
-                sym,
-                _fmt_pct(chg),
-                f"{turn:.1f} Cr" if turn is not None else "N/A",
+                sym, _fmt_pct(chg), f"{turn:.1f} Cr" if turn is not None else "N/A",
                 f"{deliv:.1f}%" if deliv is not None else "N/A",
                 f"{rvol:.2f}x" if rvol is not None else "N/A",
                 f"{drat:.2f}x" if drat is not None else "N/A",
-                links["g"],
-                links["s"],
-                links["n"],
+                gocharting_url(sym), screener_url(sym), nse_quote_url(sym),
             ])
 
-    # TVE assessments
+    # TVE assessments (purely reading existing outputs)
     df = decisions_df.copy() if isinstance(decisions_df, pd.DataFrame) else pd.DataFrame()
     if tve_assessments is None and not df.empty:
         tve_assessments = _compute_tve_list(df, footprints, capital_inr, risk_pct)
@@ -283,13 +325,10 @@ def build_ibi_briefing_html(
         str(a.symbol).upper(): a for a in (tve_assessments or []) if getattr(a, "symbol", "")
     }
 
-    # Build Master Stock Ledger payload (all actionable + WATCH + WAIT + AVOID rows, deduplicated cleanly)
     records: List[Dict[str, Any]] = []
     seen_syms: set[str] = set()
-    watch_cnt = 0
-    wait_cnt = 0
-    avoid_cnt = 0
-    buy_cnt = 0
+    buy_cnt = watch_cnt = wait_cnt = avoid_cnt = 0
+    corp_intel_rows: List[Dict[str, str]] = []
 
     if not df.empty and "Stock" in df.columns:
         for _, row in df.iterrows():
@@ -311,131 +350,102 @@ def build_ibi_briefing_html(
             tve = tve_by_sym.get(sym)
             ibi_cls = str(fp.get("classification") or row.get("Signal_Classification") or "WATCH")
             af_desc = _map_af_label(getattr(tve, "tve_classification", "") if tve else "", ibi_cls)
-            af_code = "DIST" if ("DIST" in af_desc.upper() or dec == "AVOID") else (af_desc.split()[0].upper() if af_desc else "E")
-
             entry = _safe_float(row.get("Entry_Trigger"))
             max_entry = _safe_float(row.get("Max_Entry"))
             sl = _safe_float(row.get("Stop_Loss"))
             tgt = _safe_float(row.get("Target"))
             rr = _safe_float(row.get("RR"))
-
             ret1 = _safe_float(fp.get("ret_1d_pct"))
             ret5 = _safe_float(fp.get("ret_5d_pct"), _safe_float(row.get("Pre_5D_Ret")))
             vol_r = _safe_float(fp.get("vol_ratio_1d"), _safe_float(row.get("Pre_5D_Vol")))
-            deliv_p = _safe_float(fp.get("delivery_pct"))
-            if deliv_p is None and tve is not None:
-                deliv_p = _safe_float(tve.delivery_pct)
+            deliv_p = _safe_float(fp.get("delivery_pct")) or (_safe_float(tve.delivery_pct) if tve else None)
             rs_n = _safe_float(fp.get("rs_nifty_5d"))
             rs_s = _safe_float(fp.get("rs_sector_5d"))
 
             pos = getattr(tve, "position_plan", None) if tve else None
-            tve_qty = f"{pos.quantity} sh (₹{pos.investment_inr:,.0f})" if pos and pos.quantity > 0 else (
-                "Blocked / Wait" if dec in ("AVOID", "WAIT") else "Check SL"
-            )
-            tve_trends = (
-                f"M:{tve.monthly_trend} · W:{tve.weekly_trend} · D:{tve.daily_trend}"
-                if tve
-                else "Insufficient cached 1Y OHLCV"
-            )
-            tve_liq = (
-                f"{tve.liquidity_status} (20D Avg ₹{tve.avg_turnover_20d_cr:.1f} Cr)"
-                if tve
-                else "Verify exchange turnover"
-            )
-            tve_zones = ", ".join(tve.value_zones_nearby) if (tve and tve.value_zones_nearby) else "No nearby 20/50 DMA or CPR zone"
-            cpr_str = (
-                f"Pivot {tve.cpr_pivot} | BC {tve.cpr_bc} – TC {tve.cpr_tc}"
-                if tve and tve.cpr_pivot
-                else "N/A"
-            )
-            dma_str = (
-                f"20D: {tve.dma_20 or 'N/A'} | 50D: {tve.dma_50 or 'N/A'} | 200D: {tve.dma_200 or 'N/A'}"
-                if tve
-                else "N/A"
-            )
-
-            supp = fp.get("supporting_evidence") or []
-            contr = fp.get("contradicting_evidence") or []
-            if not supp and row.get("Reason"):
-                supp = [str(row.get("Reason"))]
-            if not contr and row.get("Key_Risks"):
-                contr = [str(row.get("Key_Risks"))]
+            tve_qty = f"{pos.quantity} sh (₹{pos.investment_inr:,.0f})" if pos and pos.quantity > 0 else ("Deferred / Blocked" if dec in ("AVOID", "WAIT") else "Check SL")
+            supp = fp.get("supporting_evidence") or ([str(row.get("Reason"))] if row.get("Reason") else [])
+            contr = fp.get("contradicting_evidence") or ([str(row.get("Key_Risks"))] if row.get("Key_Risks") else [])
 
             cap_tier_val = str(fp.get("cap_tier") or row.get("Cap_Tier") or "UNVERIFIED")
             cap_ver_raw = row.get("Cap_Verified")
             cap_verified = bool(cap_ver_raw) if pd.notna(cap_ver_raw) else bool(fp.get("cap_verified", cap_tier_val in ("LARGE", "MID", "SMALL", "MICRO")))
             prov_tier = str(row.get("Provenance_Tier") or ("R0_FILING" if "CONFIRMED" in str(row.get("Verification") or "").upper() else "R2_CHANNEL_LEAD"))
-            materiality = str(row.get("Materiality") or "LOW")
             is_proc_raw = row.get("Procedural_Notice")
             is_proc = bool(is_proc_raw) if pd.notna(is_proc_raw) else False
             research_stage = str(row.get("Research_Stage") or ("PROCEDURAL_FILING" if is_proc else ("EARLY_DISCOVERY" if "EARLY" in ibi_cls.upper() else ("DEVELOPING_ACCUMULATION" if "ABSORPTION" in ibi_cls.upper() else ("LATE_MOMENTUM" if "LATE" in ibi_cls.upper() or "FADING" in ibi_cls.upper() else ("DISTRIBUTION_CHURN" if "DISTRIB" in ibi_cls.upper() else ("CONFIRMED_MOMENTUM" if "CONFIRMED" in ibi_cls.upper() else "CATALYST_EMERGING")))))))
-            exec_stance = str(row.get("Execution_Stance") or dec)
-            claim_sum = str(row.get("Claim_Summary") or _clean_cell(row.get("Catalyst_Description") or row.get("Catalyst"), 160))
             sector_val = str(fp.get("sector_name") or "UNMAPPED / NSE CASH")
             indices_list = list(fp.get("index_memberships") or idx_memberships_cfg.get(sym) or [])
-            pv_hyp = str(fp.get("price_volume_hypothesis") or "")
+            next_chk = _clean_cell(_what_to_see_next(af_desc, fp, row.to_dict()), 130)
+            inval_txt = _clean_cell(fp.get("invalidation_condition") or "Review stop-loss & market regime gate", 120)
+
+            row_dict = row.to_dict()
+            lbl_txt, lbl_cls = _simple_company_event_label(row_dict)
+            if len(corp_intel_rows) < 25 and str(row.get("Catalyst_Description") or row.get("Catalyst") or "").strip():
+                corp_intel_rows.append({
+                    "sym": sym,
+                    "cap": CAP_PLAIN.get(cap_tier_val, cap_tier_val),
+                    "headline": _clean_cell(row.get("Catalyst_Description") or row.get("Catalyst"), 140),
+                    "simple_label": lbl_txt,
+                    "label_cls": lbl_cls,
+                    "date": str(row.get("Broadcast_Time") or trade_date)[:16],
+                    "url": _safe_url(row.get("Source_URL")),
+                    "gochart": gocharting_url(sym),
+                })
 
             records.append({
                 "rank": int(row.get("Rank")) if pd.notna(row.get("Rank")) else len(records) + 1,
                 "sym": sym,
                 "cap": cap_tier_val,
+                "cap_plain": CAP_PLAIN.get(cap_tier_val, cap_tier_val),
                 "cap_verified": cap_verified,
                 "sector": sector_val,
                 "indices": ", ".join(indices_list) if indices_list else "None mapped",
                 "prov": prov_tier,
-                "mat": materiality,
-                "is_proc": is_proc,
+                "prov_plain": PROVENANCE_PLAIN.get(prov_tier, str(row.get("Source_Type") or "Market report")),
                 "stage": research_stage,
-                "exec_stance": exec_stance,
-                "pv_hyp": pv_hyp,
-                "claim": _clean_cell(claim_sum, 160),
-                "ret1": ret1,
-                "ret1_s": _fmt_pct(ret1) if ret1 is not None else "N/A",
-                "ret5_s": _fmt_pct(ret5) if ret5 is not None else "N/A",
-                "vol": vol_r,
-                "vol_s": f"{vol_r:.2f}x" if vol_r is not None else "N/A",
-                "deliv": deliv_p,
-                "deliv_s": f"{deliv_p:.1f}%" if deliv_p is not None else "N/A",
-                "rs_n_s": f"{rs_n:+.2f} pp" if rs_n is not None else "N/A",
-                "rs_s_s": f"{rs_s:+.2f} pp" if rs_s is not None else "N/A",
-                "af": af_code,
-                "af_desc": af_desc,
-                "ibi_cls": ibi_cls,
+                "stage_plain": STAGE_PLAIN.get(research_stage, research_stage.replace("_", " ").title()),
+                "is_proc": is_proc,
+                "exec_stance": str(row.get("Execution_Stance") or dec),
                 "dec": dec,
+                "claim": _clean_cell(row.get("Claim_Summary") or row.get("Catalyst_Description") or row.get("Catalyst"), 160),
+                "why_watching": _clean_cell(row.get("Reason") or row.get("Catalyst_Description") or "Under monitoring per Common Sense filters.", 120),
+                "pos_one": _clean_cell(supp[0], 105) if supp else "No strong positive confirmation yet",
+                "con_one": _clean_cell(contr[0], 105) if contr else "Monitor follow-through & volume",
+                "ret1": ret1,
+                "ret1_s": _fmt_pct(ret1) if ret1 is not None else "Data unavailable",
+                "ret5_s": _fmt_pct(ret5) if ret5 is not None else "Data unavailable",
+                "vol_s": f"{vol_r:.2f}x" if vol_r is not None else "Data unavailable",
+                "vol_plain": _format_vol_plain(vol_r),
+                "deliv": deliv_p,
+                "deliv_s": f"{deliv_p:.1f}%" if deliv_p is not None else "Data unavailable",
+                "rs_n_s": f"{rs_n:+.2f} pp" if rs_n is not None else "Data unavailable",
+                "rs_s_s": f"{rs_s:+.2f} pp" if rs_s is not None else "Data unavailable",
                 "entry": f"₹{entry:,.2f}" if entry else "N/A",
                 "max_entry": f"₹{max_entry:,.2f}" if max_entry else "N/A",
                 "sl": f"₹{sl:,.2f}" if sl else "N/A",
                 "tgt": f"₹{tgt:,.2f}" if tgt else "N/A",
                 "rr": f"{rr:.2f}R" if rr else "N/A",
-                "catalyst": _clean_cell(row.get("Catalyst_Description") or row.get("Catalyst"), 160),
-                "cat_type": str(row.get("Catalyst") or ""),
-                "src_type": str(row.get("Source_Type") or ""),
-                "verif": str(row.get("Verification") or ""),
                 "reaction": str(row.get("Reaction status") or ""),
-                "btime": str(row.get("Broadcast_Time") or fp.get("first_news_date") or ""),
-                "sig_dates": (
-                    f"1st Vol: {fp.get('first_volume_signal_date') or 'N/A'} | "
-                    f"1st Deliv: {fp.get('first_delivery_signal_date') or 'N/A'} | "
-                    f"Earliest: {fp.get('earliest_signal_date') or 'N/A'} "
-                    f"({fp.get('sessions_observed') or 0} sess)"
-                ),
-                "tve_trends": tve_trends,
-                "dma": dma_str,
-                "cpr": cpr_str,
-                "zones": tve_zones,
-                "liq": tve_liq,
+                "sig_dates": f"1st Vol: {fp.get('first_volume_signal_date') or 'N/A'} | 1st Deliv: {fp.get('first_delivery_signal_date') or 'N/A'} | Earliest: {fp.get('earliest_signal_date') or 'N/A'}",
+                "tve_trends": f"M:{tve.monthly_trend} · W:{tve.weekly_trend} · D:{tve.daily_trend}" if tve else "Unavailable",
+                "dma": f"20D: {tve.dma_20 or 'N/A'} | 50D: {tve.dma_50 or 'N/A'} | 200D: {tve.dma_200 or 'N/A'}" if tve else "N/A",
+                "cpr": f"Pivot {tve.cpr_pivot} | BC {tve.cpr_bc} – TC {tve.cpr_tc}" if tve and tve.cpr_pivot else "N/A",
+                "zones": ", ".join(tve.value_zones_nearby) if (tve and tve.value_zones_nearby) else "No nearby 20/50 DMA or CPR zone",
+                "liq": f"{tve.liquidity_status} (20D Avg ₹{tve.avg_turnover_20d_cr:.1f} Cr)" if tve else "Verify turnover",
                 "tve_qty": tve_qty,
-                "support": "; ".join([_clean_cell(x, 110) for x in supp[:3]]) or _clean_cell(row.get("Reason"), 140),
-                "contra": "; ".join([_clean_cell(x, 110) for x in contr[:3]]) or "No structural contradiction flagged",
-                "inval": _clean_cell(fp.get("invalidation_condition") or "Review stop-loss & regime gate", 120),
-                "next_chk": _clean_cell(_what_to_see_next(af_desc, fp, row.to_dict()), 130),
+                "support": "; ".join([_clean_cell(x, 110) for x in supp[:3]]) or "None recorded",
+                "contra": "; ".join([_clean_cell(x, 110) for x in contr[:3]]) or "No major contradiction flagged",
+                "inval": inval_txt,
+                "next_chk": next_chk,
                 "src_url": _safe_url(row.get("Source_URL")),
                 "gochart": gocharting_url(sym),
                 "screener": screener_url(sym),
                 "nse": nse_quote_url(sym),
+                "history_5d": _load_5session_history(sym, deliv_p, str(fp.get("delivery_date") or deliv_date_cov)),
             })
 
-    # Include top unusual footprints not already in decisions_df
+    # Include notable unusual footprints not already in decisions_df
     for fp in footprints:
         sym = str(fp.get("symbol") or "").upper()
         if not sym or sym in seen_syms:
@@ -446,735 +456,573 @@ def build_ibi_briefing_html(
         if vol_r < 1.5 and "ACCUM" not in cls_u and "DISTRIB" not in cls_u:
             continue
         seen_syms.add(sym)
-        tve_fp = tve_by_sym.get(sym)
-        af_desc = _map_af_label(getattr(tve_fp, "tve_classification", "") if tve_fp else "", cls_u)
-        af_code = "DIST" if "DIST" in af_desc.upper() else (af_desc.split()[0].upper() if af_desc else "E")
         ret1 = _safe_float(fp.get("ret_1d_pct"))
         ret5 = _safe_float(fp.get("ret_5d_pct"))
         rs_n = _safe_float(fp.get("rs_nifty_5d"))
         rs_s = _safe_float(fp.get("rs_sector_5d"))
-        fp_sector = str(fp.get("sector_name") or "UNMAPPED / NSE CASH")
-        fp_indices = list(fp.get("index_memberships") or idx_memberships_cfg.get(sym) or [])
-        fp_stage = (
-            "DISTRIBUTION_CHURN"
-            if "DISTRIB" in cls_u
-            else (
-                "EARLY_DISCOVERY"
-                if "EARLY" in cls_u
-                else (
-                    "DEVELOPING_ACCUMULATION"
-                    if "ABSORPTION" in cls_u
-                    else (
-                        "LATE_MOMENTUM"
-                        if ("LATE" in cls_u or "FADING" in cls_u)
-                        else ("CONFIRMED_MOMENTUM" if "CONFIRMED" in cls_u else "CATALYST_EMERGING")
-                    )
-                )
-            )
-        )
+        cap_t = str(fp.get("cap_tier") or "UNVERIFIED")
+        fp_stage = "DISTRIBUTION_CHURN" if "DISTRIB" in cls_u else ("EARLY_DISCOVERY" if "EARLY" in cls_u else ("DEVELOPING_ACCUMULATION" if "ABSORPTION" in cls_u else ("LATE_MOMENTUM" if "LATE" in cls_u else ("CONFIRMED_MOMENTUM" if "CONFIRMED" in cls_u else "CATALYST_EMERGING"))))
+        supp = fp.get("supporting_evidence") or []
+        contr = fp.get("contradicting_evidence") or []
+        dec_fp = "AVOID" if "DISTRIB" in cls_u else "WATCH"
+        if dec_fp == "AVOID":
+            avoid_cnt += 1
+        else:
+            watch_cnt += 1
         records.append({
             "rank": len(records) + 1,
             "sym": sym,
-            "cap": str(fp.get("cap_tier") or "UNVERIFIED"),
-            "cap_verified": bool(fp.get("cap_verified", fp.get("cap_tier") in ("LARGE", "MID", "SMALL", "MICRO"))),
-            "sector": fp_sector,
-            "indices": ", ".join(fp_indices) if fp_indices else "None mapped",
+            "cap": cap_t,
+            "cap_plain": CAP_PLAIN.get(cap_t, cap_t),
+            "cap_verified": bool(fp.get("cap_verified", cap_t in ("LARGE", "MID", "SMALL", "MICRO"))),
+            "sector": str(fp.get("sector_name") or "UNMAPPED / NSE CASH"),
+            "indices": ", ".join(fp.get("index_memberships") or idx_memberships_cfg.get(sym) or []) or "None mapped",
             "prov": "R3_FOOTPRINT_ONLY",
-            "mat": "MEDIUM" if vol_r >= 2.0 else "LOW",
-            "is_proc": False,
+            "prov_plain": PROVENANCE_PLAIN["R3_FOOTPRINT_ONLY"],
             "stage": fp_stage,
-            "exec_stance": "DO_NOT_CHASE" if "DISTRIB" in cls_u else "INVESTIGATE_EARLY",
-            "pv_hyp": str(fp.get("price_volume_hypothesis") or ""),
-            "claim": "[R3_FOOTPRINT_ONLY] Participation footprint observed without text claim",
+            "stage_plain": STAGE_PLAIN.get(fp_stage, fp_stage),
+            "is_proc": False,
+            "exec_stance": "DO_NOT_CHASE" if dec_fp == "AVOID" else "INVESTIGATE_EARLY",
+            "dec": dec_fp,
+            "claim": "Participation footprint detected without text announcement",
+            "why_watching": f"Volume {_format_vol_plain(vol_r)} without confirmed filing yet.",
+            "pos_one": _clean_cell(supp[0], 105) if supp else "Elevated market participation",
+            "con_one": _clean_cell(contr[0], 105) if contr else "No confirmed company filing yet",
             "ret1": ret1,
-            "ret1_s": _fmt_pct(ret1) if ret1 is not None else "N/A",
-            "ret5_s": _fmt_pct(ret5) if ret5 is not None else "N/A",
-            "vol": vol_r,
+            "ret1_s": _fmt_pct(ret1) if ret1 is not None else "Data unavailable",
+            "ret5_s": _fmt_pct(ret5) if ret5 is not None else "Data unavailable",
             "vol_s": f"{vol_r:.2f}x",
+            "vol_plain": _format_vol_plain(vol_r),
             "deliv": deliv_p,
-            "deliv_s": f"{deliv_p:.1f}%" if deliv_p is not None else "N/A",
-            "rs_n_s": f"{rs_n:+.2f} pp" if rs_n is not None else "N/A",
-            "rs_s_s": f"{rs_s:+.2f} pp" if rs_s is not None else "N/A",
-            "af": af_code,
-            "af_desc": af_desc,
-            "ibi_cls": str(fp.get("classification") or "WATCH"),
-            "dec": "AVOID" if "DISTRIB" in cls_u else "WATCH",
-            "entry": "N/A",
-            "max_entry": "N/A",
-            "sl": "N/A",
-            "tgt": "N/A",
-            "rr": "N/A",
-            "catalyst": "Volume/Delivery footprint without confirmed news filing yet",
-            "cat_type": "Participation Detector",
-            "src_type": "NSE Bhavcopy / OHLCV",
-            "verif": "UNVERIFIED (FOOTPRINT ONLY)",
+            "deliv_s": f"{deliv_p:.1f}%" if deliv_p is not None else "Data unavailable",
+            "rs_n_s": f"{rs_n:+.2f} pp" if rs_n is not None else "Data unavailable",
+            "rs_s_s": f"{rs_s:+.2f} pp" if rs_s is not None else "Data unavailable",
+            "entry": "N/A", "max_entry": "N/A", "sl": "N/A", "tgt": "N/A", "rr": "N/A",
             "reaction": str(fp.get("absorption_hypothesis") or "INVESTIGATE"),
-            "btime": str(fp.get("latest_date") or trade_date),
-            "sig_dates": (
-                f"1st Vol: {fp.get('first_volume_signal_date') or 'N/A'} | "
-                f"1st Deliv: {fp.get('first_delivery_signal_date') or 'N/A'} | "
-                f"Earliest: {fp.get('earliest_signal_date') or 'N/A'}"
-            ),
-            "tve_trends": "Run full scan / Quick Research Card for 1Y M/W/D trend",
+            "sig_dates": f"1st Vol: {fp.get('first_volume_signal_date') or 'N/A'} | Earliest: {fp.get('earliest_signal_date') or 'N/A'}",
+            "tve_trends": "Check Daily/Weekly structure",
             "dma": f"200D dist: {_fmt_pct(fp.get('dist_200dma_pct'))}",
             "cpr": "Inspect GoCharting Floor Pivots",
-            "zones": f"20D Supp: {fp.get('support_20d') or 'N/A'} | 20D Res: {fp.get('resistance_20d') or 'N/A'}",
-            "liq": f"1D Turn ₹{(_safe_float(fp.get('turnover_1d_cr'), 0.0) or 0.0):.1f} Cr | 20D Avg ₹{(_safe_float(fp.get('avg_turnover_20d_cr'), 0.0) or 0.0):.1f} Cr",
-            "tve_qty": "Pending Setup",
-            "support": "; ".join([_clean_cell(x, 110) for x in (fp.get("supporting_evidence") or [])[:3]]) or "Elevated participation",
-            "contra": "; ".join([_clean_cell(x, 110) for x in (fp.get("contradicting_evidence") or [])[:3]]) or "No catalyst filing yet",
-            "inval": _clean_cell(fp.get("invalidation_condition") or "Loss of 20D support / follow-through failure", 120),
-            "next_chk": "Check NSE corporate filings & next-session delivery/VWAP follow-through",
+            "zones": f"20D Supp: {fp.get('support_20d') or 'N/A'} | Res: {fp.get('resistance_20d') or 'N/A'}",
+            "liq": f"20D Avg ₹{(_safe_float(fp.get('avg_turnover_20d_cr'), 0.0) or 0.0):.1f} Cr",
+            "tve_qty": "Pending setup",
+            "support": "; ".join([_clean_cell(x, 110) for x in supp[:3]]) or "Elevated volume",
+            "contra": "; ".join([_clean_cell(x, 110) for x in contr[:3]]) or "No catalyst filing yet",
+            "inval": _clean_cell(fp.get("invalidation_condition") or "Loss of 20D support", 120),
+            "next_chk": "Verify filings & next-session follow-through",
             "src_url": "",
             "gochart": gocharting_url(sym),
             "screener": screener_url(sym),
             "nse": nse_quote_url(sym),
+            "history_5d": _load_5session_history(sym, deliv_p, str(fp.get("delivery_date") or deliv_date_cov)),
         })
 
-    # Top 5 Stage-Bucketed Spotlight (NO backfilling of empty buckets with late movers or procedural notices)
-    spotlight_slots = [
-        ("EARLY_DISCOVERY", "Slot 1 · Early Accumulation"),
-        ("DEVELOPING_ACCUMULATION", "Slot 2 · Developing Absorption"),
-        ("CATALYST_EMERGING", "Slot 3 · Catalyst Emerging"),
-        ("CONFIRMED_MOMENTUM", "Slot 4 · Confirmed Momentum"),
-        ("EXECUTION_READY", "Slot 5 · Top Eligible / High-Conviction"),
+    # Discovery Categories (EMPTY categories MUST remain empty — never backfilled!)
+    radar_buckets = [
+        ("EARLY_DISCOVERY", "Early buying activity", "Stocks showing emerging unusual participation"),
+        ("DEVELOPING_ACCUMULATION", "Possible accumulation developing", "Stocks showing potential demand absorption near support"),
+        ("CATALYST_EMERGING", "Emerging company catalyst", "Companies with developing filings or sector/global leads"),
+        ("CONFIRMED_MOMENTUM", "Confirmed momentum", "Stocks with stronger confirmed price & volume follow-through"),
+        ("EXECUTION_READY", "High-conviction / eligible", "Stocks satisfying existing BUY / execution eligibility checks"),
     ]
-    used_spot_syms: set[str] = set()
-    spotlight_entries: List[tuple[str, str, Optional[Dict[str, Any]]]] = []
-    for slot_key, slot_title in spotlight_slots:
-        pick: Optional[Dict[str, Any]] = None
-        if slot_key == "EXECUTION_READY":
-            elig = [
-                r for r in records
-                if r["sym"] not in used_spot_syms
-                and r["dec"] != "AVOID"
-                and not r["is_proc"]
-                and r["stage"] not in ("LATE_MOMENTUM", "DISTRIBUTION_CHURN", "PROCEDURAL_FILING")
-            ]
-            buy_first = [r for r in elig if r["dec"] in ("BUY", "ELIGIBLE")]
-            pick = (buy_first[0] if buy_first else (elig[0] if elig else None))
+    bucket_html_cards = ""
+    stage_counts: Dict[str, int] = {}
+    for bkey, btitle, bdesc in radar_buckets:
+        if bkey == "EXECUTION_READY":
+            matches = [r for r in records if r["dec"] in ("BUY", "ELIGIBLE") and not r["is_proc"]]
         else:
-            matches = [
-                r for r in records
-                if r["sym"] not in used_spot_syms
-                and r["dec"] != "AVOID"
-                and not r["is_proc"]
-                and r["stage"] == slot_key
-            ]
-            pick = matches[0] if matches else None
-        if pick is not None:
-            used_spot_syms.add(pick["sym"])
-        spotlight_entries.append((slot_key, slot_title, pick))
-
-    avoid_records = [r for r in records if r["dec"] == "AVOID" or r["af"] == "DIST"][:8]
-
-    # Benchmarks HTML
-    benchmarks = macro.get("benchmarks") or []
-    bench_html_rows = ""
-    for b in benchmarks:
-        c1 = _safe_float(b.get("change_1d_pct"))
-        c5 = _safe_float(b.get("ret_5d_pct"))
-        c10 = _safe_float(b.get("ret_10d_pct"))
-        bench_html_rows += (
-            f"<tr><td><b>{_esc(b.get('name'))}</b></td>"
-            f"<td>{_esc(_fmt_num(b.get('close')))}</td>"
-            f'<td class="{"pos" if (c1 or 0) >= 0 else "neg"}">{_esc(_fmt_pct(c1) if c1 is not None else "N/A")}</td>'
-            f'<td class="{"pos" if (c5 or 0) >= 0 else "neg"}">{_esc(_fmt_pct(c5) if c5 is not None else "N/A")}</td>'
-            f'<td class="{"pos" if (c10 or 0) >= 0 else "neg"}">{_esc(_fmt_pct(c10) if c10 is not None else "N/A")}</td></tr>'
+            matches = [r for r in records if r["stage"] == bkey and r["dec"] != "AVOID" and not r["is_proc"]]
+        stage_counts[bkey] = len(matches)
+        if matches:
+            pills_html = " ".join(
+                f'<button type="button" class="chip" onclick="openStockModal(\'{_esc(m["sym"])}\')"><b>{_esc(m["sym"])}</b> · {_esc(m["dec"])}</button>'
+                for m in matches[:10]
+            )
+            extra = f' <span class="muted" style="font-size:11px;">+{len(matches) - 10} more below</span>' if len(matches) > 10 else ""
+            body_html = f'<div class="chips" style="margin-top:8px;">{pills_html}{extra}</div>'
+        else:
+            body_html = (
+                f'<div class="empty-slot"><span class="pill p-gy">EMPTY SLOT</span> '
+                f'No qualifying stocks found today in <b>{_esc(bkey)}</b>. Keeping this category empty rather than forcing an opportunity.</div>'
+            )
+        bucket_html_cards += (
+            f'<div class="bucket-card">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;">'
+            f'  <span style="font-weight:700;font-size:14px;">{_esc(btitle)}</span>'
+            f'  <span class="pill p-b">{len(matches)}</span>'
+            f'</div>'
+            f'<div class="muted" style="font-size:11.5px;">{_esc(bdesc)}</div>'
+            f'{body_html}'
+            f'</div>'
         )
 
-    # Sector Heatmap Tiles
+    # Top 5 Overview Priority Candidates (max 5 non-late, non-procedural, non-avoid)
+    priority_cands = [
+        r for r in records
+        if r["dec"] != "AVOID" and not r["is_proc"] and r["stage"] not in ("LATE_MOMENTUM", "DISTRIBUTION_CHURN", "PROCEDURAL_FILING")
+    ][:5]
+    top5_overview_html = ""
+    for r in priority_cands:
+        dcls = "p-g" if r["dec"] in ("BUY", "ELIGIBLE") else ("p-b" if r["dec"] == "WATCH" else "p-a")
+        top5_overview_html += (
+            f'<div class="scard">'
+            f'  <div class="scard-head"><div><div class="ssym">{_esc(r["sym"])}</div><div class="smeta">{_esc(r["cap_plain"])} · {_esc(r["sector"])}</div></div>'
+            f'  <span class="pill {dcls}">{_esc(r["dec"])}</span></div>'
+            f'  <div class="sqa">'
+            f'    <div><b class="pos">Positive:</b> {_esc(r["pos_one"])}</div>'
+            f'    <div><b class="neg">Concern:</b> {_esc(r["con_one"])}</div>'
+            f'    <div><b>Next:</b> {_esc(r["next_chk"])}</div>'
+            f'  </div>'
+            f'  <div class="scard-foot"><a href="{_esc(r["gochart"])}" target="_blank" rel="noopener">GoChart</a>'
+            f'  <button type="button" class="btn-expand" onclick="openStockModal(\'{_esc(r["sym"])}\')">Inspect ↗</button></div>'
+            f'</div>'
+        )
+    if not top5_overview_html:
+        top5_overview_html = '<div class="empty-slot">No non-late, non-avoid priority candidates qualified today.</div>'
+
+    # Sector Leading / Weakest & Market Summary
     sectors = macro.get("sector_performance") or []
-    sec_tiles_html = ""
-    for s in sectors:
-        c1 = _safe_float(s.get("change_1d_pct"))
-        c5 = _safe_float(s.get("ret_5d_pct"))
-        cls = _sector_heat_class(c1)
-        sec_tiles_html += (
-            f'<div class="sec-tile {cls}">'
-            f'<div class="sec-name">{_esc(str(s.get("name", "")).replace("NIFTY ", ""))}</div>'
-            f'<div class="sec-1d">1D {_esc(_fmt_pct(c1) if c1 is not None else "N/A")}</div>'
-            f'<div class="sec-5d">5D {_esc(_fmt_pct(c5) if c5 is not None else "N/A")}</div>'
-            f"</div>"
-        )
-    if not sec_tiles_html:
-        sec_tiles_html = '<div class="muted" style="font-size:12px;">Sector index series unavailable.</div>'
+    sorted_sec = sorted([s for s in sectors if _safe_float(s.get("change_1d_pct")) is not None], key=lambda x: float(x["change_1d_pct"]), reverse=True)
+    lead_sec_txt = ", ".join(f"{str(s['name']).replace('NIFTY ', '')} ({_fmt_pct(s['change_1d_pct'])})" for s in sorted_sec[:3]) or "Data unavailable"
+    weak_sec_txt = ", ".join(f"{str(s['name']).replace('NIFTY ', '')} ({_fmt_pct(s['change_1d_pct'])})" for s in sorted_sec[-3:]) or "Data unavailable"
+    sec_tiles_html = "".join(
+        f'<div class="sec-tile {"sec-up" if (_safe_float(s.get("change_1d_pct"), 0.0) or 0.0) > 0.1 else ("sec-dn" if (_safe_float(s.get("change_1d_pct"), 0.0) or 0.0) < -0.1 else "")}">'
+        f'<div style="font-weight:700;font-size:11px;">{_esc(str(s.get("name", "")).replace("NIFTY ", ""))}</div>'
+        f'<div style="font-size:13px;font-weight:800;">{_esc(_fmt_pct(_safe_float(s.get("change_1d_pct"))) if _safe_float(s.get("change_1d_pct")) is not None else "N/A")}</div>'
+        f'<div class="muted" style="font-size:10.5px;">5D {_esc(_fmt_pct(_safe_float(s.get("ret_5d_pct"))) if _safe_float(s.get("ret_5d_pct")) is not None else "N/A")}</div>'
+        f'</div>'
+        for s in sectors
+    ) or '<div class="muted">Sector benchmark series unavailable.</div>'
 
-    # Reconciled Bulk & Block Deals
-    deals_rows: List[List[str]] = []
-    for dl in (flows.get("deal_analysis") or [])[:25]:
-        deals_rows.append([
-            str(dl.get("symbol") or "").upper(),
-            f"{dl.get('deal_type') or 'DEAL'} · {dl.get('client_name') or 'Unknown'}",
-            str(dl.get("classification") or "UNRECONCILED"),
-            f"{dl.get('disclosed_activity') or ''} — {dl.get('interpretation') or ''}",
-            _safe_url(dl.get("source_url")),
-            gocharting_url(str(dl.get("symbol") or "")),
-        ])
+    mkt_title, mkt_sub = _plain_market_condition(regime_label, gate_status)
+    mkt_interp = _build_market_interpretation(regime_label, sec_adv, sec_dec, fii_net, dii_net, nifty_200, str(macro.get("gate_reason") or ""))
 
-    # Global Event Intelligence & Economic Transmission Cases
+    # Global Intelligence Cases -> plain "What happened / Why should I care / What next?"
     gi = flows.get("global_intelligence") or {}
     gi_cases = list(gi.get("discovery_cases") or [])
     gi_radar = list(gi.get("radar_alerts") or [])
-    gi_cases_rows_html = ""
-    for c in gi_cases[:15]:
-        w1 = ", ".join(x.get("symbol", "") for x in (c.get("first_order_winners") or [])[:5]) or "None"
-        w2 = ", ".join(x.get("symbol", "") for x in (c.get("second_order_winners") or [])[:5]) or "None"
-        neg = ", ".join(x.get("symbol", "") for x in (c.get("negative_exposures") or [])[:5]) or "None"
-        supp_txt = "; ".join(str(s) for s in (c.get("supporting_evidence") or [])[:2])
-        gi_cases_rows_html += (
-            f"<tr>"
-            f"<td><b>{_esc(c.get('case_id'))}</b><div class=\"muted\" style=\"font-size:10.5px;\">{_esc(c.get('data_as_of'))}</div></td>"
-            f"<td><b>{_esc(_clean_cell(c.get('title'), 95))}</b><div class=\"muted\" style=\"font-size:10.5px;\">{_esc(supp_txt[:140])}</div></td>"
-            f"<td><span class=\"pill p-b\">{_esc(c.get('outcome_label'))}</span></td>"
-            f"<td><span class=\"pos\">1st+</span> {_esc(w1)}<br/><span class=\"neu\">2nd+</span> {_esc(w2)}</td>"
-            f"<td class=\"neg\">{_esc(neg)}</td>"
-            f"</tr>"
-        )
-    gi_radar_badges = " ".join(
-        f'<span class="pill p-a">{_esc(r.get("theme"))} ({_esc(r.get("event_count"))})</span>'
-        for r in gi_radar[:6]
-    )
-
-    # Top 5 Stage-Bucketed Spotlight Cards HTML (explicit empty slots instead of backfilling late movers)
-    top5_cards_html = ""
-    for idx, (slot_key, slot_title, r) in enumerate(spotlight_entries, 1):
-        if r is None:
-            top5_cards_html += f"""
-            <div class="pcard" style="border-top-color:#94a3b8;background:#f8fafc;cursor:default;">
-              <div class="pcard-top">
-                <span style="font-size:11px;font-weight:700;color:#475569;">{_esc(slot_title)}</span>
-                <span class="pill p-gy">EMPTY SLOT</span>
-              </div>
-              <div class="muted" style="font-size:11.5px;margin-top:6px;">No qualifying non-late candidate in <b>{_esc(slot_key)}</b> today. Slot preserved unfilled (no backfilling).</div>
-            </div>
-            """
-            continue
-        dec_cls = "p-g" if r["dec"] in ("BUY", "ELIGIBLE") else ("p-b" if r["dec"] == "WATCH" else ("p-r" if r["dec"] == "AVOID" else "p-a"))
-        ver_tag = "verified" if r["cap_verified"] else "unverified"
-        top5_cards_html += f"""
-        <div class="pcard" onclick="focusStock('{_esc(r['sym'])}')">
-          <div style="font-size:10.5px;font-weight:700;color:#1e40af;">{_esc(slot_title)} · <span class="pill p-gy">{_esc(r['prov'])}</span></div>
-          <div class="pcard-top">
-            <div>
-              <span class="psym">{_esc(r['sym'])}</span>
-              <span class="pcap">{_esc(r['cap'])} ({_esc(ver_tag)})</span>
-            </div>
-            <span class="pill {dec_cls}">{_esc(r['dec'])}</span>
+    events_g_payload: List[Dict[str, str]] = []
+    global_cards_html = ""
+    for idx, c in enumerate(gi_cases[:15]):
+        w1 = ", ".join(x.get("symbol", "") for x in (c.get("first_order_winners") or [])) or "None identified"
+        w2 = ", ".join(x.get("symbol", "") for x in (c.get("second_order_winners") or [])) or "None identified"
+        neg = ", ".join(x.get("symbol", "") for x in (c.get("negative_exposures") or [])) or "None identified"
+        supp_l = [str(s) for s in (c.get("supporting_evidence") or [])]
+        contr_l = [str(s) for s in (c.get("contradicting_evidence") or [])]
+        q_l = [str(s) for s in (c.get("outstanding_questions") or [])]
+        impact_dir = "Mixed" if (w1 != "None identified" and neg != "None identified") else ("Potentially Positive" if w1 != "None identified" else ("Potentially Negative" if neg != "None identified" else "Unclear"))
+        why_care = supp_l[1] if len(supp_l) > 1 else (supp_l[0] if supp_l else "Check transmission to Indian companies.")
+        watch_nxt = q_l[0] if q_l else "Await official company announcements or margin confirmation."
+        events_g_payload.append({
+            "case_id": str(c.get("case_id") or ""),
+            "title": str(c.get("title") or ""),
+            "outcome_label": str(c.get("outcome_label") or ""),
+            "data_as_of": str(c.get("data_as_of") or trade_date),
+            "why_care": why_care,
+            "w1": w1,
+            "w2": w2,
+            "neg": neg,
+            "risks": "; ".join(contr_l[:2]) or "Policy execution & commodity volatility",
+            "watch_next": "; ".join(q_l[:3]) or watch_nxt,
+        })
+        global_cards_html += f"""
+        <div class="scard">
+          <div class="scard-head">
+            <div><span class="pill p-b">{_esc(c.get('case_id'))}</span> <span class="pill p-gy">{_esc(impact_dir)}</span></div>
+            <span class="muted" style="font-size:11px;">{_esc(c.get('data_as_of') or trade_date)}</span>
           </div>
-          <div class="pmetrics">
-            <span>1D: <b class="{"pos" if (r['ret1'] or 0) >= 0 else "neg"}">{_esc(r['ret1_s'])}</b></span>
-            <span>Vol: <b>{_esc(r['vol_s'])}</b></span>
-            <span>Deliv: <b>{_esc(r['deliv_s'])}</b></span>
+          <div style="font-weight:700;font-size:14px;">What happened? {_esc(_clean_cell(c.get('title'), 110))}</div>
+          <div class="sqa">
+            <div><b>Why should I care?</b> {_esc(_clean_cell(why_care, 145))}</div>
+            <div><b class="pos">Direct (+):</b> {_esc(w1)} · <b>Indirect (+):</b> {_esc(w2)}</div>
+            <div><b class="neg">Potential risk (-):</b> {_esc(neg)}</div>
+            <div><b>What should we watch next?</b> {_esc(_clean_cell(watch_nxt, 110))}</div>
           </div>
-          <div class="pnote"><b class="pos">Support:</b> {_esc(_clean_cell(r['support'], 75))}</div>
-          <div class="pnote"><b class="neg">Counter:</b> {_esc(_clean_cell(r['contra'], 75))}</div>
-          <div class="pnote"><b>Next:</b> {_esc(_clean_cell(r['next_chk'], 70))}</div>
-          <div class="pnote"><b>Invalidation:</b> {_esc(_clean_cell(r['inval'], 65))}</div>
-          <div class="plinks" onclick="event.stopPropagation();">
-            <a href="{_esc(r['gochart'])}" target="_blank" rel="noopener">GoChart</a>
-            <a href="{_esc(r['screener'])}" target="_blank" rel="noopener">Screener</a>
-            <a href="{_esc(r['nse'])}" target="_blank" rel="noopener">NSE</a>
+          <div class="scard-foot">
+            <span class="pill p-a">{_esc(c.get('outcome_label'))}</span>
+            <button type="button" class="btn-expand" onclick="openEventModal({idx})">Event Investigation ↗</button>
           </div>
         </div>
         """
 
-    avoid_items_html = ""
-    for r in avoid_records[:6]:
-        avoid_items_html += (
-            f'<div class="avoid-row" onclick="focusStock(\'{_esc(r["sym"])}\')">'
-            f'<b>{_esc(r["sym"])}</b> <span class="pill p-r">{_esc(r["dec"])}</span> '
-            f'<span class="muted">{_esc(_clean_cell(r["contra"], 90))}</span>'
-            f"</div>"
+    # Top developments summary for Overview (mix global cases + top verified filings)
+    overview_dev_html = ""
+    for idx, ev_p in enumerate(events_g_payload[:3]):
+        overview_dev_html += (
+            f'<div style="padding:8px 0;border-bottom:1px solid var(--line);">'
+            f'<b>{_esc(_clean_cell(ev_p["title"], 95))}</b> <span class="pill p-b">{_esc(ev_p["case_id"])}</span>'
+            f'<div class="muted" style="font-size:12px;">{_esc(_clean_cell(ev_p["why_care"], 130))} '
+            f'<a href="#sec-intel" onclick="showSection(\'sec-intel\');openEventModal({idx});return false;">Open investigation ↗</a></div>'
+            f'</div>'
         )
-    if not avoid_items_html:
-        avoid_items_html = '<div class="muted" style="font-size:12px;">No AVOID / Distribution warnings triggered in current snapshot.</div>'
+    for cr in corp_intel_rows[:max(0, 5 - len(events_g_payload[:3]))]:
+        overview_dev_html += (
+            f'<div style="padding:8px 0;border-bottom:1px solid var(--line);">'
+            f'<b>{_esc(cr["sym"])}:</b> {_esc(_clean_cell(cr["headline"], 95))} <span class="pill {cr["label_cls"]}">{_esc(cr["simple_label"])}</span>'
+            f'<div class="muted" style="font-size:12px;"><a href="#sec-radar" onclick="openStockModal(\'{_esc(cr["sym"])}\');return false;">Inspect company ↗</a></div>'
+            f'</div>'
+        )
+    if not overview_dev_html:
+        overview_dev_html = '<div class="muted">No major new developments recorded in current snapshot.</div>'
 
-    max_risk_inr = capital_inr * (risk_pct / 100.0)
-    session_focus = get_current_session_window_guidance()
-    regime_pill_cls = "p-g" if "RISK-ON" in regime_label.upper() else ("p-r" if "RISK-OFF" in regime_label.upper() or "SHOCK" in regime_label.upper() else "p-a")
+    # Indian Company Intelligence table
+    corp_rows_html = "".join(
+        f'<tr><td><b>{_esc(r["sym"])}</b><div class="muted" style="font-size:11px;">{_esc(r["cap"])}</div></td>'
+        f'<td>{_esc(r["headline"])}</td>'
+        f'<td><span class="pill {r["label_cls"]}">{_esc(r["simple_label"])}</span></td>'
+        f'<td class="muted">{_esc(r["date"])}</td>'
+        f'<td><a href="{_esc(r["gochart"])}" target="_blank" rel="noopener">GoChart</a>'
+        f'{(" · <a href=\x22" + _esc(r["url"]) + "\x22 target=\x22_blank\x22 rel=\x22noopener\x22>Filing</a>") if r["url"] else ""}</td></tr>'
+        for r in corp_intel_rows
+    ) or '<tr><td colspan="5" class="muted">No company announcements in current snapshot.</td></tr>'
 
-    fii_dii_bars = _build_fii_dii_svg(fii_net, dii_net, comb_net)
-    deriv_bars = _build_deriv_svg(deriv)
+    # Raw Derivatives Participant OI table (inside collapsible details)
+    idx_fut = deriv.get("index_futures") or {}
+    stk_fut = deriv.get("stock_futures") or {}
+    deriv_rows_html = "".join(
+        f'<tr><td><b>{_esc(p)}</b></td>'
+        f'<td class="{"pos" if (_safe_float((idx_fut.get(p) or {}).get("net"), 0) or 0) >= 0 else "neg"}">{_esc(_fmt_int_signed((idx_fut.get(p) or {}).get("net")))}</td>'
+        f'<td class="{"pos" if (_safe_float((stk_fut.get(p) or {}).get("net"), 0) or 0) >= 0 else "neg"}">{_esc(_fmt_int_signed((stk_fut.get(p) or {}).get("net")))}</td></tr>'
+        for p in ("FII", "DII", "Proprietary", "Clients")
+        if idx_fut.get(p) or stk_fut.get(p)
+    ) or '<tr><td colspan="3" class="muted">Derivatives participant OI unavailable.</td></tr>'
 
-    ledger_json = _json_for_script(records)
-    s1_high_json = _json_for_script(s1_high_rows)
-    s1_churn_json = _json_for_script(s1_churn_rows)
-    deals_json = _json_for_script(deals_rows)
+    # Multi-session Institutional Footprint History for top 4 active stocks
+    hist_blocks_html = ""
+    for r in records[:4]:
+        if not r.get("history_5d"):
+            continue
+        tr_rows = "".join(
+            f'<tr><td>{_esc(h["date"])}</td><td class="{"pos" if h["chg"].startswith("+") else ("neg" if h["chg"].startswith("-") else "")}">{_esc(h["chg"])}</td>'
+            f'<td>{_esc(h["vol_x"])}</td><td>{_esc(h["deliv"])}</td><td>{_esc(h["note"])}</td></tr>'
+            for h in r["history_5d"]
+        )
+        hist_blocks_html += (
+            f'<div style="margin-bottom:12px;">'
+            f'<div style="font-weight:700;margin-bottom:4px;">{_esc(r["sym"])} <span class="muted" style="font-weight:500;">({ _esc(r["cap_plain"]) } · {_esc(r["dec"])})</span></div>'
+            f'<div class="tscroll"><table><thead><tr><th>Date</th><th>Price Move</th><th>Rel Volume</th><th>Delivery</th><th>Interpretation</th></tr></thead><tbody>{tr_rows}</tbody></table></div>'
+            f'</div>'
+        )
+    if not hist_blocks_html:
+        hist_blocks_html = '<div class="muted">Multi-session cached OHLCV history unavailable in current run.</div>'
 
-    return f"""<!DOCTYPE html>
-<html lang="en">
+    # Deals rows for JS
+    deals_rows = [
+        [
+            str(dl.get("symbol") or "").upper(),
+            f"{dl.get('deal_type') or 'DEAL'} · {dl.get('client_name') or 'Unknown'}",
+            str(dl.get("classification") or "UNRECONCILED"),
+            f"{dl.get('disclosed_activity') or ''} — {dl.get('interpretation') or ''}",
+        ]
+        for dl in (flows.get("deal_analysis") or [])[:25]
+    ]
+
+    # Section 05: Learning & History
+    reassessed = list(briefing_data.get("reassessed_hypotheses") or [])
+    follow_th = list(briefing_data.get("follow_through") or [])
+    ft_persisted = sum(1 for f in follow_th if f.get("outcome_status") == "PERSISTED")
+    ft_reversed = sum(1 for f in follow_th if f.get("outcome_status") in ("REVERSED", "FALSE_POSITIVE"))
+    ft_unres = sum(1 for f in follow_th if f.get("outcome_status") not in ("PERSISTED", "REVERSED", "FALSE_POSITIVE"))
+
+    ft_rows_html = "".join(
+        f'<tr><td><b>{_esc(f.get("symbol"))}</b></td>'
+        f'<td>{_esc(f.get("first_signal_date"))}</td>'
+        f'<td>{_esc(STAGE_PLAIN.get(str(f.get("original_classification", "")).upper(), f.get("original_classification")))}</td>'
+        f'<td>{_esc(f.get("sessions_elapsed", 0))}</td>'
+        f'<td>{_esc(_fmt_pct(f.get("ret_1d_pct")) if f.get("ret_1d_pct") is not None else "N/A")}</td>'
+        f'<td>{_esc(_fmt_pct(f.get("ret_3d_pct")) if f.get("ret_3d_pct") is not None else "N/A")}</td>'
+        f'<td>{_esc(_fmt_pct(f.get("ret_5d_pct")) if f.get("ret_5d_pct") is not None else "N/A")}</td>'
+        f'<td><span class="pill {"p-g" if f.get("outcome_status") == "PERSISTED" else ("p-r" if f.get("outcome_status") in ("REVERSED", "FALSE_POSITIVE") else "p-gy")}">{_esc(f.get("outcome_status"))}</span></td>'
+        f'<td class="muted">{_esc(f.get("note"))}</td></tr>'
+        for f in follow_th[:40]
+    ) or '<tr><td colspan="9" class="muted">No prior tracked discovery snapshots evaluated yet. History builds automatically after subsequent runs.</td></tr>'
+
+    lessons: List[str] = []
+    if follow_th:
+        lessons.append(f"Tracked {len(follow_th)} prior observation(s): {ft_persisted} positive follow-through, {ft_reversed} reversed/weakened, {ft_unres} unresolved (awaiting elapsed sessions).")
+        if ft_reversed > ft_persisted and ft_reversed >= 2:
+            lessons.append("Reversed outcomes currently outnumber persisted moves — avoid chasing entries in selective/weak regimes without follow-through.")
+    else:
+        lessons.append("Insufficient multi-day outcome sample size yet — no automatic strategy rule adjustments suggested.")
+
+    # Data Integrity metadata statuses
+    ohlcv_ok = trade_date and trade_date != "Latest"
+    deliv_ok = deliv_date_cov not in ("", "Unavailable")
+    cash_ok = "Unavailable" not in cash_status
+    deriv_ok = bool(deriv)
+    gi_ok = len(gi_cases) > 0 or int(gi.get("raw_articles_count") or 0) > 0
+
+    no_buy_banner = (
+        '<div class="callout warn-box" style="margin-bottom:12px;"><b>No confirmed BUY opportunities today.</b> '
+        'The watchlist below contains stocks worth monitoring closely once price, volume, or market conditions confirm.</div>'
+        if buy_cnt == 0
+        else f'<div class="callout" style="margin-bottom:12px;"><b>{buy_cnt} confirmed BUY setup(s)</b> qualified alongside research candidates below.</div>'
+    )
+
+    body_html = f"""<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Common Sense IBI — Intelligence Briefing ({_esc(trade_date)})</title>
-<style>
-:root{{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--pos:#059669;--neg:#dc2626;--warn:#d97706;}}
-*{{box-sizing:border-box;margin:0;padding:0;}}
-body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.45;}}
-a{{color:var(--accent);text-decoration:none;}}a:hover{{text-decoration:underline;}}
-.ribbon{{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid #2563eb;}}
-.ribbon h1{{font-size:17px;font-weight:700;letter-spacing:-.2px;}}
-.ribbon-sub{{font-size:11.5px;color:#cbd5e1;margin-top:3px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}}
-.rbadge{{background:#334155;color:#f1f5f9;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;}}
-.ribbon-right{{text-align:right;font-size:11.5px;color:#cbd5e1;display:flex;flex-direction:column;align-items:flex-end;gap:4px;}}
-.btn-mini{{background:#1e40af;color:#fff;border:1px solid #3b82f6;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;font-weight:600;}}
-.btn-mini:hover{{background:#1d4ed8;}}
-.wrap{{max-width:1440px;margin:0 auto;padding:14px 16px 32px;display:flex;flex-direction:column;gap:14px;}}
-.kgrid{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}}
-@media(max-width:980px){{.kgrid{{grid-template-columns:repeat(2,minmax(0,1fr));}}}}
-@media(max-width:560px){{.kgrid{{grid-template-columns:1fr;}}}}
-.kcard{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:0 1px 2px rgba(15,23,42,.04);}}
-.klbl{{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:700;margin-bottom:4px;}}
-.kval{{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}}
-.ksub{{font-size:11.5px;color:var(--muted);}}
-.g2{{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;}}
-@media(max-width:1024px){{.g2{{grid-template-columns:1fr;}}}}
-.card{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 1px 2px rgba(15,23,42,.04);}}
-.ctitle{{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}}
-.csub{{font-size:11.5px;color:var(--muted);font-weight:500;}}
-.bar-list{{display:flex;flex-direction:column;gap:7px;margin-bottom:10px;}}
-.bar-row{{display:grid;grid-template-columns:108px 1fr 112px;gap:8px;align-items:center;font-size:12px;}}
-.bar-lbl{{font-weight:600;color:#334155;}}
-.bar-track{{background:#e2e8f0;height:9px;border-radius:999px;overflow:hidden;}}
-.bar-track.thin{{height:6px;}}
-.bar-fill{{height:100%;border-radius:999px;}}
-.bar-val{{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;}}
-.oi-wrap{{display:flex;flex-direction:column;gap:7px;margin-top:8px;}}
-.oi-row{{display:grid;grid-template-columns:82px 1fr;gap:8px;align-items:center;padding:5px 8px;background:#f8fafc;border:1px solid #eef2f7;border-radius:7px;}}
-.oi-part{{font-weight:700;font-size:12px;color:#1e293b;}}
-.oi-bars{{display:flex;flex-direction:column;gap:4px;}}
-.oi-line{{display:grid;grid-template-columns:46px 1fr 76px;gap:6px;align-items:center;font-size:11px;}}
-.oi-tag{{color:var(--muted);font-weight:600;}}
-.oi-num{{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;}}
-.note-box{{margin-top:10px;padding:8px 10px;background:#f8fafc;border-left:3px solid #94a3b8;border-radius:6px;font-size:11.5px;color:#334155;}}
-.sec-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px;margin-bottom:10px;}}
-.sec-tile{{border-radius:8px;padding:7px 9px;border:1px solid var(--line);}}
-.sec-bull2{{background:#ecfdf5;border-color:#a7f3d0;color:#065f46;}}
-.sec-bull1{{background:#f0fdf4;border-color:#bbf7d0;color:#166534;}}
-.sec-flat{{background:#f8fafc;border-color:#e2e8f0;color:#334155;}}
-.sec-bear1{{background:#fff7ed;border-color:#fed7aa;color:#9a3412;}}
-.sec-bear2{{background:#fef2f2;border-color:#fecaca;color:#991b1b;}}
-.sec-name{{font-weight:700;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}}
-.sec-1d{{font-size:12.5px;font-weight:800;margin-top:2px;}}
-.sec-5d{{font-size:10.5px;opacity:.85;}}
-.p5grid{{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;}}
-@media(max-width:1180px){{.p5grid{{grid-template-columns:repeat(3,minmax(0,1fr));}}}}
-@media(max-width:720px){{.p5grid{{grid-template-columns:1fr;}}}}
-.pcard{{border:1px solid var(--line);border-top:3px solid #2563eb;border-radius:9px;padding:10px 11px;background:#fff;cursor:pointer;transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;gap:5px;}}
-.pcard:hover{{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,23,42,.08);}}
-.pcard-top{{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;}}
-.rank-dot{{font-size:11px;font-weight:800;color:#2563eb;margin-right:3px;}}
-.psym{{font-size:14px;font-weight:800;color:var(--ink);}}
-.pcap{{font-size:10px;color:var(--muted);font-weight:700;margin-left:4px;}}
-.pmetrics{{display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:#334155;}}
-.pplan{{font-size:11px;color:#1e293b;background:#f8fafc;padding:4px 6px;border-radius:5px;}}
-.pnote{{font-size:11px;color:var(--muted);}}
-.plinks{{display:flex;gap:8px;font-size:11px;font-weight:600;margin-top:auto;padding-top:2px;}}
-.strip2{{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:12px;}}
-@media(max-width:860px){{.strip2{{grid-template-columns:1fr;}}}}
-.avoid-row{{padding:5px 7px;border-radius:6px;background:#fef2f2;border:1px solid #fecaca;margin-bottom:5px;font-size:11.5px;cursor:pointer;}}
-.tve-box{{padding:10px 12px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;font-size:12px;}}
-.pill{{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;}}
-.p-g{{background:#dcfce7;color:#166534;}}
-.p-b{{background:#dbeafe;color:#1e40af;}}
-.p-a{{background:#fef3c7;color:#92400e;}}
-.p-r{{background:#fee2e2;color:#991b1b;}}
-.p-gy{{background:#e2e8f0;color:#334155;}}
-.toolbar{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;}}
-.chips{{display:flex;flex-wrap:wrap;gap:5px;}}
-.chip{{border:1px solid #cbd5e1;background:#f8fafc;color:#334155;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:600;cursor:pointer;}}
-.chip.on{{background:#0f172a;color:#fff;border-color:#0f172a;}}
-.srch-wrap{{display:flex;align-items:center;gap:8px;}}
-#srch{{border:1px solid #cbd5e1;border-radius:7px;padding:5px 10px;font-size:12px;min-width:210px;}}
-.tscroll{{overflow-x:auto;}}
-table{{width:100%;border-collapse:collapse;font-size:12px;}}
-th{{background:#f1f5f9;color:#334155;font-weight:700;text-align:left;padding:7px 8px;border-bottom:2px solid #cbd5e1;white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.3px;}}
-td{{padding:7px 8px;border-bottom:1px solid #eef2f7;vertical-align:top;}}
-tr.mRow:hover{{background:#f8fafc;}}
-tr.hi-row{{background:#eff6ff !important;}}
-.pos{{color:var(--pos);font-weight:700;}}
-.neg{{color:var(--neg);font-weight:700;}}
-.neu{{color:#475569;}}
-.muted{{color:var(--muted);}}
-.expBtn{{border:1px solid #cbd5e1;background:#fff;border-radius:5px;width:24px;height:24px;font-weight:800;cursor:pointer;color:#0f172a;}}
-.hid{{display:none;}}
-.dgrid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;}}
-@media(max-width:860px){{.dgrid{{grid-template-columns:1fr;}}}}
-.dbox{{background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:9px 11px;font-size:11.5px;}}
-.dbox h4{{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#1e293b;margin-bottom:5px;border-bottom:1px solid #f1f5f9;padding-bottom:3px;}}
-.slinks{{font-size:10.5px;margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;}}
-details.card{{padding:10px 14px;}}
-details summary{{cursor:pointer;font-weight:700;font-size:13.5px;color:#0f172a;list-style:none;display:flex;justify-content:space-between;align-items:center;}}
-details summary::-webkit-details-marker{{display:none;}}
-details[open] summary{{margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line);}}
-.disc{{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;font-size:11.5px;color:#78350f;}}
-</style>
+<title>Common Sense IBI — Market Intelligence ({_esc(trade_date)})</title>
+<style>{HTML_CSS}</style>
 </head>
 <body>
-<header class="ribbon">
-  <div>
-    <h1>Prudhvi Reddy — Common Sense IBI Intelligence Briefing</h1>
-    <div class="ribbon-sub">
-      <span class="rbadge">Data As Of: {_esc(trade_date)}</span>
-      <span class="rbadge" style="background:{'#991b1b' if is_market_closed else '#1e40af'};">Session State: {_esc(session_state)}{' (MARKET CLOSED / CACHED)' if is_market_closed else ''}</span>
-      <span class="rbadge">Regime Gate: {_esc(gate_status)}</span>
-      <span class="rbadge">Delivery Lag: {_esc(deliv_lag_txt)}</span>
-      <span class="rbadge">Coverage: {_esc(cov_scanned)} / {_esc(cov_targeted)} ({_esc(cov_excl)} excl)</span>
+<header class="topbar">
+  <div class="topbar-in">
+    <div>
+      <div class="brand-row">
+        <span class="brand-title">COMMON SENSE IBI</span>
+        <span class="brand-sub">Market &amp; Institutional Intelligence Dashboard</span>
+      </div>
+      <div class="meta-pills">
+        <span class="mpill">Data As Of: {_esc(trade_date)}</span>
+        <span class="mpill {'closed' if is_closed else 'live'}">Session State: {_esc(session_state)}{' (MARKET CLOSED / CACHED)' if is_closed else ''}</span>
+        <span class="mpill">Generated: {_esc(report_ts or 'Latest')}</span>
+      </div>
+    </div>
+    <div class="top-ctrl">
+      <input id="topSrch" class="srch" type="search" placeholder="Search stock or event..."/>
+      <button id="themeBtn" class="btn-ui" type="button">Dark Theme</button>
+      <button id="szBtn" class="btn-ui" type="button">Size</button>
     </div>
   </div>
-  <div class="ribbon-right">
-    <div>Generated: <b>{_esc(report_ts or 'Latest')}</b></div>
-    <div>Open-World Intake + Market Reality Validation · Cap Priority: LARGE &gt; MID &gt; SMALL &gt; MICRO</div>
-    <button id="szBtn" class="btn-mini" type="button">Check HTML Size</button>
-  </div>
+  <nav class="dnav" aria-label="Primary sections">
+    <div class="dnav-in">
+      <button type="button" class="ntab on" data-sec="sec-overview"><span class="num">01</span> Overview</button>
+      <button type="button" class="ntab" data-sec="sec-radar"><span class="num">02</span> Opportunity Radar</button>
+      <button type="button" class="ntab" data-sec="sec-intel"><span class="num">03</span> Intelligence</button>
+      <button type="button" class="ntab" data-sec="sec-inst"><span class="num">04</span> Institutional Behaviour</button>
+      <button type="button" class="ntab" data-sec="sec-history"><span class="num">05</span> Learning &amp; History</button>
+    </div>
+  </nav>
 </header>
 
+<div class="int-strip">
+  <div class="int-box">
+    <span class="int-lbl">Data Integrity</span>
+    <span class="int-item"><i class="dot {'d-g' if ohlcv_ok else 'd-gy'}"></i>Market data: <b>{'Verified (' + _esc(trade_date) + ')' if ohlcv_ok else 'Unavailable'}</b></span>
+    <span class="int-item"><i class="dot {'d-g' if (deliv_ok and deliv_lag == 0) else ('d-a' if deliv_ok else 'd-gy')}"></i>Delivery: <b>{_esc(deliv_date_cov)}</b> (Lag: {_esc(deliv_lag_txt)})</span>
+    <span class="int-item"><i class="dot {'d-a' if 'Provisional' in cash_status else ('d-g' if cash_ok else 'd-gy')}"></i>FII/DII: <b>{_esc(cash_status)}</b></span>
+    <span class="int-item"><i class="dot {'d-g' if deriv_ok else 'd-gy'}"></i>Derivatives OI: <b>{'Verified' if deriv_ok else 'Unavailable'}</b></span>
+    <span class="int-item"><i class="dot {'d-g' if gi_ok else 'd-gy'}"></i>Global intel: <b>{_esc(str(gi.get('sources_count', 0)) + ' sources') if gi_ok else 'Cached / Unavailable'}</b></span>
+  </div>
+</div>
+
 <main class="wrap">
-  <!-- KPI Strip -->
-  <section class="kgrid">
-    <div class="kcard">
-      <div class="klbl">1. Market Regime &amp; Volatility</div>
-      <div class="kval">{_esc(regime_label)} <span class="pill {regime_pill_cls}">{_esc(gate_status)}</span></div>
-      <div class="ksub">India VIX: <b>{_esc(vix)}</b> · Nifty vs 200 DMA: <b>{_esc(_fmt_pct(nifty_200) if nifty_200 is not None else 'N/A')}</b> · Sectors: <b>{_esc(sec_adv)}A / {_esc(sec_dec)}D</b></div>
+  <!-- SECTION 01: OVERVIEW -->
+  <section id="sec-overview" class="sec-panel on">
+    <div class="g6">
+      <div class="mcard">
+        <div class="mlbl">Market Condition</div>
+        <div class="mval">{_esc(mkt_title)}</div>
+        <div class="msub">{_esc(mkt_sub)} · India VIX: <b>{_esc(vix)}</b></div>
+      </div>
+      <div class="mcard">
+        <div class="mlbl">Market Breadth</div>
+        <div class="mval">{sec_adv} Advancing / {sec_dec} Declining</div>
+        <div class="msub">Sectors ({_esc(trade_date)}) · Nifty vs 200D: <b>{_esc(_fmt_pct(nifty_200) if nifty_200 is not None else 'N/A')}</b></div>
+      </div>
+      <div class="mcard">
+        <div class="mlbl">FII Net Cash</div>
+        <div class="mval {'pos' if (fii_net or 0) >= 0 else 'neg'}">{_esc(_fmt_cr(fii_net, True))}</div>
+        <div class="msub">{_esc(cash_date)} · {_esc(cash_status)}</div>
+      </div>
+      <div class="mcard">
+        <div class="mlbl">DII Net Cash</div>
+        <div class="mval {'pos' if (dii_net or 0) >= 0 else 'neg'}">{_esc(_fmt_cr(dii_net, True))}</div>
+        <div class="msub">{_esc(cash_date)} · {_esc(cash_status)}</div>
+      </div>
+      <div class="mcard">
+        <div class="mlbl">Leading Sectors</div>
+        <div class="mval" style="font-size:14px;">{_esc(lead_sec_txt)}</div>
+        <div class="msub">1-day sector leadership ({_esc(trade_date)})</div>
+      </div>
+      <div class="mcard">
+        <div class="mlbl">Weakest Sectors</div>
+        <div class="mval" style="font-size:14px;">{_esc(weak_sec_txt)}</div>
+        <div class="msub">1-day sector pressure ({_esc(trade_date)})</div>
+      </div>
     </div>
-    <div class="kcard">
-      <div class="klbl">2. FII / DII Cash Flows</div>
-      <div class="kval">{_esc(_fmt_cr(comb_net, True))} <span class="pill p-gy">{_esc(cash_status)}</span></div>
-      <div class="ksub">Date: <b>{_esc(cash_date)}</b> · FII: <b>{_esc(_fmt_cr(fii_net, True))}</b> · DII: <b>{_esc(_fmt_cr(dii_net, True))}</b></div>
+
+    <div class="card">
+      <div class="ctitle"><span>Today's Market Interpretation</span><span class="csub">Evidence-based summary</span></div>
+      <div class="callout">{_esc(mkt_interp)}</div>
+      <div class="opp-strip">
+        <span class="opp-chip">Evaluated: <b>{len(records)}</b></span>
+        <span class="opp-chip">Early buying: <b>{stage_counts.get('EARLY_DISCOVERY', 0)}</b></span>
+        <span class="opp-chip">Developing accumulation: <b>{stage_counts.get('DEVELOPING_ACCUMULATION', 0)}</b></span>
+        <span class="opp-chip">Emerging catalysts: <b>{stage_counts.get('CATALYST_EMERGING', 0)}</b></span>
+        <span class="opp-chip">Confirmed momentum: <b>{stage_counts.get('CONFIRMED_MOMENTUM', 0)}</b></span>
+        <span class="opp-chip">Queue: <b>{buy_cnt} BUY · {watch_cnt} WATCH · {wait_cnt} WAIT · {avoid_cnt} AVOID</b></span>
+      </div>
     </div>
-    <div class="kcard">
-      <div class="klbl">3. FII Derivatives OI</div>
-      <div class="kval">Idx {_esc(_fmt_int_signed(fii_idx_net))} | Stk {_esc(_fmt_int_signed(fii_stk_net))}</div>
-      <div class="ksub">Source: NSE Clearing participant OI · Compare index hedging vs single-stock exposure carefully</div>
+
+    <div class="card">
+      <div class="ctitle"><span>Stocks Worth Watching (Top {len(priority_cands)} Priority)</span><button type="button" class="btn-ui" onclick="showSection('sec-radar')">Open Full Radar ↗</button></div>
+      {no_buy_banner}
+      <div class="scard-grid">{top5_overview_html}</div>
     </div>
-    <div class="kcard">
-      <div class="klbl">4. Decision Queue &amp; S1 Footprints</div>
-      <div class="kval">{len(records)} Stocks <span class="pill p-b">{watch_cnt} WATCH · {wait_cnt} WAIT · {avoid_cnt} AVOID</span></div>
-      <div class="ksub">BUY/Eligible: <b>{buy_cnt}</b> · S1 Unusual Delivery: <b>{len(s1_high_rows)}</b> · Intraday Churn (&lt;25%): <b>{len(s1_churn_rows)}</b></div>
+
+    <div class="card">
+      <div class="ctitle"><span>Today's Important Developments</span><button type="button" class="btn-ui" onclick="showSection('sec-intel')">Open Intelligence ↗</button></div>
+      {overview_dev_html}
     </div>
   </section>
 
-  <!-- Step 1 & 2 Visual Row -->
-  <section class="g2">
+  <!-- SECTION 02: OPPORTUNITY RADAR -->
+  <section id="sec-radar" class="sec-panel">
     <div class="card">
-      <div class="ctitle">
-        <span>Step 1 — Institutional Cash &amp; Participant Derivatives OI</span>
-        <span class="csub">{_esc(cash_date)} · {_esc(cash_status)}</span>
-      </div>
-      {fii_dii_bars}
-      <div style="font-size:12px;font-weight:700;color:#334155;margin:8px 0 4px;">NSE Participant Futures Net OI (Contracts)</div>
-      {deriv_bars}
-      <div class="note-box"><b>Posture Note:</b> {_esc(posture_summary or 'Participant positioning indicates exposure mix only — not direct proof of directional intent.')}</div>
+      <div class="ctitle"><span>Discovery Categories</span><span class="csub">Existing Common Sense stages — empty categories never backfilled</span></div>
+      <div class="bucket-grid">{bucket_html_cards}</div>
     </div>
 
     <div class="card">
-      <div class="ctitle">
-        <span>Step 2 — Sector Heatmap &amp; Benchmark Indices</span>
-        <span class="csub">1D / 5D Sector Transmission</span>
+      <div class="ctitle"><span>Research Stock Cards</span><span class="csub" id="radarCnt">Showing {len(records)} stocks</span></div>
+      <div class="toolbar">
+        <div class="chips">
+          <button type="button" class="chip on" data-f="ALL">All ({len(records)})</button>
+          <button type="button" class="chip" data-f="WATCH">WATCH ({watch_cnt})</button>
+          <button type="button" class="chip" data-f="WAIT">WAIT ({wait_cnt})</button>
+          <button type="button" class="chip" data-f="AVOID">AVOID ({avoid_cnt})</button>
+          <button type="button" class="chip" data-f="EARLY">Early / Developing</button>
+          <button type="button" class="chip" data-f="LARGE">Large Cap</button>
+          <button type="button" class="chip" data-f="MIDSMALL">Mid / Small / Micro</button>
+          <button type="button" class="chip" data-f="HDEL">Delivery ≥ 50%</button>
+        </div>
+        <input id="radarSrch" class="srch" type="search" placeholder="Filter by symbol, sector, catalyst..."/>
       </div>
-      <div class="sec-grid">{sec_tiles_html}</div>
+      <div id="radarCards" class="scard-grid"></div>
+    </div>
+
+    <details class="acc">
+      <summary><span>Full Technical Stock Ledger ({len(records)} Evaluated Stocks)</span><span class="csub">Expand compact institutional table &amp; trade levels</span></summary>
       <div class="tscroll">
         <table>
-          <thead><tr><th>Benchmark</th><th>Close</th><th>1D %</th><th>5D %</th><th>10D %</th></tr></thead>
-          <tbody>{bench_html_rows or '<tr><td colspan="5" class="muted">Benchmarks unavailable</td></tr>'}</tbody>
+          <thead><tr><th>#</th><th>Stock</th><th>1D / 5D</th><th>Rel Vol</th><th>Delivery</th><th>Nifty 5D</th><th>Stage &amp; Origin</th><th>Decision</th><th>Trade Levels</th><th></th></tr></thead>
+          <tbody id="fullLedgerTb"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- SECTION 03: INTELLIGENCE -->
+  <section id="sec-intel" class="sec-panel">
+    <div class="card">
+      <div class="ctitle"><span>Appendix D — Global Event Intelligence &amp; Opportunity Discovery Cases ({len(gi_cases)})</span><span class="csub">What happened · Why should I care · What should we watch next</span></div>
+      <div class="chips" style="margin-bottom:10px;">{"".join(f'<span class="pill p-a">{_esc(r.get("theme"))} ({_esc(r.get("event_count"))})</span>' for r in gi_radar[:6]) or '<span class="muted" style="font-size:12px;">No converging Global Radar alerts in current snapshot.</span>'}</div>
+      <div class="scard-grid">{global_cards_html or '<div class="empty-slot">No global transmission cases active in current snapshot.</div>'}</div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle"><span>Indian Company Intelligence ({len(corp_intel_rows)} Filings &amp; Leads)</span><span class="csub">Routine board meetings &amp; statutory notices separated cleanly</span></div>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Company</th><th>Announcement / Lead</th><th>Plain Assessment</th><th>Time</th><th>Links</th></tr></thead>
+          <tbody>{corp_rows_html}</tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- Step 3: Top 5 Spotlight + Avoid / TVE Sizing -->
-  <section class="card">
-    <div class="ctitle">
-      <span>Step 3 — Top 5 Priority Spotlight &amp; Next-Session Desk</span>
-      <span class="csub">Click any card to focus &amp; expand its investigation in the Master Ledger below</span>
+  <!-- SECTION 04: INSTITUTIONAL BEHAVIOUR -->
+  <section id="sec-inst" class="sec-panel">
+    <div class="g2">
+      <div class="card">
+        <div class="ctitle"><span>FII / FPI Cash Activity</span><span class="csub">{_esc(cash_date)} · {_esc(cash_status)}</span></div>
+        <div class="mval {'pos' if (fii_net or 0) >= 0 else 'neg'}">{_esc(_fmt_cr(fii_net, True))} Net</div>
+        <div class="muted" style="font-size:12px;margin-top:6px;">Gross Buy: <b>{_esc(_fmt_cr(fii_buy, False))}</b> · Gross Sell: <b>{_esc(_fmt_cr(fii_sell, False))}</b> · Source: {_esc(cash_source)}</div>
+      </div>
+      <div class="card">
+        <div class="ctitle"><span>DII Cash Activity</span><span class="csub">{_esc(cash_date)} · {_esc(cash_status)}</span></div>
+        <div class="mval {'pos' if (dii_net or 0) >= 0 else 'neg'}">{_esc(_fmt_cr(dii_net, True))} Net</div>
+        <div class="muted" style="font-size:12px;margin-top:6px;">Gross Buy: <b>{_esc(_fmt_cr(dii_buy, False))}</b> · Gross Sell: <b>{_esc(_fmt_cr(dii_sell, False))}</b> · Combined Net: <b>{_esc(_fmt_cr(comb_net, True))}</b></div>
+      </div>
     </div>
-    <div class="p5grid">{top5_cards_html}</div>
 
-    <div class="strip2">
-      <div>
-        <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:#991b1b;">Distribution / AVOID Watch ({len(avoid_records)} flagged)</div>
-        {avoid_items_html}
+    <div class="card">
+      <div class="ctitle"><span>What Derivatives Positioning Means</span><span class="csub">FII, DII, Proprietary &amp; Clients</span></div>
+      <div class="callout">{_esc(posture_summary or 'Futures OI reflects hedging and positioning mix across participants; it is not direct proof of directional conviction.')}</div>
+      <details class="acc" style="margin-top:10px;">
+        <summary><span>Raw Participant Futures Net OI Table</span><span class="csub">NSE Clearing participant contracts</span></summary>
+        <div class="tscroll"><table><thead><tr><th>Participant</th><th>Index Futures Net</th><th>Stock Futures Net</th></tr></thead><tbody>{deriv_rows_html}</tbody></table></div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="ctitle"><span>Sector Performance &amp; Unusual Activity Categories</span><span class="csub">Delivery, Volume, Churn &amp; Bulk/Block Deals</span></div>
+      <div class="sec-row" style="margin-bottom:12px;">{sec_tiles_html}</div>
+      <div class="g3">
+        <div class="mcard"><div class="mlbl">Unusual Delivery</div><div class="mval">{len(s1_high_rows)}</div><div class="msub">Delivery behaviour differs meaningfully from normal history (not standalone proof of buying).</div></div>
+        <div class="mcard"><div class="mlbl">High Intraday Activity</div><div class="mval">{len(s1_churn_rows)}</div><div class="msub">High trading volume with low (&lt;25%) delivery — verify before trusting breakout.</div></div>
+        <div class="mcard"><div class="mlbl">Bulk / Block Deals</div><div class="mval">{len(deals_rows)}</div><div class="msub">Disclosed exchange transactions (matched two-sided trades kept separate).</div></div>
       </div>
-      <div class="tve-box">
-        <div style="font-weight:700;color:#1e40af;margin-bottom:4px;">TVE Position Sizing &amp; Session Guidance (Additive)</div>
-        <div><b>Formula:</b> <code>Qty = floor(Max Risk ₹ / (Entry − Stop Loss))</code></div>
-        <div style="margin-top:3px;"><b>Default Plan:</b> Capital ₹{capital_inr:,.0f} · Risk {risk_pct:.1f}% = <b>₹{max_risk_inr:,.0f}</b> max risk/trade (excludes STT, brokerage &amp; overnight gap slippage).</div>
-        <div style="margin-top:4px;"><b>Current Window:</b> {_esc(session_focus)}</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+        <details class="acc"><summary><span>Unusual Delivery Leaders ({len(s1_high_rows)})</span><span class="csub">Expand exchange S1 list</span></summary><div class="tscroll"><table><thead><tr><th>Symbol</th><th>1D %</th><th>Turnover</th><th>Delivered</th><th>Rel Vol</th><th>Deliv Ratio</th></tr></thead><tbody id="s1tb"></tbody></table></div></details>
+        <details class="acc"><summary><span>High Intraday Activity / Churn Watch ({len(s1_churn_rows)})</span><span class="csub">&lt;25% delivery</span></summary><div class="tscroll"><table><thead><tr><th>Symbol</th><th>1D %</th><th>Turnover</th><th>Delivered</th><th>Rel Vol</th></tr></thead><tbody id="chtb"></tbody></table></div></details>
+        <details class="acc"><summary><span>Reconciled Bulk &amp; Block Deals ({len(deals_rows)})</span><span class="csub">Counterparty disclosure</span></summary><div class="tscroll"><table><thead><tr><th>Symbol</th><th>Deal &amp; Client</th><th>Classification</th><th>Details</th></tr></thead><tbody id="dltb"></tbody></table></div></details>
       </div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle"><span>Institutional Footprint History (Last 5 Completed Sessions)</span><span class="csub">Actual cached session tape — missing delivery never fabricated</span></div>
+      {hist_blocks_html}
     </div>
   </section>
 
-  <!-- Step 4 & 5: Unified Master Stock Ledger -->
-  <section class="card" id="ledgerCard">
-    <div class="ctitle">
-      <span>Step 4 &amp; 5 — Unified Master Stock Ledger ({len(records)} Evaluated Stocks)</span>
-      <span class="csub" id="rcnt">Showing {len(records)} of {len(records)} symbols</span>
+  <!-- SECTION 05: LEARNING & HISTORY -->
+  <section id="sec-history" class="sec-panel">
+    <div class="g3">
+      <div class="mcard"><div class="mlbl">Tracked Discoveries</div><div class="mval">{len(follow_th)}</div><div class="msub">Prior observations tracked from immutable history</div></div>
+      <div class="mcard"><div class="mlbl">Positive Follow-Through</div><div class="mval pos">{ft_persisted}</div><div class="msub">Hypotheses that held gain &gt; +1.5%</div></div>
+      <div class="mcard"><div class="mlbl">Reversed / Unresolved</div><div class="mval">{ft_reversed} Rev / {ft_unres} Unres</div><div class="msub">Reassessed hypotheses: {len(reassessed)}</div></div>
     </div>
-    <div class="toolbar">
-      <div class="chips">
-        <button type="button" class="chip on" data-f="ALL">ALL ({len(records)})</button>
-        <button type="button" class="chip" data-f="WATCH">WATCH</button>
-        <button type="button" class="chip" data-f="WAIT">WAIT</button>
-        <button type="button" class="chip" data-f="AVOID">AVOID</button>
-        <button type="button" class="chip" data-f="A">A · Early Accum</button>
-        <button type="button" class="chip" data-f="B">B · Momentum</button>
-        <button type="button" class="chip" data-f="C">C · Value/Absorb</button>
-        <button type="button" class="chip" data-f="D">D · Pre-Cat/Break</button>
-        <button type="button" class="chip" data-f="DIST">DIST Warning</button>
-        <button type="button" class="chip" data-f="HDEL">Deliv ≥ 50%</button>
-      </div>
-      <div class="srch-wrap">
-        <input id="srch" type="search" placeholder="Search stock, sector, or catalyst..."/>
-      </div>
+
+    <div class="card">
+      <div class="ctitle"><span>Empirical Lessons &amp; Guardrails</span><span class="csub">Derived strictly from tracked outcomes</span></div>
+      {"".join(f'<div style="margin-bottom:5px;">• {_esc(ln)}</div>' for ln in lessons)}
+      <div class="muted" style="font-size:12px;margin-top:6px;">Active IST session guidance: {_esc(get_current_session_window_guidance())}</div>
     </div>
-    <div class="tscroll">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Stock &amp; Charts</th>
-            <th>Cap</th>
-            <th>1D / 5D</th>
-            <th>Vol 20D</th>
-            <th>Deliv %</th>
-            <th>RS 5D (N / Sec)</th>
-            <th>TVE / IBI</th>
-            <th>Decision</th>
-            <th>Entry / SL / Target</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="mtb"></tbody>
-      </table>
+
+    <div class="card">
+      <div class="ctitle"><span>Research Outcome Tracker</span><span class="csub">Forward returns measured without altering historical classification</span></div>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>Stock</th><th>Signal Date</th><th>Initial Observation</th><th>Sessions</th><th>1D</th><th>3D</th><th>5D</th><th>Outcome</th><th>Note</th></tr></thead>
+          <tbody>{ft_rows_html}</tbody>
+        </table>
+      </div>
     </div>
   </section>
-
-  <!-- Step 6: Collapsible Appendices -->
-  <details class="card" open>
-    <summary><span>Appendix A — NSE S1 High-Delivery Unusual Volume Leaders ({len(s1_high_rows)})</span><span class="csub">{_esc(s1_status or 'Official NSE sec_bhavdata_full')}</span></summary>
-    <div class="tscroll">
-      <table>
-        <thead><tr><th>Symbol &amp; Links</th><th>1D %</th><th>Turnover</th><th>Deliv %</th><th>RVOL 20D</th><th>Deliv Ratio</th><th>Action</th></tr></thead>
-        <tbody id="s1tb"></tbody>
-      </table>
-    </div>
-  </details>
-
-  <details class="card">
-    <summary><span>Appendix B — Low-Delivery / Intraday Churn Watch (&lt;25% Delivery · {len(s1_churn_rows)})</span><span class="csub">High volume with weak delivery requires strict verification</span></summary>
-    <div class="tscroll">
-      <table>
-        <thead><tr><th>Symbol &amp; Links</th><th>1D %</th><th>Turnover</th><th>Deliv %</th><th>RVOL 20D</th><th>Risk Warning</th></tr></thead>
-        <tbody id="chtb"></tbody>
-      </table>
-    </div>
-  </details>
-
-  <details class="card">
-    <summary><span>Appendix C — Reconciled NSE Bulk &amp; Block Deals ({len(deals_rows)})</span><span class="csub">Counterparty &amp; matched-trade reconciliation preserved</span></summary>
-    <div class="tscroll">
-      <table>
-        <thead><tr><th>Symbol</th><th>Deal &amp; Client</th><th>Classification</th><th>Disclosed Activity &amp; Interpretation</th></tr></thead>
-        <tbody id="dltb"></tbody>
-      </table>
-    </div>
-  </details>
-
-  <details class="card">
-    <summary><span>Appendix D — Global Event Intelligence &amp; Opportunity Discovery Cases ({len(gi_cases)})</span><span class="csub">Independent Global Events → 1st/2nd-Order &amp; Negative Exposures · Sources: {_esc(gi.get('sources_count', 0))}</span></summary>
-    <div style="margin-bottom:8px;">{gi_radar_badges or '<span class="muted" style="font-size:11.5px;">No converging Global Radar alerts in current snapshot.</span>'}</div>
-    <div class="tscroll">
-      <table>
-        <thead><tr><th>Case ID</th><th>Global Development &amp; Transmission Evidence</th><th>Research Outcome</th><th>1st &amp; 2nd Order (+)</th><th>Negative Risk (-)</th></tr></thead>
-        <tbody>{gi_cases_rows_html or '<tr><td colspan="5" class="muted">No global transmission cases triggered in current snapshot.</td></tr>'}</tbody>
-      </table>
-    </div>
-  </details>
 
   <section class="disc">
-    <b>Methodological &amp; Risk Safeguards:</b> Common Sense Strategy separates observed S1/exchange facts, calculated indicators (50/200 DMA, RVOL, Delivery %, RS, Floor Pivots), and hypotheses. Provisional NSE FII/DII figures, unverified media catalysts, and delivery percentages do not independently prove institutional intent. Existing 50/200 DMA, gap, VWAP, and stop-loss rules remain authoritative. This report is an analytical research briefing, not automated order execution.
+    <b>Research Integrity &amp; Risk Safeguards:</b> This dashboard presents existing Common Sense IBI and TVE conclusions in simpler language without changing trading rules or creating automated orders. Existing 50/200 DMA, VWAP, gap, and stop-loss rules remain authoritative.
   </section>
 </main>
 
-<script>
-const S = {ledger_json};
-const S1 = {s1_high_json};
-const CH = {s1_churn_json};
-const DL = {deals_json};
+<!-- Android Bottom Navigation -->
+<nav class="mnav" aria-label="Mobile sections">
+  <button type="button" class="mbtn on" data-sec="sec-overview"><span class="ico">📊</span>Overview</button>
+  <button type="button" class="mbtn" data-sec="sec-radar"><span class="ico">🎯</span>Radar</button>
+  <button type="button" class="mbtn" data-sec="sec-intel"><span class="ico">🌐</span>Intel</button>
+  <button type="button" class="mbtn" data-sec="sec-inst"><span class="ico">🏦</span>IBI</button>
+  <button type="button" class="mbtn" data-sec="sec-history"><span class="ico">📚</span>History</button>
+</nav>
 
-let flt = "ALL";
-let focusedSym = "";
-
-function esc(x){{
-  return String(x == null ? "" : x)
-    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-}}
-function pc(s){{
-  if(!s) return "neu";
-  return String(s).startsWith("+") ? "pos" : (String(s).startsWith("-") ? "neg" : "neu");
-}}
-function decPill(d){{
-  if(d==="BUY"||d==="ELIGIBLE") return "p-g";
-  if(d==="WATCH") return "p-b";
-  if(d==="AVOID") return "p-r";
-  return "p-a";
-}}
-function afPill(a){{
-  if(a==="A"||a==="B") return "p-g";
-  if(a==="C"||a==="D") return "p-b";
-  if(a==="DIST") return "p-r";
-  return "p-gy";
-}}
-
-function matchesFilter(r, q){{
-  if(flt==="WATCH" && r.dec!=="WATCH") return false;
-  if(flt==="WAIT" && r.dec!=="WAIT") return false;
-  if(flt==="AVOID" && r.dec!=="AVOID") return false;
-  if(["A","B","C","D","DIST"].includes(flt) && r.af!==flt) return false;
-  if(flt==="HDEL" && (r.deliv==null || r.deliv < 50)) return false;
-  if(q){{
-    const hay = (r.sym + " " + r.sector + " " + r.indices + " " + r.prov + " " + r.stage + " " + r.catalyst + " " + r.ibi_cls + " " + r.dec + " " + r.cap).toLowerCase();
-    if(!hay.includes(q)) return false;
-  }}
-  return true;
-}}
-
-function render(){{
-  const q = (document.getElementById("srch").value || "").trim().toLowerCase();
-  const tb = document.getElementById("mtb");
-  const rcnt = document.getElementById("rcnt");
-  tb.innerHTML = "";
-  let n = 0;
-  S.forEach((r, idx) => {{
-    if(!matchesFilter(r, q)) return;
-    n++;
-    const tr = document.createElement("tr");
-    tr.className = "mRow" + (focusedSym===r.sym ? " hi-row" : "");
-    tr.id = "row-" + r.sym;
-    tr.innerHTML = `
-      <td><b>${{esc(r.rank)}}</b></td>
-      <td>
-        <div><b>${{esc(r.sym)}}</b> <span class="muted" style="font-size:10.5px;">Sector: ${{esc(r.sector)}}</span></div>
-        <div class="muted" style="font-size:10px;">Idx: ${{esc(r.indices)}} · <span class="pill p-gy" style="padding:0 5px;">${{esc(r.prov)}}</span></div>
-        <div class="slinks">
-          <a href="${{esc(r.gochart)}}" target="_blank" rel="noopener">GoChart</a>
-          <a href="${{esc(r.screener)}}" target="_blank" rel="noopener">Screener</a>
-          <a href="${{esc(r.nse)}}" target="_blank" rel="noopener">NSE</a>
-        </div>
-      </td>
-      <td><span class="pill p-gy">${{esc(r.cap)}}</span><div class="muted" style="font-size:10px;">${{r.cap_verified ? "Verified" : "Unverified"}}</div></td>
-      <td><div class="${{pc(r.ret1_s)}}">${{esc(r.ret1_s)}}</div><div class="muted" style="font-size:11px;">5D ${{esc(r.ret5_s)}}</div></td>
-      <td><b>${{esc(r.vol_s)}}</b></td>
-      <td>${{esc(r.deliv_s)}}</td>
-      <td><div class="${{pc(r.rs_n_s)}}">N ${{esc(r.rs_n_s)}}</div><div class="${{pc(r.rs_s_s)}}" style="font-size:11px;">S ${{esc(r.rs_s_s)}}</div></td>
-      <td><span class="pill ${{afPill(r.af)}}">${{esc(r.af)}}</span> <span style="font-size:11px;">${{esc(r.stage)}}</span></td>
-      <td><span class="pill ${{decPill(r.dec)}}">${{esc(r.dec)}}</span><div class="muted" style="font-size:10px;">${{esc(r.exec_stance)}}</div></td>
-      <td><div><b>${{esc(r.entry)}}</b></div><div class="muted" style="font-size:11px;">SL ${{esc(r.sl)}} · Tgt ${{esc(r.tgt)}} (${{esc(r.rr)}})</div></td>
-      <td><button type="button" class="expBtn" aria-label="Expand row">${{focusedSym===r.sym ? "−" : "+"}}</button></td>
-    `;
-    const dr = document.createElement("tr");
-    dr.className = focusedSym===r.sym ? "" : "hid";
-    const srcLink = r.src_url ? `<div><a href="${{esc(r.src_url)}}" target="_blank" rel="noopener">Open Original Filing / Source ↗</a></div>` : "";
-    dr.innerHTML = `<td colspan="11">
-      <div class="dgrid">
-        <div class="dbox">
-          <h4>Provenance, Claim vs Reality &amp; Chronology</h4>
-          <div><b>Provenance:</b> ${{esc(r.prov)}} · <b>Materiality:</b> ${{esc(r.mat)}} · <b>Procedural Notice?</b> ${{r.is_proc ? "Yes (Demoted)" : "No"}}</div>
-          <div><b>Claim Summary:</b> ${{esc(r.claim)}}</div>
-          <div><b>Source:</b> ${{esc(r.src_type)}} · <b>Verification:</b> ${{esc(r.verif)}}</div>
-          <div><b>Sector / Indices / Cap:</b> ${{esc(r.sector)}} | ${{esc(r.indices)}} | ${{esc(r.cap)}} (${{r.cap_verified ? "Verified" : "Unverified"}})</div>
-          <div class="muted" style="margin-top:4px;">${{esc(r.sig_dates)}}</div>
-          ${{srcLink}}
-        </div>
-        <div class="dbox">
-          <h4>TVE Structure, Value Zones &amp; Sizing</h4>
-          <div><b>M/W/D Trend:</b> ${{esc(r.tve_trends)}}</div>
-          <div><b>DMAs:</b> ${{esc(r.dma)}}</div>
-          <div><b>CPR Pivots:</b> ${{esc(r.cpr)}}</div>
-          <div><b>Value Zones:</b> ${{esc(r.zones)}}</div>
-          <div><b>Liquidity:</b> ${{esc(r.liq)}}</div>
-          <div><b>Trade Plan:</b> Entry ${{esc(r.entry)}} (Max ${{esc(r.max_entry)}}) · SL ${{esc(r.sl)}} · Tgt ${{esc(r.tgt)}} · <b>TVE Qty:</b> ${{esc(r.tve_qty)}}</div>
-        </div>
-        <div class="dbox">
-          <h4>Common Sense Investigation</h4>
-          <div><b class="pos">Supporting:</b> ${{esc(r.support)}}</div>
-          <div style="margin-top:3px;"><b class="neg">Contradictions / Risks:</b> ${{esc(r.contra)}}</div>
-          <div style="margin-top:3px;"><b>Invalidation:</b> ${{esc(r.inval)}}</div>
-          <div style="margin-top:3px;"><b>Next Session Check:</b> ${{esc(r.next_chk)}}</div>
-        </div>
-      </div>
-    </td>`;
-    tr.querySelector(".expBtn").onclick = function(){{
-      const h = dr.classList.toggle("hid");
-      this.textContent = h ? "+" : "−";
-    }};
-    tb.appendChild(tr);
-    tb.appendChild(dr);
-  }});
-  rcnt.textContent = `Showing ${{n}} of ${{S.length}} symbols`;
-}}
-
-function focusStock(sym){{
-  flt = "ALL";
-  focusedSym = sym;
-  document.getElementById("srch").value = "";
-  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", x.dataset.f==="ALL"));
-  render();
-  const el = document.getElementById("row-" + sym);
-  if(el) el.scrollIntoView({{behavior:"smooth", block:"center"}});
-}}
-
-render();
-
-document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{{
-  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on");
-  flt = b.dataset.f;
-  focusedSym = "";
-  render();
-}});
-document.getElementById("srch").oninput = () => {{ focusedSym = ""; render(); }};
-
-document.getElementById("s1tb").innerHTML = S1.length ? S1.map(x=>`<tr>
-  <td><b>${{esc(x[0])}}</b> <span class="slinks"><a href="${{esc(x[6])}}" target="_blank" rel="noopener">GoChart</a> <a href="${{esc(x[7])}}" target="_blank" rel="noopener">Screener</a> <a href="${{esc(x[8])}}" target="_blank" rel="noopener">NSE</a></span></td>
-  <td class="${{pc(x[1])}}">${{esc(x[1])}}</td>
-  <td>${{esc(x[2])}}</td>
-  <td><b>${{esc(x[3])}}</b></td>
-  <td>${{esc(x[4])}}</td>
-  <td>${{esc(x[5])}}</td>
-  <td class="neu">Check filings &amp; follow-through</td>
-</tr>`).join("") : '<tr><td colspan="7" class="muted">No S1 unusual high-delivery items cached for this session.</td></tr>';
-
-document.getElementById("chtb").innerHTML = CH.length ? CH.map(x=>`<tr>
-  <td><b>${{esc(x[0])}}</b> <span class="slinks"><a href="${{esc(x[5])}}" target="_blank" rel="noopener">GoChart</a> <a href="${{esc(x[6])}}" target="_blank" rel="noopener">Screener</a> <a href="${{esc(x[7])}}" target="_blank" rel="noopener">NSE</a></span></td>
-  <td class="${{pc(x[1])}}">${{esc(x[1])}}</td>
-  <td>${{esc(x[2])}}</td>
-  <td class="neg">${{esc(x[3])}}</td>
-  <td>${{esc(x[4])}}</td>
-  <td class="neu">Heavy intraday churn (&lt;25% delivery); verify filings &amp; next-session delivery</td>
-</tr>`).join("") : '<tr><td colspan="6" class="muted">No low-delivery churn flags cached.</td></tr>';
-
-document.getElementById("dltb").innerHTML = DL.length ? DL.map(x=>{{
-  const cls = x[2]==="ONE_SIDED_BUY" ? "p-g" : (x[2].includes("SELL") ? "p-r" : "p-gy");
-  const ref = x[4] ? ` <a href="${{esc(x[4])}}" target="_blank" rel="noopener">Disclosure ↗</a>` : "";
-  return `<tr>
-    <td><b>${{esc(x[0])}}</b> <div class="slinks"><a href="${{esc(x[5])}}" target="_blank" rel="noopener">GoChart</a></div></td>
-    <td>${{esc(x[1])}}</td>
-    <td><span class="pill ${{cls}}">${{esc(x[2])}}</span></td>
-    <td>${{esc(x[3])}}${{ref}}</td>
-  </tr>`;
-}}).join("") : '<tr><td colspan="4" class="muted">No bulk/block deal disclosures recorded for this session.</td></tr>';
-
-document.getElementById("szBtn").onclick = function(){{
-  const bytes = new Blob([document.documentElement.outerHTML]).size;
-  this.textContent = `Size: ${{(bytes/1024).toFixed(1)}} KB`;
-}};
-</script>
-</body>
-</html>
+<div id="modalBg" class="modal-bg" role="dialog" aria-modal="true">
+  <div id="modalBody" class="modal-box"></div>
+</div>
 """
+
+    script_block = (
+        HTML_SCRIPT
+        .replace("__STOCKS_JSON__", _json_for_script(records))
+        .replace("__EVENTS_G_JSON__", _json_for_script(events_g_payload))
+        .replace("__S1_HIGH_JSON__", _json_for_script(s1_high_rows))
+        .replace("__S1_CHURN_JSON__", _json_for_script(s1_churn_rows))
+        .replace("__DEALS_JSON__", _json_for_script(deals_rows))
+    )
+    return body_html + script_block + "\n</body>\n</html>\n"
 
 
 def write_ibi_briefing_html(
@@ -1186,7 +1034,7 @@ def write_ibi_briefing_html(
     capital_inr: float = 100_000.0,
     risk_pct: float = 1.0,
 ) -> Path:
-    """Write the self-contained interactive HTML IBI Intelligence Briefing to disk."""
+    """Write the self-contained 5-section HTML report to disk using LF line endings."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     html_text = build_ibi_briefing_html(
         briefing_data=briefing_data,
