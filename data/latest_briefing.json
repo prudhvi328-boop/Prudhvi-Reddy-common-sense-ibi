@@ -1,7 +1,7 @@
 {
   "briefing_date": "2026-12-24",
   "data_as_of": "2026-12-24",
-  "generated_at": "2026-12-24 22:54 IST",
+  "generated_at": "2026-12-25 16:19 IST",
   "market_session_state": "POST_CLOSE",
   "macro_regime": {
     "regime_label": "SHOCK / DISLOCATION",
@@ -10,10 +10,10 @@
     "market_session_state": "POST_CLOSE",
     "latest_nse_trade_date": "2026-12-24",
     "data_as_of": "2026-12-24",
-    "report_timestamp": "2026-12-24 22:54 IST",
-    "generated_at": "2026-12-24 22:54 IST",
+    "report_timestamp": "2026-12-25 16:19 IST",
+    "generated_at": "2026-12-25 16:19 IST",
     "confidence": "High",
-    "india_vix_display": "12.65",
+    "india_vix_display": "12.66",
     "vix_discrepancy": "",
     "all_stock_advances": 1418,
     "all_stock_declines": 2209,
@@ -50,10 +50,10 @@
       },
       {
         "name": "SENSEX",
-        "close": 82141.19,
-        "change_1d_pct": -0.99,
-        "ret_5d_pct": -1.73,
-        "ret_10d_pct": -2.03,
+        "close": 82179.2,
+        "change_1d_pct": -0.95,
+        "ret_5d_pct": -1.68,
+        "ret_10d_pct": -1.98,
         "source": "NSE / Yahoo",
         "timestamp": "2026-12-24",
         "interpretation": "",
@@ -207,17 +207,38 @@
     ],
     "transmissions": [
       {
-        "macro_development": "Defence Acquisition, Indigenisation & Railway Capex: RVNL dividend: Railway company announces  \u20b91 payout per share; check record date and payment da",
+        "macro_development": "Defence Acquisition, Indigenisation & Railway Capex: Last dividend shares of 2026: RVNL vs IRCON - Which railway PSU stock to buy before record date",
         "sector_transmission": "DAC AoN / Railway tender -> Defence electronics, aerospace & Rail EPC backlog growth -> Domestic MSME/cable sub-suppliers gain 2nd-order orders",
         "stocks_or_groups": "1st+ BEL, HAL, RVNL, SIEMENS | 2nd+ POLYCAB, DIXON",
         "policy_or_exposure_qualification": "Horizon: Medium to Long-Term (Verify exposure & pass-through)",
         "source": "LiveMint Markets & Economy RSS [S3]"
       },
       {
-        "macro_development": "Defence Acquisition, Indigenisation & Railway Capex: IRCON dividend out! Navratna railway PSU declares payout - Check record date, amount, stock ret",
+        "macro_development": "Defence Acquisition, Indigenisation & Railway Capex: RVNL vs IRFC vs RailTel vs IRCTC: Which railway PSU delivered better dividend in 2026? Cash pay",
         "sector_transmission": "DAC AoN / Railway tender -> Defence electronics, aerospace & Rail EPC backlog growth -> Domestic MSME/cable sub-suppliers gain 2nd-order orders",
         "stocks_or_groups": "1st+ BEL, HAL, RVNL, SIEMENS | 2nd+ POLYCAB, DIXON",
         "policy_or_exposure_qualification": "Horizon: Medium to Long-Term (Verify exposure & pass-through)",
+        "source": "LiveMint Markets & Economy RSS [S3]"
+      },
+      {
+        "macro_development": "Copper / Aluminium Supply Restriction or Global Metal Rally: Dividend, buyback, stock split next week: Vedanta Aluminium, Indian Oil, RVNL among 8 stocks to",
+        "sector_transmission": "China/global export curbs or mine disruption -> Higher LME copper/aluminium -> Primary producers benefit immediately; cable/transformer makers require contract pass-through checks",
+        "stocks_or_groups": "1st+ HINDALCO, VEDL | 2nd+ BEL | Risk- POLYCAB, SIEMENS",
+        "policy_or_exposure_qualification": "Horizon: Medium-Term (2-12 weeks) (Verify exposure & pass-through)",
+        "source": "LiveMint Markets & Economy RSS [S3]"
+      },
+      {
+        "macro_development": "Crude Oil Supply Shock / Brent Price Surge: Oil Steadies With Little Sign of Harm to Hormuz Flows",
+        "sector_transmission": "Global oil supply tightening -> Higher Brent & ATF/naphtha feedstock -> Upstream producers gain while OMCs (if pump prices freeze), airlines, paint & tyre makers face margin compression",
+        "stocks_or_groups": "1st+ ONGC, VEDL | 2nd+ POWERGRID, NTPC | Risk- IOC, BPCL, ASIANPAINT",
+        "policy_or_exposure_qualification": "Horizon: Short to Medium-Term (1-8 weeks) (Verify exposure & pass-through)",
+        "source": "LiveMint Markets & Economy RSS [S3]"
+      },
+      {
+        "macro_development": "Irrigation Programme, Normal Monsoon & Rural/Agri Stimulus: Arabica coffee closes down after setting eight-week high",
+        "sector_transmission": "Irrigation & favourable monsoon -> 1st-order fertilisers & agri inputs -> 2nd-order tractors, farm equipment, rural credit & consumer demand",
+        "stocks_or_groups": "1st+ COROMANDEL, FACT | 2nd+ M&M, SBIN, HDFCBANK",
+        "policy_or_exposure_qualification": "Horizon: Medium-Term (Seasonal / 1-3 months) (Verify exposure & pass-through)",
         "source": "LiveMint Markets & Economy RSS [S3]"
       },
       {
@@ -235,14 +256,7 @@
         "source": "Economic Times Economy & Policy RSS [S3]"
       },
       {
-        "macro_development": "Defence Acquisition, Indigenisation & Railway Capex: Third Vande Bharat for Kashmir! Train crosses Chenab Bridge ahead of flag-off",
-        "sector_transmission": "DAC AoN / Railway tender -> Defence electronics, aerospace & Rail EPC backlog growth -> Domestic MSME/cable sub-suppliers gain 2nd-order orders",
-        "stocks_or_groups": "1st+ BEL, HAL, RVNL, SIEMENS | 2nd+ POLYCAB, DIXON",
-        "policy_or_exposure_qualification": "Horizon: Medium to Long-Term (Verify exposure & pass-through)",
-        "source": "Economic Times Economy & Policy RSS [S3]"
-      },
-      {
-        "macro_development": "Power Transmission, Grid & Renewable BESS Capex Push: India targets 24x7 affordable power in 2027, but Rs 7 lakh cr discoms' losses pose hurdle",
+        "macro_development": "Power Transmission, Grid & Renewable BESS Capex Push: Energy storage may be part of PM rooftop solar scheme if rolled out in second phase",
         "sector_transmission": "Policy/tender allocation -> Grid & generation EPC + transformers + cables win 1st-order orders -> Energy storage (BESS) & PSU lenders finance 2nd-order expansion",
         "stocks_or_groups": "1st+ POWERGRID, NTPC, SIEMENS, POLYCAB | 2nd+ EXIDEIND, SBIN, HINDALCO",
         "policy_or_exposure_qualification": "Horizon: Medium to Long-Term (1-6 months) (Verify exposure & pass-through)",
@@ -3711,7 +3725,7 @@
       }
     ],
     "nse_mcp_health": {
-      "checked_at": "2026-12-24 22:54 IST",
+      "checked_at": "2026-12-25 16:19 IST",
       "bhavcopy": {
         "url": "https://mcp.nseindia.in/bhavcopy/cm/mcp",
         "status": "OK",
@@ -3738,8 +3752,8 @@
       "raw_articles_count": 140,
       "events": [
         {
-          "event_id": "EVT-1156617AEB",
-          "canonical_title": "\u092d\u093e\u0930\u0924 \u0915\u0940 \u0930\u093e\u0937\u094d\u091f\u094d\u0930\u092a\u0924\u093f \u0915\u0940 \u0915\u094d\u0930\u093f\u0938\u092e\u0938 \u0915\u0940 \u092a\u0942\u0930\u094d\u0935 \u0938\u0902\u0927\u094d\u092f\u093e \u092a\u0930 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u090f\u0902",
+          "event_id": "EVT-D35EAAD88E",
+          "canonical_title": "\u0915\u0947\u0902\u0926\u094d\u0930\u0940\u092f \u0917\u0943\u0939 \u090f\u0935\u0902 \u0938\u0939\u0915\u093e\u0930\u093f\u0924\u093e \u092e\u0902\u0924\u094d\u0930\u0940 \u0936\u094d\u0930\u0940 \u0905\u092e\u093f\u0924 \u0936\u093e\u0939 \u0906\u091c \u092e\u0927\u094d\u092f \u092a\u094d\u0930\u0926\u0947\u0936 \u0915\u0947 \u092d\u094b\u092a\u093e\u0932 \u092e\u0947\u0902 \u0938\u0936\u0938\u094d\u0924\u094d\u0930 \u0938\u0940\u092e\u093e \u092c\u0932 (SSB) \u0915\u0947 63\u0935\u0947\u0902 \u0938\u094d\u0925\u093e\u092a\u0928\u093e \u0926\u093f\u0935\u0938 \u0938\u092e\u093e\u0930\u094b\u0939 \u092e\u0947\u0902 \u092e\u0941\u0916\u094d\u092f \u0905\u0924\u093f\u0925\u093f \u0915\u0947 \u0930\u0942\u092a \u092e\u0947\u0902 \u0936\u093e\u092e\u093f\u0932 \u0939\u0941\u090f",
           "summary": "",
           "categories": [
             "General Economic"
@@ -3754,19 +3768,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354958",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355236",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-45940F03D6",
-          "canonical_title": "\u092a\u0942\u0930\u0947 \u092d\u093e\u0930\u0924 \u092e\u0947\u0902 \u0918\u0930\u0947\u0932\u0942 \u090f\u0932\u092a\u0940\u091c\u0940 \u0915\u0940 \u0928\u093f\u0930\u094d\u092c\u093e\u0927 \u0906\u092a\u0942\u0930\u094d\u0924\u093f \u0938\u0941\u0928\u093f\u0936\u094d\u091a\u093f\u0924 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u092a\u0947\u091f\u094d\u0930\u094b\u0932\u093f\u092f\u092e \u090f\u0935\u0902 \u092a\u094d\u0930\u093e\u0915\u0943\u0924\u093f\u0915 \u0917\u0948\u0938 \u092e\u0902\u0924\u094d\u0930\u093e\u0932\u092f \u0926\u094d\u0935\u093e\u0930\u093e \u0915\u093f\u090f \u0917\u090f \u0935\u094d\u092f\u093e\u092a\u0915 \u0909\u092a\u093e\u092f",
+          "event_id": "EVT-EFD2DE7571",
+          "canonical_title": "\u0935\u094d\u092f\u093e\u092a\u093e\u0930 \u0914\u0930 \u0928\u093f\u0935\u0947\u0936 \u0915\u093e\u0928\u0942\u0928 \u0915\u0947\u0928\u094d\u0926\u094d\u0930 \u0924\u0925\u093e \u091a\u093e\u0923\u0915\u094d\u092f \u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f \u0935\u093f\u0927\u093f \u0935\u093f\u0936\u094d\u0935\u0935\u093f\u0926\u092f\u093e\u0932\u092f \u0928\u0947 \u091c\u0947\u0902\u0921\u0930 \u0914\u0930 \u0905\u0902\u0924\u0930\u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f \u0935\u094d\u092f\u093e\u092a\u093e\u0930 \u092a\u0930 \u092a\u0939\u0932\u0940 '\u092d\u093e\u0930\u0924-\u092a\u0947\u0930\u0942 \u0938\u0902\u092f\u0941\u0915\u094d\u0924 \u0921\u092c\u094d\u0932\u094d\u092f\u0942\u091f\u0940\u0913 \u091a\u0947\u092f\u0930 \u092a\u094d\u0930\u094b\u0917\u094d\u0930\u093e\u092e \u090f\u0915\u0947\u0921\u092e\u093f\u0915 \u0930\u093f\u0938\u0930\u094d\u091a \u0915\u0949\u0928\u094d\u092b\u094d\u0930\u0947\u0902\u0938' \u0915\u093e \u0906\u092f\u094b\u091c\u0928 \u0915\u093f\u092f\u093e",
           "summary": "",
           "categories": [
             "General Economic"
@@ -3781,19 +3795,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354963",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355277",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-E88D8C289C",
-          "canonical_title": "\u0938\u094d\u092e\u093e\u0930\u0915 \u0921\u093e\u0915 \u091f\u093f\u0915\u091f \u091c\u093e\u0930\u0940 \u0915\u0930\u0928\u0947 \u0914\u0930 \u092a\u0947\u0938\u093e \u0910\u092a \u0915\u0947 \u0936\u0941\u092d\u093e\u0930\u0902\u092d \u0915\u0947 \u0938\u093e\u0925 \u092a\u0947\u0938\u093e \u0905\u0927\u093f\u0928\u093f\u092f\u092e \u0915\u0947 30 \u0935\u0930\u094d\u0937 \u092a\u0942\u0930\u0947 \u0939\u094b\u0928\u0947 \u092a\u0930 \u0938\u092e\u093e\u0930\u094b\u0939 \u0906\u092f\u094b\u091c\u093f\u0924",
+          "event_id": "EVT-49FB253DE3",
+          "canonical_title": "\u092a\u094d\u0930\u0927\u093e\u0928\u092e\u0902\u0924\u094d\u0930\u0940 \u0928\u0947 \u090f\u0915 \u0915\u0947\u0938 \u0938\u094d\u091f\u0921\u0940 \u0938\u093e\u091d\u093e \u0915\u0930 \u092c\u0924\u093e\u092f\u093e \u0915\u093f \u0915\u0948\u0938\u0947 \u092d\u093e\u0930\u0924 \u0928\u0947 \u0926\u0941\u0928\u093f\u092f\u093e \u0915\u0940 \u0938\u092c\u0938\u0947 \u0935\u094d\u092f\u093e\u092a\u0915 \u0921\u093f\u091c\u093f\u091f\u0932 \u0917\u0935\u0930\u094d\u0928\u0947\u0902\u0938 \u092a\u094d\u0930\u0923\u093e\u0932\u093f\u092f\u094b\u0902 \u092e\u0947\u0902 \u0938\u0947 \u090f\u0915 \u0915\u093e \u0928\u093f\u0930\u094d\u092e\u093e\u0923 \u0915\u093f\u092f\u093e",
           "summary": "",
           "categories": [
             "General Economic"
@@ -3808,19 +3822,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354993",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355246",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-E4B6C3D2A2",
-          "canonical_title": "\u0909\u0930\u094d\u0935\u0930\u0915 \u0935\u093f\u092d\u093e\u0917 \u0915\u0940 \u0930\u093e\u091c\u092d\u093e\u0937\u093e \u0939\u093f\u0902\u0926\u0940 \u0915\u0947 \u0915\u094d\u0937\u0947\u0924\u094d\u0930 \u092e\u0947\u0902 \u0909\u0932\u094d\u0932\u0947\u0916\u0928\u0940\u092f \u092a\u094d\u0930\u0917\u0924\u093f \u090f\u0935\u0902 \u0909\u092a\u0932\u092c\u094d\u0927\u093f\u092f\u093e\u0902",
+          "event_id": "EVT-4BA1AC6938",
+          "canonical_title": "\u0930\u0915\u094d\u0937\u093e \u0905\u0928\u0941\u0938\u0902\u0927\u093e\u0928 \u090f\u0935\u0902 \u0935\u093f\u0915\u093e\u0938 \u0938\u0902\u0917\u0920\u0928 \u0928\u0947 \u0939\u093e\u0908 \u090f\u0902\u0921\u094d\u092f\u094b\u0930\u0947\u0902\u0938 \u0911\u091f\u094b\u0928\u0949\u092e\u0938 \u0905\u0902\u0921\u0930\u0935\u093e\u091f\u0930 \u0935\u094d\u0939\u0940\u0915\u0932 \u0915\u0947 \u0917\u0939\u0930\u0947 \u0938\u092e\u0941\u0926\u094d\u0930 \u092e\u0947\u0902 \u0938\u092b\u0932 \u092a\u0930\u0940\u0915\u094d\u0937\u0923 \u0915\u093f\u090f",
           "summary": "",
           "categories": [
             "General Economic"
@@ -3835,19 +3849,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354914",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355222",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-E4B6C3D2A2",
-          "canonical_title": "\u0909\u0930\u094d\u0935\u0930\u0915 \u0935\u093f\u092d\u093e\u0917 \u0915\u0940 \u0930\u093e\u091c\u092d\u093e\u0937\u093e \u0939\u093f\u0902\u0926\u0940 \u0915\u0947 \u0915\u094d\u0937\u0947\u0924\u094d\u0930 \u092e\u0947\u0902 \u0909\u0932\u094d\u0932\u0947\u0916\u0928\u0940\u092f \u092a\u094d\u0930\u0917\u0924\u093f \u090f\u0935\u0902 \u0909\u092a\u0932\u092c\u094d\u0927\u093f\u092f\u093e\u0902",
+          "event_id": "EVT-38B2B1B59F",
+          "canonical_title": "\u092e\u0939\u093f\u0932\u093e \u090f\u0935\u0902 \u092c\u093e\u0932 \u0935\u093f\u0915\u093e\u0938 \u092e\u0902\u0924\u094d\u0930\u093e\u0932\u092f \u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f \u0938\u094d\u0924\u0930 \u092a\u0930 \u2018\u0935\u0940\u0930 \u092c\u093e\u0932 \u0926\u093f\u0935\u0938\u2019 \u092e\u0928\u093e\u090f\u0917\u093e; \u0915\u0932 \u2018\u092a\u094d\u0930\u0927\u093e\u0928\u092e\u0902\u0924\u094d\u0930\u0940 \u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f \u092c\u093e\u0932 \u092a\u0941\u0930\u0938\u094d\u0915\u093e\u0930\u2019 \u092a\u094d\u0930\u0926\u093e\u0928 \u0915\u093f\u090f \u091c\u093e\u090f\u0902\u0917\u0947",
           "summary": "",
           "categories": [
             "General Economic"
@@ -3862,19 +3876,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354914",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355238",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-8CAF9FD84C",
-          "canonical_title": "\u0915\u094b\u0932\u0915\u093e\u0924\u093e \u092e\u0947\u0902 \u092a\u094d\u0930\u0925\u092e \u0935\u093f\u0936\u094d\u0935 \u0917\u093f\u0930\u092e\u093f\u091f\u093f\u092f\u093e \u0916\u0947\u0932\u094b\u0902 \u0915\u0947 \u0936\u0941\u092d\u093e\u0930\u0902\u092d \u092a\u0930 \u092a\u0936\u094d\u091a\u093f\u092e \u092c\u0902\u0917\u093e\u0932 \u0915\u0947 \u092e\u0941\u0916\u094d\u092f\u092e\u0902\u0924\u094d\u0930\u0940 \u0936\u0941\u092d\u0947\u0902\u0926\u0941 \u0905\u0927\u093f\u0915\u093e\u0930\u0940 \u0928\u0947 \u0915\u0939\u093e \u2018\u092d\u093e\u0930\u0924\u0940\u092f \u0935\u093f\u0930\u093e\u0938\u0924 \u0915\u094b \u092a\u094d\u0930\u092e\u0941\u0916\u0924\u093e \u0938\u0947 \u0938\u093e\u092e\u0928\u0947 \u0932\u093e\u0928\u0947 \u0915\u093e \u090f\u0915 \u092c\u0921\u093c\u093e \u092a\u094d\u0930\u092f\u093e\u0938\u2019",
+          "event_id": "EVT-0B0D2AEA1A",
+          "canonical_title": "\u092a\u094d\u0930\u0927\u093e\u0928\u092e\u0902\u0924\u094d\u0930\u0940 26-27 \u0926\u093f\u0938\u0902\u092c\u0930 \u0915\u094b \u0926\u093f\u0932\u094d\u0932\u0940 \u092e\u0947\u0902 \u092e\u0941\u0916\u094d\u092f \u0938\u091a\u093f\u0935\u094b\u0902 \u0915\u0947 \u091b\u0920\u0947 \u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f \u0938\u092e\u094d\u092e\u0947\u0932\u0928 \u0915\u0940 \u0905\u0927\u094d\u092f\u0915\u094d\u0937\u0924\u093e \u0915\u0930\u0947\u0902\u0917\u0947",
           "summary": "",
           "categories": [
             "General Economic"
@@ -3889,19 +3903,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355014",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355221",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-B45EA871B7",
-          "canonical_title": "\u0938\u0902\u0938\u0926 \u092e\u0947\u0902 \u092a\u094d\u0930\u0936\u094d\u0928: \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0935\u093f\u0924\u094d\u0924\u092a\u094b\u0937\u0923 \u0938\u0947 \u0915\u093f\u090f \u0917\u090f \u0905\u0928\u0941\u0938\u0902\u0927\u093e\u0928 \u0915\u094b \u0935\u094d\u092f\u093e\u0935\u0938\u093e\u092f\u093f\u0915 \u0909\u092a\u092f\u094b\u0917\u094b\u0902 \u092e\u0947\u0902 \u092c\u0926\u0932\u0928\u093e",
+          "event_id": "EVT-C06FF78E91",
+          "canonical_title": "\u0935\u0930\u094d\u0937\u093e\u0902\u0924 \u0938\u092e\u0940\u0915\u094d\u0937\u093e 2026: \u0928\u0935\u0940\u0928 \u0914\u0930 \u0928\u0935\u0940\u0915\u0930\u0923\u0940\u092f \u090a\u0930\u094d\u091c\u093e \u092e\u0902\u0924\u094d\u0930\u093e\u0932\u092f",
           "summary": "",
           "categories": [
             "General Economic"
@@ -3916,19 +3930,46 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354981",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355239",
+          "reliability_tier": "S1",
+          "source_count": 3,
+          "independent_sources": 1
+        },
+        {
+          "event_id": "EVT-913BB92BDD",
+          "canonical_title": "\u0936\u0939\u0930\u0940 \u0905\u0935\u0938\u0902\u0930\u091a\u0928\u093e \u0915\u0947 \u0935\u093f\u0924\u094d\u0924\u092a\u094b\u0937\u0923 \u0915\u0947 \u0932\u093f\u090f \u0915\u093e\u0930\u094d\u092c\u0928 \u0915\u094d\u0930\u0947\u0921\u093f\u091f \u0915\u093e \u0932\u093e\u092d \u0909\u0920\u093e\u0928\u0947 \u0939\u0947\u0924\u0941 \u0906\u0935\u093e\u0938\u0928 \u0914\u0930 \u0936\u0939\u0930\u0940 \u0915\u093e\u0930\u094d\u092f \u092e\u0902\u0924\u094d\u0930\u093e\u0932\u092f \u0928\u0947 \u0936\u0939\u0930\u0940 \u0938\u094d\u0925\u093e\u0928\u0940\u092f \u0928\u093f\u0915\u093e\u092f\u094b\u0902 \u0915\u0940 \u0915\u094d\u0937\u092e\u0924\u093e \u0915\u094b \u092e\u091c\u092c\u0942\u0924 \u0915\u093f\u092f\u093e",
+          "summary": "",
+          "categories": [
+            "General Economic"
+          ],
+          "country": "Global",
+          "entities": {
+            "countries": [
+              "Global"
+            ],
+            "commodities": [],
+            "amounts": []
+          },
+          "status": "ANNOUNCED",
+          "tender_stage": "",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
+          "primary_source_id": "pib_india",
+          "primary_source_name": "Press Information Bureau (PIB India)",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355176",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-9C5AD8C04A",
-          "canonical_title": "\u091f\u094d\u0930\u093e\u0908 \u0928\u0947 \u0905\u0915\u094d\u091f\u0942\u092c\u0930 2026 \u0915\u0947 \u0926\u094c\u0930\u093e\u0928 \u0924\u093f\u0930\u0941\u092a\u0924\u093f \u0936\u0939\u0930 \u0914\u0930 \u0906\u0938-\u092a\u093e\u0938 \u0915\u0947 \u0907\u0932\u093e\u0915\u094b\u0902 \u092e\u0947\u0902 \u0915\u093f\u090f \u0917\u090f \u2018\u0907\u0902\u0921\u093f\u092a\u0947\u0902\u0921\u0947\u0902\u091f \u0921\u094d\u0930\u093e\u0907\u0935 \u091f\u0947\u0938\u094d\u091f\u2019 (\u0906\u0908\u0921\u0940\u091f\u0940) \u0915\u0947 \u0928\u093f\u0937\u094d\u0915\u0930\u094d\u0937\u094b\u0902 \u0915\u094b \u091c\u093e\u0930\u0940 \u0915\u093f\u092f\u093e",
+          "event_id": "EVT-2FF454703D",
+          "canonical_title": "\u0909\u0928\u0915\u0940 \u092a\u094d\u0930\u0917\u0924\u093f, \u092d\u093e\u0930\u0924 \u0915\u0940 \u092a\u094d\u0930\u0917\u0924\u093f",
           "summary": "",
           "categories": [
             "General Economic"
@@ -3943,19 +3984,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355001",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355143",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-C1DE24F62F",
-          "canonical_title": "\u0938\u0902\u0938\u0926\u0940\u092f \u092a\u094d\u0930\u0936\u094d\u0928: \u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f \u0915\u094d\u0935\u093e\u0902\u091f\u092e \u092e\u093f\u0936\u0928 \u0915\u0947 \u0924\u0939\u0924 \u0939\u0941\u0908 \u092a\u094d\u0930\u0917\u0924\u093f \u0915\u0940 \u0938\u094d\u0925\u093f\u0924\u093f",
+          "event_id": "EVT-B578F945D4",
+          "canonical_title": "\u092a\u094d\u0930\u0927\u093e\u0928\u092e\u0902\u0924\u094d\u0930\u0940 \u0928\u0947 \u0915\u094d\u0930\u093f\u0938\u092e\u0938 \u0915\u0947 \u0905\u0935\u0938\u0930 \u092a\u0930 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u090f\u0901 \u0926\u0940\u0902",
           "summary": "",
           "categories": [
             "General Economic"
@@ -3970,19 +4011,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354956",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355173",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-BAB6D97355",
-          "canonical_title": "\u0938\u0902\u0938\u0926\u0940\u092f \u092a\u094d\u0930\u0936\u094d\u0928: \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0927\u0928 \u0938\u0947 \u0935\u093f\u0924\u094d\u0924\u092a\u094b\u0937\u093f\u0924 \u0905\u0928\u0941\u0938\u0902\u0927\u093e\u0928 \u092a\u0930\u093f\u092f\u094b\u091c\u0928\u093e\u0913\u0902 \u0915\u0947 \u0932\u093f\u090f \u091c\u093e\u0930\u0940 \u0905\u0928\u0941\u0926\u093e\u0928 \u0915\u0947 \u0909\u092a\u092f\u094b\u0917\u093f\u0924\u093e \u092a\u094d\u0930\u092e\u093e\u0923-\u092a\u0924\u094d\u0930 \u092a\u094d\u0930\u0938\u094d\u0924\u0941\u0924 \u0928 \u0915\u093f\u090f \u091c\u093e\u0928\u0947 \u0915\u093e \u092e\u093e\u092e\u0932\u093e",
+          "event_id": "EVT-29A6EC391F",
+          "canonical_title": "\u092a\u094d\u0930\u0927\u093e\u0928\u092e\u0902\u0924\u094d\u0930\u0940 \u0928\u0947 \u092d\u094c\u0924\u093f\u0915 \u0938\u0902\u092a\u0926\u093e \u0938\u0947 \u092a\u0930\u0947 \u0905\u092e\u0942\u0932\u094d\u092f \u0928\u093f\u0927\u093f\u092f\u094b\u0902 \u0915\u094b \u0930\u0947\u0916\u093e\u0902\u0915\u093f\u0924 \u0915\u0930\u0924\u0947 \u0939\u0941\u090f \u090f\u0915 \u0938\u0902\u0938\u094d\u0915\u0943\u0924 \u0938\u0941\u092d\u093e\u0937\u093f\u0924\u092e\u094d \u0938\u093e\u091d\u093e \u0915\u093f\u092f\u093e",
           "summary": "",
           "categories": [
             "General Economic"
@@ -3997,19 +4038,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355017",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355171",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-F47206AA73",
-          "canonical_title": "\u0917\u0941\u091c\u0930\u093e\u0924 \u0928\u0947 ECOFIX\u00ae \u0924\u0915\u0928\u0940\u0915 \u092a\u0930 \u0924\u094d\u0930\u093f\u092a\u0915\u094d\u0937\u0940\u092f \u0938\u092e\u091d\u094c\u0924\u0947 \u0915\u0947 \u092e\u093e\u0927\u094d\u092f\u092e \u0938\u0947 \u091f\u093f\u0915\u093e\u090a \u0938\u0921\u093c\u0915 \u0905\u0935\u0938\u0902\u0930\u091a\u0928\u093e \u0915\u094b \u0906\u0917\u0947 \u092c\u0922\u093c\u093e\u092f\u093e",
+          "event_id": "EVT-ACA243F2FE",
+          "canonical_title": "\u092a\u094d\u0930\u0927\u093e\u0928\u092e\u0902\u0924\u094d\u0930\u0940 \u0928\u0947 \u092d\u093e\u0930\u0924 \u0930\u0924\u094d\u0928 \u092e\u0939\u093e\u092e\u0928\u093e \u092a\u0902\u0921\u093f\u0924 \u092e\u0926\u0928 \u092e\u094b\u0939\u0928 \u092e\u093e\u0932\u0935\u0940\u092f \u0915\u094b \u0909\u0928\u0915\u0940 \u091c\u092f\u0902\u0924\u0940 \u092a\u0930 \u0936\u094d\u0930\u0926\u094d\u0927\u093e\u0902\u091c\u0932\u093f \u0905\u0930\u094d\u092a\u093f\u0924 \u0915\u0940",
           "summary": "",
           "categories": [
             "General Economic"
@@ -4024,19 +4065,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354972",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355167",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-6B2550D873",
-          "canonical_title": "\u0915\u0947\u0902\u0926\u094d\u0930\u0940\u092f \u0917\u0943\u0939 \u090f\u0935\u0902 \u0938\u0939\u0915\u093e\u0930\u093f\u0924\u093e \u092e\u0902\u0924\u094d\u0930\u0940 \u0936\u094d\u0930\u0940 \u0905\u092e\u093f\u0924 \u0936\u093e\u0939 \u0928\u0947 \u0906\u091c \u092e\u0927\u094d\u092f \u092a\u094d\u0930\u0926\u0947\u0936 \u0915\u0947 \u0917\u094d\u0935\u093e\u0932\u093f\u092f\u0930 \u092e\u0947\u0902 \u0926\u0947\u0936 \u0915\u0947 \u092a\u0939\u0932\u0947 \u091f\u0947\u0932\u0940\u0915\u0949\u092e \u092e\u0948\u0928\u094d\u092f\u0941\u092b\u0948\u0915\u094d\u091a\u0930\u093f\u0902\u0917 \u091c\u094b\u0928 (TMZ) \u0915\u093e \u092d\u0942\u092e\u093f\u092a\u0942\u091c\u0928 \u0915\u093f\u092f\u093e",
+          "event_id": "EVT-52EB4179C6",
+          "canonical_title": "\u092a\u094d\u0930\u0927\u093e\u0928\u092e\u0902\u0924\u094d\u0930\u0940 \u0928\u0947 \u092a\u0942\u0930\u094d\u0935 \u092a\u094d\u0930\u0927\u093e\u0928\u092e\u0902\u0924\u094d\u0930\u0940 \u0914\u0930 \u092d\u093e\u0930\u0924 \u0930\u0924\u094d\u0928 \u0936\u094d\u0930\u0940 \u0905\u091f\u0932 \u092c\u093f\u0939\u093e\u0930\u0940 \u0935\u093e\u091c\u092a\u0947\u092f\u0940 \u0915\u094b \u0909\u0928\u0915\u0940 \u091c\u092f\u0902\u0924\u0940 \u092a\u0930 \u0936\u094d\u0930\u0926\u094d\u0927\u093e\u0902\u091c\u0932\u093f \u0926\u0940",
           "summary": "",
           "categories": [
             "General Economic"
@@ -4051,19 +4092,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354891",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355168",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-64D05005F4",
-          "canonical_title": "\u092a\u0924\u094d\u0924\u0928, \u092a\u094b\u0924 \u092a\u0930\u093f\u0935\u0939\u0928 \u0914\u0930 \u091c\u0932\u092e\u093e\u0930\u094d\u0917 \u0930\u093e\u091c\u094d\u092f \u092e\u0902\u0924\u094d\u0930\u0940 \u0928\u0947 \u092a\u093e\u0902\u091a \u0915\u0947\u0902\u0926\u094d\u0930 \u0936\u093e\u0938\u093f\u0924 \u092a\u094d\u0930\u0926\u0947\u0936\u094b\u0902 \u092e\u0947\u0902 \u0928\u094c\u0935\u0939\u0928 \u0905\u0935\u0938\u0902\u0930\u091a\u0928\u093e \u0935\u093f\u0915\u093e\u0938 \u092a\u0930 \u0938\u092e\u0940\u0915\u094d\u0937\u093e \u092c\u0948\u0920\u0915 \u0915\u0940 \u0905\u0927\u094d\u092f\u0915\u094d\u0937\u0924\u093e \u0915\u0940",
+          "event_id": "EVT-9498FF1521",
+          "canonical_title": "\u0921\u0940\u0906\u0930\u0906\u0908 \u0928\u0947 615 \u0915\u093f\u0932\u094b\u0917\u094d\u0930\u093e\u092e \u0938\u0947 \u0905\u0927\u093f\u0915 \u0938\u094d\u092f\u0942\u0921\u094b\u090f\u092b\u0947\u0921\u094d\u0930\u093f\u0928/ \u090f\u092b\u0947\u0921\u094d\u0930\u093f\u0928, 2 \u0915\u093f\u0932\u094b\u0917\u094d\u0930\u093e\u092e \u090f\u092e\u094d\u092b\u0947\u091f\u093e\u092e\u093e\u0907\u0928 \u0914\u0930 41 \u0915\u093f\u0932\u094b\u0917\u094d\u0930\u093e\u092e \u0938\u0947 \u0905\u0927\u093f\u0915 \u092c\u094d\u092f\u0942\u091f\u093e\u0932\u092c\u093f\u091f\u0932 \u092b\u0949\u0930\u094d\u092e\u0942\u0932\u0947\u0936\u0928 \u091c\u092c\u094d\u0924 \u0915\u093f\u090f; \u090f\u0915 \u0936\u0916\u094d\u0938 \u0915\u094b \u0917\u093f\u0930\u092b\u094d\u0924\u093e\u0930 \u0915\u093f\u092f\u093e \u0917\u092f\u093e",
           "summary": "",
           "categories": [
             "General Economic"
@@ -4078,19 +4119,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354964",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355144",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-2F2280224A",
-          "canonical_title": "\u201c\u0911\u0928\u0932\u093e\u0907\u0928 \u0928\u0941\u0915\u0938\u093e\u0928\u094b\u0902 \u0915\u0947 \u0916\u093f\u0932\u093e\u092b \u0932\u094b\u0917\u094b\u0902 \u0915\u094b \u0906\u0935\u093e\u091c\u093c \u0909\u0920\u093e\u0928\u0940 \u091a\u093e\u0939\u093f\u090f\u201d: \u0907\u0932\u0947\u0915\u094d\u091f\u094d\u0930\u0949\u0928\u093f\u0915\u0940 \u0914\u0930 \u0938\u0942\u091a\u0928\u093e \u092a\u094d\u0930\u094c\u0926\u094d\u092f\u094b\u0917\u093f\u0915\u0940 \u092e\u0902\u0924\u094d\u0930\u0940 \u0936\u094d\u0930\u0940 \u0905\u0936\u094d\u0935\u093f\u0928\u0940 \u0935\u0948\u0937\u094d\u0923\u0935",
+          "event_id": "EVT-8721C2D99F",
+          "canonical_title": "\u0921\u0940\u0906\u0930\u0906\u0908 \u0928\u0947 \u0905\u0938\u092e \u092e\u0947\u0902 18 \u0915\u093f\u0932\u094b\u0917\u094d\u0930\u093e\u092e \u092e\u0947\u0925\u0902\u092b\u0947\u091f\u093e\u092e\u093e\u0907\u0928 \u0915\u0940 \u0917\u094b\u0932\u093f\u092f\u093e\u0902 \u091c\u092c\u094d\u0924 \u0915\u0940\u0902; \u0924\u0940\u0928 \u0936\u0916\u094d\u0938 \u0917\u093f\u0930\u092b\u094d\u0924\u093e\u0930",
           "summary": "",
           "categories": [
             "General Economic"
@@ -4105,19 +4146,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354959",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355139",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-B1D59C13EE",
-          "canonical_title": "\u0938\u093e\u092e\u093e\u091c\u093f\u0915 \u0928\u094d\u092f\u093e\u092f \u0914\u0930 \u0905\u0927\u093f\u0915\u093e\u0930\u093f\u0924\u093e \u092e\u0902\u0924\u094d\u0930\u093e\u0932\u092f \u0928\u0947 \u092d\u0930\u094d\u0924\u093f\u092f\u094b\u0902 \u092e\u0947\u0902 \u0906\u0930\u0915\u094d\u0937\u0923 \u0938\u0902\u092c\u0902\u0927\u0940 \u092a\u094d\u0930\u093e\u0935\u0927\u093e\u0928\u094b\u0902 \u0915\u094b \u0932\u093e\u0917\u0942 \u0915\u0930\u0928\u0947 \u0915\u0940 \u0930\u093e\u091c\u094d\u092f \u0938\u0930\u0915\u093e\u0930\u094b\u0902 \u0915\u0940 \u091c\u093f\u092e\u094d\u092e\u0947\u0926\u093e\u0930\u0940 \u0915\u0947 \u0938\u0902\u092c\u0902\u0927 \u092e\u0947\u0902 \u0938\u094d\u092a\u0937\u094d\u091f\u0940\u0915\u0930\u0923 \u0926\u093f\u092f\u093e",
+          "event_id": "EVT-9FD95CE7CD",
+          "canonical_title": "\u092e\u0924\u094d\u0938\u094d\u092f\u092a\u093e\u0932\u0928, \u092a\u0936\u0941\u092a\u093e\u0932\u0928 \u0914\u0930 \u0921\u0947\u092f\u0930\u0940 \u092e\u0902\u0924\u094d\u0930\u093e\u0932\u092f, \u092d\u093e\u0930\u0924 \u0938\u0930\u0915\u093e\u0930 \u0915\u0940 \u0938\u0902\u092f\u0941\u0915\u094d\u0924 \u0939\u093f\u0902\u0926\u0940 \u0938\u0932\u093e\u0939\u0915\u093e\u0930 \u0938\u092e\u093f\u0924\u093f \u0915\u0940 \u091a\u0924\u0941\u0930\u094d\u0925 \u092c\u0948\u0920\u0915 \u0915\u093e \u0906\u092f\u094b\u091c\u0928",
           "summary": "",
           "categories": [
             "General Economic"
@@ -4132,19 +4173,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354913",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355098",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-B515380EF8",
-          "canonical_title": "\u0938\u0921\u093c\u0915 \u0926\u0941\u0930\u094d\u0918\u091f\u0928\u093e \u092a\u0940\u0921\u093c\u093f\u0924\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f \u0915\u0948\u0936\u0932\u0947\u0938 \u0909\u092a\u091a\u093e\u0930",
+          "event_id": "EVT-5E9B9574B4",
+          "canonical_title": "\u092a\u0947\u091f\u094d\u0930\u094b\u0932\u093f\u092f\u092e \u090f\u0935\u0902 \u092a\u094d\u0930\u093e\u0915\u0943\u0924\u093f\u0915 \u0917\u0948\u0938 \u0930\u093e\u091c\u094d\u092f \u092e\u0902\u0924\u094d\u0930\u0940 \u0936\u094d\u0930\u0940 \u0938\u0941\u0930\u0947\u0936 \u0917\u094b\u092a\u0940 \u0928\u0947 \u0921\u0940\u092a\u0940\u090f\u0928\u091c\u0940 \u0915\u0928\u0947\u0915\u094d\u0936\u0928 \u0915\u0940 \u092a\u094d\u0930\u0917\u0924\u093f \u0915\u094b \u0932\u0947\u0915\u0930 \u092c\u093f\u0928\u093e \u0935\u093f\u0927\u093e\u092f\u093f\u0915\u093e \u0935\u093e\u0932\u0947 \u0915\u0947\u0928\u094d\u0926\u094d\u0930 \u0936\u093e\u0938\u093f\u0924 \u092a\u094d\u0930\u0926\u0947\u0936\u094b\u0902 \u0915\u0947 \u0938\u093e\u0925 \u092a\u0939\u0932\u0940 \u0928\u093f\u0917\u0930\u093e\u0928\u0940 \u0914\u0930 \u0938\u092e\u0940\u0915\u094d\u0937\u093e \u092c\u0948\u0920\u0915 \u0915\u0940 \u0905\u0927\u094d\u092f\u0915\u094d\u0937\u0924\u093e \u0915\u0940",
           "summary": "",
           "categories": [
             "General Economic"
@@ -4159,19 +4200,19 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354922",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355121",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
         },
         {
-          "event_id": "EVT-66A7A3E651",
-          "canonical_title": "\u091c\u0928\u091c\u093e\u0924\u0940\u092f \u0938\u092e\u0941\u0926\u093e\u092f\u094b\u0902 \u0926\u094d\u0935\u093e\u0930\u093e \u0938\u0902\u0930\u0915\u094d\u0937\u093f\u0924 \u0914\u0937\u0927\u0940\u092f \u091c\u0921\u093c\u0940-\u092c\u0942\u091f\u093f\u092f\u094b\u0902 \u0914\u0930 \u0935\u0928-\u0906\u0927\u093e\u0930\u093f\u0924 \u0909\u092a\u091a\u093e\u0930\u094b\u0902 \u0915\u0947 \u092a\u093e\u0930\u0902\u092a\u0930\u093f\u0915 \u091c\u094d\u091e\u093e\u0928 \u0915\u093e \u0935\u0948\u091c\u094d\u091e\u093e\u0928\u093f\u0915 \u092a\u094d\u0930\u0932\u0947\u0916\u0928",
+          "event_id": "EVT-08667B46B8",
+          "canonical_title": "\u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f \u092e\u093e\u0928\u0935 \u0905\u0927\u093f\u0915\u093e\u0930 \u0906\u092f\u094b\u0917, \u092d\u093e\u0930\u0924 \u0915\u0940 \u092a\u0942\u0930\u094d\u0923 \u0906\u092f\u094b\u0917 \u091c\u0942\u0930\u0940 \u0928\u0947 \u0935\u0948\u0927 \u092a\u093e\u0908 \u0917\u0908 328 \u092a\u094d\u0930\u0935\u093f\u0937\u094d\u091f\u093f\u092f\u094b\u0902 \u092e\u0947\u0902 \u0938\u0947 \u091b\u0939 \u092a\u0941\u0930\u0938\u094d\u0915\u093e\u0930-\u0935\u093f\u091c\u0947\u0924\u093e \u092b\u093f\u0932\u094d\u092e\u094b\u0902 \u0915\u093e \u091a\u092f\u0928 \u0915\u093f\u092f\u093e",
           "summary": "",
           "categories": [
             "General Economic"
@@ -4186,93 +4227,12 @@
           },
           "status": "ANNOUNCED",
           "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "event_date": "2026-12-25",
+          "published_at": "2026-12-25T16:18:38.024316+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "pib_india",
           "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354997",
-          "reliability_tier": "S1",
-          "source_count": 1,
-          "independent_sources": 1
-        },
-        {
-          "event_id": "EVT-234E7FB549",
-          "canonical_title": "\u0909\u092a\u092d\u094b\u0915\u094d\u0924\u093e \u0938\u0902\u0930\u0915\u094d\u0937\u0923 \u0915\u0947 \u0932\u093f\u090f \u092a\u094d\u0930\u094c\u0926\u094d\u092f\u094b\u0917\u093f\u0915\u0940 \u0915\u094b \u092a\u094d\u0930\u094b\u0924\u094d\u0938\u093e\u0939\u0928: \u0915\u0947\u0902\u0926\u094d\u0930\u0940\u092f \u092e\u0902\u0924\u094d\u0930\u0940 \u0936\u094d\u0930\u0940 \u092a\u094d\u0930\u0932\u094d\u0939\u093e\u0926 \u091c\u094b\u0936\u0940 \u0928\u0947 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0909\u0924\u094d\u092a\u093e\u0926\u094b\u0902 \u0914\u0930 \u0924\u094d\u0935\u0930\u093f\u0924 \u0936\u093f\u0915\u093e\u092f\u0924 \u0928\u093f\u0935\u093e\u0930\u0923 \u0915\u0947 \u0932\u093f\u090f \u092a\u094d\u0930\u0924\u093f\u092c\u0926\u094d\u0927\u0924\u093e \u0915\u0940 \u092a\u0941\u0937\u094d\u091f\u093f \u0915\u0940",
-          "summary": "",
-          "categories": [
-            "General Economic"
-          ],
-          "country": "Global",
-          "entities": {
-            "countries": [
-              "Global"
-            ],
-            "commodities": [],
-            "amounts": []
-          },
-          "status": "ANNOUNCED",
-          "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
-          "primary_source_id": "pib_india",
-          "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354927",
-          "reliability_tier": "S1",
-          "source_count": 1,
-          "independent_sources": 1
-        },
-        {
-          "event_id": "EVT-9839C7F340",
-          "canonical_title": "\u0915\u0947\u0902\u0926\u094d\u0930 \u0938\u0930\u0915\u093e\u0930 \u092e\u0947\u0902 \u0935\u093f\u092d\u093f\u0928\u094d\u0928 \u092a\u0926\u094b\u0902 \u092a\u0930 \u0938\u0940\u0927\u0940 \u092d\u0930\u094d\u0924\u0940",
-          "summary": "",
-          "categories": [
-            "General Economic"
-          ],
-          "country": "Global",
-          "entities": {
-            "countries": [
-              "Global"
-            ],
-            "commodities": [],
-            "amounts": []
-          },
-          "status": "ANNOUNCED",
-          "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
-          "primary_source_id": "pib_india",
-          "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354844",
-          "reliability_tier": "S1",
-          "source_count": 1,
-          "independent_sources": 1
-        },
-        {
-          "event_id": "EVT-384A787C0D",
-          "canonical_title": "\u0915\u0947\u0902\u0926\u094d\u0930\u0940\u092f \u091c\u0928\u091c\u093e\u0924\u0940\u092f \u0915\u093e\u0930\u094d\u092f \u092e\u0902\u0924\u094d\u0930\u0940 \u0928\u0947 \u0917\u0930\u0940\u092c\u0940 \u0909\u0928\u094d\u092e\u0942\u0932\u0928 \u092e\u0947\u0902 \u092d\u093e\u0930\u0924 \u0915\u0940 \u0936\u093e\u0928\u0926\u093e\u0930 \u0909\u092a\u0932\u092c\u094d\u0927\u093f \u092a\u0930 \u0906\u092f\u094b\u091c\u093f\u0924 \u0938\u092e\u093e\u0930\u094b\u0939 \u0915\u094b \u0938\u0902\u092c\u094b\u0927\u093f\u0924 \u0915\u093f\u092f\u093e",
-          "summary": "",
-          "categories": [
-            "General Economic"
-          ],
-          "country": "Global",
-          "entities": {
-            "countries": [
-              "Global"
-            ],
-            "commodities": [],
-            "amounts": []
-          },
-          "status": "ANNOUNCED",
-          "tender_stage": "",
-          "event_date": "2026-12-24",
-          "published_at": "2026-12-24T22:52:46.268904+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
-          "primary_source_id": "pib_india",
-          "primary_source_name": "Press Information Bureau (PIB India)",
-          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354945",
+          "primary_url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355119",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
@@ -4296,7 +4256,7 @@
           "tender_stage": "",
           "event_date": "2026-12-24",
           "published_at": "2026-12-24T18:45:00+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "rbi_press",
           "primary_source_name": "Reserve Bank of India (RBI Press Releases)",
           "primary_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64255",
@@ -4323,7 +4283,7 @@
           "tender_stage": "",
           "event_date": "2026-12-24",
           "published_at": "2026-12-24T18:20:00+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "rbi_press",
           "primary_source_name": "Reserve Bank of India (RBI Press Releases)",
           "primary_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64254",
@@ -4350,7 +4310,7 @@
           "tender_stage": "",
           "event_date": "2026-12-24",
           "published_at": "2026-12-24T17:15:00+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "rbi_press",
           "primary_source_name": "Reserve Bank of India (RBI Press Releases)",
           "primary_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64253",
@@ -4377,7 +4337,7 @@
           "tender_stage": "",
           "event_date": "2026-12-24",
           "published_at": "2026-12-24T17:05:00+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "rbi_press",
           "primary_source_name": "Reserve Bank of India (RBI Press Releases)",
           "primary_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64252",
@@ -4404,10 +4364,64 @@
           "tender_stage": "",
           "event_date": "2026-12-24",
           "published_at": "2026-12-24T16:25:00+05:30",
-          "collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
           "primary_source_id": "rbi_press",
           "primary_source_name": "Reserve Bank of India (RBI Press Releases)",
           "primary_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64251",
+          "reliability_tier": "S1",
+          "source_count": 1,
+          "independent_sources": 1
+        },
+        {
+          "event_id": "EVT-49A25D761A",
+          "canonical_title": "Government Stock - Auction Results: Cut-off",
+          "summary": "6.20% GS 2029* 6.57% GS 2033 7.63% GS 2056 7.50% GOI SGrB 2056 I. Notified Amount \u20b99,000 crore \u20b912,000 crore \u20b99,000 crore \u20b93,000 crore II. Cut off Price (\u20b9) / Implicit Yield at cut-off 98.23/6.9419% 96.59/7.2236% 98.86/7.7269% 97.69/7.6982% III. Amount accepted in the auction \u20b92,619.957 crore \u20b912,000 crore \u20b99,000 crore \u20b93,000 crore IV. Devolvement on Primary Dealers NIL NIL NIL NIL * Partial amoun",
+          "categories": [
+            "General Economic"
+          ],
+          "country": "Global",
+          "entities": {
+            "countries": [
+              "Global"
+            ],
+            "commodities": [],
+            "amounts": []
+          },
+          "status": "ANNOUNCED",
+          "tender_stage": "",
+          "event_date": "2026-12-24",
+          "published_at": "2026-12-24T14:15:00+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
+          "primary_source_id": "rbi_press",
+          "primary_source_name": "Reserve Bank of India (RBI Press Releases)",
+          "primary_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64249",
+          "reliability_tier": "S1",
+          "source_count": 2,
+          "independent_sources": 1
+        },
+        {
+          "event_id": "EVT-727F308543",
+          "canonical_title": "Result of Underwriting Auction conducted on December 24, 2026",
+          "summary": "In the underwriting auction conducted on December 24, 2026, for Additional Competitive Underwriting (ACU) of the undernoted Government securities, the Reserve Bank of India has set the cut-off rate for underwriting commission payable to Primary Dealers as given below: Nomenclature of the Security Notified Amount (\u20b9 crore) Minimum Underwriting Commitment (MUC) Amount (\u20b9 crore) Additional Competitiv",
+          "categories": [
+            "General Economic"
+          ],
+          "country": "India",
+          "entities": {
+            "countries": [
+              "India"
+            ],
+            "commodities": [],
+            "amounts": []
+          },
+          "status": "ANNOUNCED",
+          "tender_stage": "",
+          "event_date": "2026-12-24",
+          "published_at": "2026-12-24T10:00:00+05:30",
+          "collected_at": "2026-12-25T16:18:38.024316+05:30",
+          "primary_source_id": "rbi_press",
+          "primary_source_name": "Reserve Bank of India (RBI Press Releases)",
+          "primary_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64248",
           "reliability_tier": "S1",
           "source_count": 1,
           "independent_sources": 1
@@ -4440,12 +4454,12 @@
             "EVT-2304EF45A5",
             "EVT-D313A9A986",
             "EVT-C3F4E96B1F",
-            "EVT-C5355416CD",
-            "EVT-DC5C201CF0",
-            "EVT-6FEACAC7BB",
+            "EVT-F973A116FA",
+            "EVT-61AD7A15B7",
             "EVT-F49BEB256A",
             "EVT-DCCDBA943D",
             "EVT-E927B5EAE2",
+            "EVT-9316E46A92",
             "EVT-778A61B2C8",
             "EVT-0ACEE319FE",
             "EVT-6B983B6C45"
@@ -4464,12 +4478,12 @@
             "EVT-49A25D761A",
             "EVT-5CEA509CFB",
             "EVT-07A27A47F2",
-            "EVT-21B5B4E515",
-            "EVT-EF3A6461AC",
-            "EVT-16CD63EC4B",
+            "EVT-E4E7C41D70",
+            "EVT-6659AE0D9A",
+            "EVT-7ADE1963BC",
             "EVT-B1E65EC216",
             "EVT-68CBCA24A5",
-            "EVT-C784BEC92E"
+            "EVT-9316E46A92"
           ]
         },
         {
@@ -4487,22 +4501,6 @@
             "EVT-79958ADFD3",
             "EVT-497EDCC05F",
             "EVT-68CBCA24A5"
-          ]
-        },
-        {
-          "theme": "Power Grid / Infrastructure Buildout",
-          "event_count": 4,
-          "signal_strength": "CONVERGING (MULTI-EVENT)",
-          "sample_titles": [
-            "Smallcap stock surges 6% on  \u20b9200 crore fundraise, capex, US entry plans; shares up 174% YTD; buy?",
-            "RVNL dividend: Railway company announces  \u20b91 payout per share; check record date and payment date",
-            "IRCON dividend out! Navratna railway PSU declares payout - Check record date, amount, stock return, and other details"
-          ],
-          "event_ids": [
-            "EVT-D29C02EE1D",
-            "EVT-93B0A8874F",
-            "EVT-AA4A89749A",
-            "EVT-9D3AD9B40A"
           ]
         },
         {
@@ -4526,23 +4524,36 @@
           "event_count": 3,
           "signal_strength": "CONVERGING (MULTI-EVENT)",
           "sample_titles": [
-            "Pulse of the Street: Benchmarks extend weekly losses as foreign investors turn sellers",
+            "Oil Steadies With Little Sign of Harm to Hormuz Flows",
             "Centre collected Rs 3.33 lakh crore in excise on fuel in FY26",
             "Transport fuels to boost Indian influence over global oil demand"
           ],
           "event_ids": [
-            "EVT-C5355416CD",
+            "EVT-FC88DBD3CF",
             "EVT-25B46830E6",
             "EVT-F9AACA035B"
+          ]
+        },
+        {
+          "theme": "Power Grid / Infrastructure Buildout",
+          "event_count": 2,
+          "signal_strength": "CONVERGING (MULTI-EVENT)",
+          "sample_titles": [
+            "Last dividend shares of 2026: RVNL vs IRCON - Which railway PSU stock to buy before record date? Technical targets",
+            "RVNL vs IRFC vs RailTel vs IRCTC: Which railway PSU delivered better dividend in 2026? Cash payout, yield, other details"
+          ],
+          "event_ids": [
+            "EVT-76EEB7BDB1",
+            "EVT-F973A116FA"
           ]
         }
       ],
       "transmission_chains": [
         {
-          "impact_id": "IMP-D7450CFD52",
-          "event_id": "EVT-93B0A8874F",
-          "event_title": "RVNL dividend: Railway company announces  \u20b91 payout per share; check record date and payment date",
-          "event_date": "2026-12-24",
+          "impact_id": "IMP-4C347084B7",
+          "event_id": "EVT-76EEB7BDB1",
+          "event_title": "Last dividend shares of 2026: RVNL vs IRCON - Which railway PSU stock to buy before record date? Technical targets",
+          "event_date": "2026-12-25",
           "primary_source": "LiveMint Markets & Economy RSS",
           "reliability_tier": "S3",
           "relationship_id": "REL_DEFENCE_RAIL_ORDERS",
@@ -4633,10 +4644,10 @@
           ]
         },
         {
-          "impact_id": "IMP-6D3F57A0CF",
-          "event_id": "EVT-AA4A89749A",
-          "event_title": "IRCON dividend out! Navratna railway PSU declares payout - Check record date, amount, stock return, and other details",
-          "event_date": "2026-12-24",
+          "impact_id": "IMP-19388C17DA",
+          "event_id": "EVT-F973A116FA",
+          "event_title": "RVNL vs IRFC vs RailTel vs IRCTC: Which railway PSU delivered better dividend in 2026? Cash payout, yield, other details",
+          "event_date": "2026-12-25",
           "primary_source": "LiveMint Markets & Economy RSS",
           "reliability_tier": "S3",
           "relationship_id": "REL_DEFENCE_RAIL_ORDERS",
@@ -4724,6 +4735,285 @@
           "questions": [
             "Is the announcement only an AoN/proposed tender or an executable work order?",
             "Are key foreign subsystems (engines, semiconductors) available on schedule?"
+          ]
+        },
+        {
+          "impact_id": "IMP-69D016874D",
+          "event_id": "EVT-6659AE0D9A",
+          "event_title": "Dividend, buyback, stock split next week: Vedanta Aluminium, Indian Oil, RVNL among 8 stocks to watch | Record dates",
+          "event_date": "2026-12-25",
+          "primary_source": "LiveMint Markets & Economy RSS",
+          "reliability_tier": "S3",
+          "relationship_id": "REL_METALS_COPPER_AL",
+          "relationship_title": "Copper / Aluminium Supply Restriction or Global Metal Rally",
+          "economic_variable": "LME Copper & Aluminium Realisations",
+          "transmission_chain": "China/global export curbs or mine disruption -> Higher LME copper/aluminium -> Primary producers benefit immediately; cable/transformer makers require contract pass-through checks",
+          "horizon": "Medium-Term (2-12 weeks)",
+          "first_order_positive": [
+            {
+              "symbol": "HINDALCO",
+              "exposure_order": "FIRST_ORDER_POSITIVE",
+              "sector": "NIFTY METAL",
+              "sub_sector": "Integrated Aluminium & Copper",
+              "business_rationale": "LME-linked producer; benefits from global aluminium/copper price increases",
+              "raw_materials": [
+                "Bauxite",
+                "Coal",
+                "Power",
+                "Copper concentrate"
+              ]
+            },
+            {
+              "symbol": "VEDL",
+              "exposure_order": "FIRST_ORDER_POSITIVE",
+              "sector": "NIFTY METAL",
+              "sub_sector": "Diversified Metals & Oil",
+              "business_rationale": "Global LME & Brent beneficiary",
+              "raw_materials": [
+                "Bauxite",
+                "Coal",
+                "Power"
+              ]
+            }
+          ],
+          "second_order_positive": [
+            {
+              "symbol": "BEL",
+              "exposure_order": "SECOND_ORDER_POSITIVE",
+              "sector": "NIFTY INFRA",
+              "sub_sector": "Defence Electronics & Radars",
+              "business_rationale": "Import substitution beneficiary; semiconductor supply sensitive",
+              "raw_materials": [
+                "Semiconductors",
+                "Speciality electronics",
+                "Rare metals"
+              ]
+            }
+          ],
+          "negative_affected": [
+            {
+              "symbol": "POLYCAB",
+              "exposure_order": "NEGATIVE_EXPOSURE",
+              "sector": "NIFTY INFRA",
+              "sub_sector": "Wires, Cables & FMEG",
+              "business_rationale": "Commodity consumer (margin sensitivity if copper spikes rapidly before pass-through)",
+              "raw_materials": [
+                "Copper",
+                "Aluminium",
+                "PVC resin"
+              ]
+            },
+            {
+              "symbol": "SIEMENS",
+              "exposure_order": "NEGATIVE_EXPOSURE",
+              "sector": "NIFTY INFRA",
+              "sub_sector": "Power Transmission, Grid & Industrial Automation",
+              "business_rationale": "Technology parent exports + CRGO steel import sensitive",
+              "raw_materials": [
+                "CRGO electrical steel",
+                "Copper",
+                "Electronic components"
+              ]
+            }
+          ],
+          "questions": [
+            "Is the rally caused by supply curtailment vs genuine industrial demand?",
+            "Can downstream cable/transformer companies pass through higher copper costs cleanly?"
+          ]
+        },
+        {
+          "impact_id": "IMP-3436B7469A",
+          "event_id": "EVT-FC88DBD3CF",
+          "event_title": "Oil Steadies With Little Sign of Harm to Hormuz Flows",
+          "event_date": "2026-12-25",
+          "primary_source": "LiveMint Markets & Economy RSS",
+          "reliability_tier": "S3",
+          "relationship_id": "REL_CRUDE_SURGE",
+          "relationship_title": "Crude Oil Supply Shock / Brent Price Surge",
+          "economic_variable": "Brent Crude Oil & Aviation/Petrochemical Input Costs",
+          "transmission_chain": "Global oil supply tightening -> Higher Brent & ATF/naphtha feedstock -> Upstream producers gain while OMCs (if pump prices freeze), airlines, paint & tyre makers face margin compression",
+          "horizon": "Short to Medium-Term (1-8 weeks)",
+          "first_order_positive": [
+            {
+              "symbol": "ONGC",
+              "exposure_order": "FIRST_ORDER_POSITIVE",
+              "sector": "NIFTY ENERGY",
+              "sub_sector": "Upstream Oil & Gas Exploration",
+              "business_rationale": "Import parity pricing beneficiary on higher Brent crude",
+              "raw_materials": [
+                "Oilfield drilling services",
+                "Rig leases"
+              ]
+            },
+            {
+              "symbol": "VEDL",
+              "exposure_order": "FIRST_ORDER_POSITIVE",
+              "sector": "NIFTY METAL",
+              "sub_sector": "Diversified Metals & Oil",
+              "business_rationale": "Global LME & Brent beneficiary",
+              "raw_materials": [
+                "Bauxite",
+                "Coal",
+                "Power"
+              ]
+            }
+          ],
+          "second_order_positive": [
+            {
+              "symbol": "POWERGRID",
+              "exposure_order": "SECOND_ORDER_POSITIVE",
+              "sector": "NIFTY ENERGY",
+              "sub_sector": "Inter-State Power Transmission",
+              "business_rationale": "Domestic transmission capex beneficiary",
+              "raw_materials": [
+                "Conductors",
+                "Transformers",
+                "EPC"
+              ]
+            },
+            {
+              "symbol": "NTPC",
+              "exposure_order": "SECOND_ORDER_POSITIVE",
+              "sector": "NIFTY ENERGY",
+              "sub_sector": "Power Generation & Renewables",
+              "business_rationale": "Equipment import & domestic coal exposed",
+              "raw_materials": [
+                "Coal",
+                "Solar cells/modules",
+                "Transformers"
+              ]
+            }
+          ],
+          "negative_affected": [
+            {
+              "symbol": "IOC",
+              "exposure_order": "NEGATIVE_EXPOSURE",
+              "sector": "NIFTY ENERGY",
+              "sub_sector": "Oil Refining & Marketing (OMC)",
+              "business_rationale": "Net crude importer; marketing margins compress on sharp crude spikes",
+              "raw_materials": [
+                "Imported Crude Oil"
+              ]
+            },
+            {
+              "symbol": "BPCL",
+              "exposure_order": "NEGATIVE_EXPOSURE",
+              "sector": "NIFTY ENERGY",
+              "sub_sector": "Oil Refining & Marketing (OMC)",
+              "business_rationale": "Crude importer; hurt by sharp Brent spike without retail pass-through",
+              "raw_materials": [
+                "Imported Crude Oil"
+              ]
+            },
+            {
+              "symbol": "ASIANPAINT",
+              "exposure_order": "NEGATIVE_EXPOSURE",
+              "sector": "NIFTY CONSUMER",
+              "sub_sector": "Decorative & Industrial Paints",
+              "business_rationale": "Crude-linked petrochemical input importer",
+              "raw_materials": [
+                "Titanium dioxide",
+                "Crude oil derivatives",
+                "Solvents",
+                "Monomers"
+              ]
+            },
+            {
+              "symbol": "INDIGO",
+              "exposure_order": "NEGATIVE_EXPOSURE",
+              "sector": "NIFTY SERVICES",
+              "sub_sector": "Aviation",
+              "business_rationale": "High sensitivity to Brent crude & INR depreciation",
+              "raw_materials": [
+                "Aviation Turbine Fuel (ATF)",
+                "USD aircraft leases"
+              ]
+            }
+          ],
+          "questions": [
+            "Is OPEC/geopolitical supply shock structural or temporary?",
+            "Are OMCs allowed retail pump pass-through or absorbing marketing losses?",
+            "Do paint/chemical leaders have inventory gains or immediate margin compression?"
+          ]
+        },
+        {
+          "impact_id": "IMP-A75DD383A4",
+          "event_id": "EVT-D88B429D99",
+          "event_title": "Arabica coffee closes down after setting eight-week high",
+          "event_date": "2026-12-25",
+          "primary_source": "LiveMint Markets & Economy RSS",
+          "reliability_tier": "S3",
+          "relationship_id": "REL_AGRI_IRRIGATION_MONSOON",
+          "relationship_title": "Irrigation Programme, Normal Monsoon & Rural/Agri Stimulus",
+          "economic_variable": "Soil Moisture, Rural Disposable Income & Agri Input Demand",
+          "transmission_chain": "Irrigation & favourable monsoon -> 1st-order fertilisers & agri inputs -> 2nd-order tractors, farm equipment, rural credit & consumer demand",
+          "horizon": "Medium-Term (Seasonal / 1-3 months)",
+          "first_order_positive": [
+            {
+              "symbol": "COROMANDEL",
+              "exposure_order": "FIRST_ORDER_POSITIVE",
+              "sector": "NIFTY COMMODITIES",
+              "sub_sector": "Fertilisers & Crop Protection",
+              "business_rationale": "Phosphoric acid importer; benefits from normal monsoon & agri/irrigation capex",
+              "raw_materials": [
+                "Phosphoric acid",
+                "Ammonia",
+                "Rock phosphate"
+              ]
+            },
+            {
+              "symbol": "FACT",
+              "exposure_order": "FIRST_ORDER_POSITIVE",
+              "sector": "NIFTY COMMODITIES",
+              "sub_sector": "Fertilisers & Chemicals",
+              "business_rationale": "LNG / phosphoric acid sensitive",
+              "raw_materials": [
+                "Natural gas / LNG",
+                "Phosphoric acid",
+                "Ammonia"
+              ]
+            }
+          ],
+          "second_order_positive": [
+            {
+              "symbol": "M&M",
+              "exposure_order": "SECOND_ORDER_POSITIVE",
+              "sector": "NIFTY AUTO",
+              "sub_sector": "Tractors & SUVs",
+              "business_rationale": "Rural income & monsoon second-order beneficiary",
+              "raw_materials": [
+                "Steel",
+                "Aluminium",
+                "Castings",
+                "Semiconductors"
+              ]
+            },
+            {
+              "symbol": "SBIN",
+              "exposure_order": "SECOND_ORDER_POSITIVE",
+              "sector": "NIFTY PSU BANK",
+              "sub_sector": "Public Sector Banking",
+              "business_rationale": "Domestic rate & bond-yield MTM beneficiary on rate cuts",
+              "raw_materials": [
+                "Retail CASA deposits",
+                "Govt treasury"
+              ]
+            },
+            {
+              "symbol": "HDFCBANK",
+              "exposure_order": "SECOND_ORDER_POSITIVE",
+              "sector": "NIFTY BANK",
+              "sub_sector": "Private Banking",
+              "business_rationale": "Domestic liquidity & RBI rate-cycle sensitive",
+              "raw_materials": [
+                "Wholesale & CASA funding"
+              ]
+            }
+          ],
+          "negative_affected": [],
+          "questions": [
+            "Are fertiliser NBS subsidy allocations & phosphoric acid costs supportive?",
+            "Does reservoir/rainfall spread match key agricultural belts (South, Central, North India)?"
           ]
         },
         {
@@ -4865,104 +5155,10 @@
           ]
         },
         {
-          "impact_id": "IMP-A21E680C5E",
-          "event_id": "EVT-58887C45B9",
-          "event_title": "Third Vande Bharat for Kashmir! Train crosses Chenab Bridge ahead of flag-off",
-          "event_date": "2026-12-18",
-          "primary_source": "Economic Times Economy & Policy RSS",
-          "reliability_tier": "S3",
-          "relationship_id": "REL_DEFENCE_RAIL_ORDERS",
-          "relationship_title": "Defence Acquisition, Indigenisation & Railway Capex",
-          "economic_variable": "Defence AoN Pipeline & Rail Capex Visibility",
-          "transmission_chain": "DAC AoN / Railway tender -> Defence electronics, aerospace & Rail EPC backlog growth -> Domestic MSME/cable sub-suppliers gain 2nd-order orders",
-          "horizon": "Medium to Long-Term",
-          "first_order_positive": [
-            {
-              "symbol": "BEL",
-              "exposure_order": "FIRST_ORDER_POSITIVE",
-              "sector": "NIFTY INFRA",
-              "sub_sector": "Defence Electronics & Radars",
-              "business_rationale": "Import substitution beneficiary; semiconductor supply sensitive",
-              "raw_materials": [
-                "Semiconductors",
-                "Speciality electronics",
-                "Rare metals"
-              ]
-            },
-            {
-              "symbol": "HAL",
-              "exposure_order": "FIRST_ORDER_POSITIVE",
-              "sector": "NIFTY INFRA",
-              "sub_sector": "Aerospace & Defence Manufacturing",
-              "business_rationale": "Engine supply-chain exposed",
-              "raw_materials": [
-                "Aero alloys",
-                "Avionics",
-                "Jet engines (GE)"
-              ]
-            },
-            {
-              "symbol": "RVNL",
-              "exposure_order": "FIRST_ORDER_POSITIVE",
-              "sector": "NIFTY INFRA",
-              "sub_sector": "Railways & Metro EPC",
-              "business_rationale": "Steel cost sensitive on fixed-price bids",
-              "raw_materials": [
-                "Steel",
-                "Cement",
-                "Signalling systems"
-              ]
-            },
-            {
-              "symbol": "SIEMENS",
-              "exposure_order": "FIRST_ORDER_POSITIVE",
-              "sector": "NIFTY INFRA",
-              "sub_sector": "Power Transmission, Grid & Industrial Automation",
-              "business_rationale": "Technology parent exports + CRGO steel import sensitive",
-              "raw_materials": [
-                "CRGO electrical steel",
-                "Copper",
-                "Electronic components"
-              ]
-            }
-          ],
-          "second_order_positive": [
-            {
-              "symbol": "POLYCAB",
-              "exposure_order": "SECOND_ORDER_POSITIVE",
-              "sector": "NIFTY INFRA",
-              "sub_sector": "Wires, Cables & FMEG",
-              "business_rationale": "Commodity consumer (margin sensitivity if copper spikes rapidly before pass-through)",
-              "raw_materials": [
-                "Copper",
-                "Aluminium",
-                "PVC resin"
-              ]
-            },
-            {
-              "symbol": "DIXON",
-              "exposure_order": "SECOND_ORDER_POSITIVE",
-              "sector": "NIFTY IT",
-              "sub_sector": "Electronics Manufacturing Services (EMS)",
-              "business_rationale": "Benefits from China+1 EMS & PLI; hurt by import duty cuts or chip shortage",
-              "raw_materials": [
-                "Semiconductors",
-                "Display panels",
-                "PCB components"
-              ]
-            }
-          ],
-          "negative_affected": [],
-          "questions": [
-            "Is the announcement only an AoN/proposed tender or an executable work order?",
-            "Are key foreign subsystems (engines, semiconductors) available on schedule?"
-          ]
-        },
-        {
-          "impact_id": "IMP-17ED5E79CC",
-          "event_id": "EVT-9D3AD9B40A",
-          "event_title": "India targets 24x7 affordable power in 2027, but Rs 7 lakh cr discoms' losses pose hurdle",
-          "event_date": "2026-12-23",
+          "impact_id": "IMP-4F3B54F14C",
+          "event_id": "EVT-B430910DD8",
+          "event_title": "Energy storage may be part of PM rooftop solar scheme if rolled out in second phase",
+          "event_date": "2026-12-25",
           "primary_source": "Economic Times Industry / Infra / Energy RSS",
           "reliability_tier": "S3",
           "relationship_id": "REL_POWER_GRID_CAPEX",
@@ -5067,14 +5263,14 @@
       ],
       "discovery_cases": [
         {
-          "case_id": "CASE-123FF9B0",
-          "title": "RVNL dividend: Railway company announces  \u20b91 payout per share; check record date and payment date",
-          "event_id": "EVT-93B0A8874F",
+          "case_id": "CASE-5EF2DF32",
+          "title": "Last dividend shares of 2026: RVNL vs IRCON - Which railway PSU stock to buy before record date? Technical targets",
+          "event_id": "EVT-76EEB7BDB1",
           "relationship_titles": [
             "Defence Acquisition, Indigenisation & Railway Capex"
           ],
           "outcome_label": "OPPORTUNITY UNDER INVESTIGATION",
-          "created_at": "2026-12-24 22:54 IST",
+          "created_at": "2026-12-25 16:19 IST",
           "data_as_of": "2026-12-24",
           "first_order_winners": [
             {
@@ -5174,7 +5370,7 @@
               "rs_sector_5d": -0.27
             },
             "HAL": {
-              "classification": "INSUFFICIENT EVIDENCE",
+              "classification": "PRE-CATALYST WATCH",
               "ret_1d_pct": -0.86,
               "ret_5d_pct": 4.64,
               "vol_ratio_1d": 0.53,
@@ -5216,14 +5412,14 @@
           }
         },
         {
-          "case_id": "CASE-4DA19106",
-          "title": "IRCON dividend out! Navratna railway PSU declares payout - Check record date, amount, stock return, and other details",
-          "event_id": "EVT-AA4A89749A",
+          "case_id": "CASE-902B80C6",
+          "title": "RVNL vs IRFC vs RailTel vs IRCTC: Which railway PSU delivered better dividend in 2026? Cash payout, yield, other details",
+          "event_id": "EVT-F973A116FA",
           "relationship_titles": [
             "Defence Acquisition, Indigenisation & Railway Capex"
           ],
           "outcome_label": "OPPORTUNITY UNDER INVESTIGATION",
-          "created_at": "2026-12-24 22:54 IST",
+          "created_at": "2026-12-25 16:19 IST",
           "data_as_of": "2026-12-24",
           "first_order_winners": [
             {
@@ -5323,7 +5519,7 @@
               "rs_sector_5d": -0.27
             },
             "HAL": {
-              "classification": "INSUFFICIENT EVIDENCE",
+              "classification": "PRE-CATALYST WATCH",
               "ret_1d_pct": -0.86,
               "ret_5d_pct": 4.64,
               "vol_ratio_1d": 0.53,
@@ -5361,6 +5557,450 @@
               "vol_ratio_1d": 0.89,
               "delivery_pct": 54.21,
               "rs_sector_5d": null
+            }
+          }
+        },
+        {
+          "case_id": "CASE-8D0A820A",
+          "title": "Dividend, buyback, stock split next week: Vedanta Aluminium, Indian Oil, RVNL among 8 stocks to watch | Record dates",
+          "event_id": "EVT-6659AE0D9A",
+          "relationship_titles": [
+            "Copper / Aluminium Supply Restriction or Global Metal Rally"
+          ],
+          "outcome_label": "OPPORTUNITY UNDER INVESTIGATION",
+          "created_at": "2026-12-25 16:19 IST",
+          "data_as_of": "2026-12-24",
+          "first_order_winners": [
+            {
+              "symbol": "HINDALCO",
+              "exposure_order": "FIRST_ORDER_POSITIVE",
+              "sector": "NIFTY METAL",
+              "sub_sector": "Integrated Aluminium & Copper",
+              "business_rationale": "LME-linked producer; benefits from global aluminium/copper price increases",
+              "raw_materials": [
+                "Bauxite",
+                "Coal",
+                "Power",
+                "Copper concentrate"
+              ]
+            },
+            {
+              "symbol": "VEDL",
+              "exposure_order": "FIRST_ORDER_POSITIVE",
+              "sector": "NIFTY METAL",
+              "sub_sector": "Diversified Metals & Oil",
+              "business_rationale": "Global LME & Brent beneficiary",
+              "raw_materials": [
+                "Bauxite",
+                "Coal",
+                "Power"
+              ]
+            }
+          ],
+          "second_order_winners": [
+            {
+              "symbol": "BEL",
+              "exposure_order": "SECOND_ORDER_POSITIVE",
+              "sector": "NIFTY INFRA",
+              "sub_sector": "Defence Electronics & Radars",
+              "business_rationale": "Import substitution beneficiary; semiconductor supply sensitive",
+              "raw_materials": [
+                "Semiconductors",
+                "Speciality electronics",
+                "Rare metals"
+              ]
+            }
+          ],
+          "negative_exposures": [
+            {
+              "symbol": "POLYCAB",
+              "exposure_order": "NEGATIVE_EXPOSURE",
+              "sector": "NIFTY INFRA",
+              "sub_sector": "Wires, Cables & FMEG",
+              "business_rationale": "Commodity consumer (margin sensitivity if copper spikes rapidly before pass-through)",
+              "raw_materials": [
+                "Copper",
+                "Aluminium",
+                "PVC resin"
+              ]
+            },
+            {
+              "symbol": "SIEMENS",
+              "exposure_order": "NEGATIVE_EXPOSURE",
+              "sector": "NIFTY INFRA",
+              "sub_sector": "Power Transmission, Grid & Industrial Automation",
+              "business_rationale": "Technology parent exports + CRGO steel import sensitive",
+              "raw_materials": [
+                "CRGO electrical steel",
+                "Copper",
+                "Electronic components"
+              ]
+            }
+          ],
+          "supporting_evidence": [
+            "Primary event source: LiveMint Markets & Economy RSS (Reliability S3; 1 independent source(s) across 1 article(s)).",
+            "Economic variable: LME Copper & Aluminium Realisations \u2014 China/global export curbs or mine disruption -> Higher LME copper/aluminium -> Primary producers benefit immediately; cable/transformer makers require contract pass-through checks",
+            "POLYCAB (Negative Risk): price/volume weakness matches margin pressure thesis (-4.66% 5D).",
+            "SIEMENS (Negative Risk): price/volume weakness matches margin pressure thesis (-2.15% 5D)."
+          ],
+          "contradicting_evidence": [
+            "BEL: expected positive beneficiary showing DISTRIBUTION warning."
+          ],
+          "outstanding_questions": [
+            "Is the rally caused by supply curtailment vs genuine industrial demand?",
+            "Can downstream cable/transformer companies pass through higher copper costs cleanly?"
+          ],
+          "market_validation": {
+            "HINDALCO": {
+              "classification": "INSUFFICIENT EVIDENCE",
+              "ret_1d_pct": 0.2,
+              "ret_5d_pct": 0.59,
+              "vol_ratio_1d": 0.52,
+              "delivery_pct": 59.32,
+              "rs_sector_5d": null
+            },
+            "VEDL": {
+              "classification": "INSUFFICIENT EVIDENCE",
+              "ret_1d_pct": -0.36,
+              "ret_5d_pct": -1.93,
+              "vol_ratio_1d": 0.45,
+              "delivery_pct": 36.5,
+              "rs_sector_5d": null
+            },
+            "BEL": {
+              "classification": "DISTRIBUTION WARNING",
+              "ret_1d_pct": -2.72,
+              "ret_5d_pct": -2.51,
+              "vol_ratio_1d": 1.5,
+              "delivery_pct": 45.02,
+              "rs_sector_5d": -0.27
+            },
+            "POLYCAB": {
+              "role": "NEGATIVE_EXPOSURE",
+              "classification": "INSUFFICIENT EVIDENCE",
+              "ret_1d_pct": -0.84,
+              "ret_5d_pct": -4.66,
+              "vol_ratio_1d": 0.68
+            },
+            "SIEMENS": {
+              "role": "NEGATIVE_EXPOSURE",
+              "classification": "INSUFFICIENT EVIDENCE",
+              "ret_1d_pct": -1.39,
+              "ret_5d_pct": -2.15,
+              "vol_ratio_1d": 0.55
+            }
+          }
+        },
+        {
+          "case_id": "CASE-99359DC2",
+          "title": "Oil Steadies With Little Sign of Harm to Hormuz Flows",
+          "event_id": "EVT-FC88DBD3CF",
+          "relationship_titles": [
+            "Crude Oil Supply Shock / Brent Price Surge"
+          ],
+          "outcome_label": "OPPORTUNITY UNDER INVESTIGATION",
+          "created_at": "2026-12-25 16:19 IST",
+          "data_as_of": "2026-12-24",
+          "first_order_winners": [
+            {
+              "symbol": "ONGC",
+              "exposure_order": "FIRST_ORDER_POSITIVE",
+              "sector": "NIFTY ENERGY",
+              "sub_sector": "Upstream Oil & Gas Exploration",
+              "business_rationale": "Import parity pricing beneficiary on higher Brent crude",
+              "raw_materials": [
+                "Oilfield drilling services",
+                "Rig leases"
+              ]
+            },
+            {
+              "symbol": "VEDL",
+              "exposure_order": "FIRST_ORDER_POSITIVE",
+              "sector": "NIFTY METAL",
+              "sub_sector": "Diversified Metals & Oil",
+              "business_rationale": "Global LME & Brent beneficiary",
+              "raw_materials": [
+                "Bauxite",
+                "Coal",
+                "Power"
+              ]
+            }
+          ],
+          "second_order_winners": [
+            {
+              "symbol": "POWERGRID",
+              "exposure_order": "SECOND_ORDER_POSITIVE",
+              "sector": "NIFTY ENERGY",
+              "sub_sector": "Inter-State Power Transmission",
+              "business_rationale": "Domestic transmission capex beneficiary",
+              "raw_materials": [
+                "Conductors",
+                "Transformers",
+                "EPC"
+              ]
+            },
+            {
+              "symbol": "NTPC",
+              "exposure_order": "SECOND_ORDER_POSITIVE",
+              "sector": "NIFTY ENERGY",
+              "sub_sector": "Power Generation & Renewables",
+              "business_rationale": "Equipment import & domestic coal exposed",
+              "raw_materials": [
+                "Coal",
+                "Solar cells/modules",
+                "Transformers"
+              ]
+            }
+          ],
+          "negative_exposures": [
+            {
+              "symbol": "IOC",
+              "exposure_order": "NEGATIVE_EXPOSURE",
+              "sector": "NIFTY ENERGY",
+              "sub_sector": "Oil Refining & Marketing (OMC)",
+              "business_rationale": "Net crude importer; marketing margins compress on sharp crude spikes",
+              "raw_materials": [
+                "Imported Crude Oil"
+              ]
+            },
+            {
+              "symbol": "BPCL",
+              "exposure_order": "NEGATIVE_EXPOSURE",
+              "sector": "NIFTY ENERGY",
+              "sub_sector": "Oil Refining & Marketing (OMC)",
+              "business_rationale": "Crude importer; hurt by sharp Brent spike without retail pass-through",
+              "raw_materials": [
+                "Imported Crude Oil"
+              ]
+            },
+            {
+              "symbol": "ASIANPAINT",
+              "exposure_order": "NEGATIVE_EXPOSURE",
+              "sector": "NIFTY CONSUMER",
+              "sub_sector": "Decorative & Industrial Paints",
+              "business_rationale": "Crude-linked petrochemical input importer",
+              "raw_materials": [
+                "Titanium dioxide",
+                "Crude oil derivatives",
+                "Solvents",
+                "Monomers"
+              ]
+            },
+            {
+              "symbol": "INDIGO",
+              "exposure_order": "NEGATIVE_EXPOSURE",
+              "sector": "NIFTY SERVICES",
+              "sub_sector": "Aviation",
+              "business_rationale": "High sensitivity to Brent crude & INR depreciation",
+              "raw_materials": [
+                "Aviation Turbine Fuel (ATF)",
+                "USD aircraft leases"
+              ]
+            }
+          ],
+          "supporting_evidence": [
+            "Primary event source: LiveMint Markets & Economy RSS (Reliability S3; 1 independent source(s) across 1 article(s)).",
+            "Economic variable: Brent Crude Oil & Aviation/Petrochemical Input Costs \u2014 Global oil supply tightening -> Higher Brent & ATF/naphtha feedstock -> Upstream producers gain while OMCs (if pump prices freeze), airlines, paint & tyre makers face margin compression",
+            "IOC (Negative Risk): price/volume weakness matches margin pressure thesis (3.0% 5D).",
+            "BPCL (Negative Risk): price/volume weakness matches margin pressure thesis (-1.19% 5D).",
+            "ASIANPAINT (Negative Risk): price/volume weakness matches margin pressure thesis (-3.49% 5D).",
+            "INDIGO (Negative Risk): price/volume weakness matches margin pressure thesis (-7.18% 5D)."
+          ],
+          "contradicting_evidence": [
+            "No immediate contradiction flagged; primary source corroboration required."
+          ],
+          "outstanding_questions": [
+            "Is OPEC/geopolitical supply shock structural or temporary?",
+            "Are OMCs allowed retail pump pass-through or absorbing marketing losses?",
+            "Do paint/chemical leaders have inventory gains or immediate margin compression?"
+          ],
+          "market_validation": {
+            "ONGC": {
+              "classification": "INSUFFICIENT EVIDENCE",
+              "ret_1d_pct": -0.62,
+              "ret_5d_pct": 0.48,
+              "vol_ratio_1d": 0.58,
+              "delivery_pct": 50.43,
+              "rs_sector_5d": null
+            },
+            "VEDL": {
+              "classification": "INSUFFICIENT EVIDENCE",
+              "ret_1d_pct": -0.36,
+              "ret_5d_pct": -1.93,
+              "vol_ratio_1d": 0.45,
+              "delivery_pct": 36.5,
+              "rs_sector_5d": null
+            },
+            "POWERGRID": {
+              "classification": "INSUFFICIENT EVIDENCE",
+              "ret_1d_pct": -0.15,
+              "ret_5d_pct": 0.28,
+              "vol_ratio_1d": 0.49,
+              "delivery_pct": 57.38,
+              "rs_sector_5d": 1.36
+            },
+            "NTPC": {
+              "classification": "INSUFFICIENT EVIDENCE",
+              "ret_1d_pct": -1.0,
+              "ret_5d_pct": -0.57,
+              "vol_ratio_1d": 0.82,
+              "delivery_pct": 50.12,
+              "rs_sector_5d": 0.51
+            },
+            "IOC": {
+              "role": "NEGATIVE_EXPOSURE",
+              "classification": "DISTRIBUTION WARNING",
+              "ret_1d_pct": 0.38,
+              "ret_5d_pct": 3.0,
+              "vol_ratio_1d": 0.83
+            },
+            "BPCL": {
+              "role": "NEGATIVE_EXPOSURE",
+              "classification": "DISTRIBUTION WARNING",
+              "ret_1d_pct": -0.6,
+              "ret_5d_pct": -1.19,
+              "vol_ratio_1d": 0.67
+            },
+            "ASIANPAINT": {
+              "role": "NEGATIVE_EXPOSURE",
+              "classification": "DISTRIBUTION WARNING",
+              "ret_1d_pct": -1.79,
+              "ret_5d_pct": -3.49,
+              "vol_ratio_1d": 0.32
+            },
+            "INDIGO": {
+              "role": "NEGATIVE_EXPOSURE",
+              "classification": "DISTRIBUTION WARNING",
+              "ret_1d_pct": -2.08,
+              "ret_5d_pct": -7.18,
+              "vol_ratio_1d": 1.69
+            }
+          }
+        },
+        {
+          "case_id": "CASE-A73C49B7",
+          "title": "Arabica coffee closes down after setting eight-week high",
+          "event_id": "EVT-D88B429D99",
+          "relationship_titles": [
+            "Irrigation Programme, Normal Monsoon & Rural/Agri Stimulus"
+          ],
+          "outcome_label": "OPPORTUNITY UNDER INVESTIGATION",
+          "created_at": "2026-12-25 16:19 IST",
+          "data_as_of": "2026-12-24",
+          "first_order_winners": [
+            {
+              "symbol": "COROMANDEL",
+              "exposure_order": "FIRST_ORDER_POSITIVE",
+              "sector": "NIFTY COMMODITIES",
+              "sub_sector": "Fertilisers & Crop Protection",
+              "business_rationale": "Phosphoric acid importer; benefits from normal monsoon & agri/irrigation capex",
+              "raw_materials": [
+                "Phosphoric acid",
+                "Ammonia",
+                "Rock phosphate"
+              ]
+            },
+            {
+              "symbol": "FACT",
+              "exposure_order": "FIRST_ORDER_POSITIVE",
+              "sector": "NIFTY COMMODITIES",
+              "sub_sector": "Fertilisers & Chemicals",
+              "business_rationale": "LNG / phosphoric acid sensitive",
+              "raw_materials": [
+                "Natural gas / LNG",
+                "Phosphoric acid",
+                "Ammonia"
+              ]
+            }
+          ],
+          "second_order_winners": [
+            {
+              "symbol": "M&M",
+              "exposure_order": "SECOND_ORDER_POSITIVE",
+              "sector": "NIFTY AUTO",
+              "sub_sector": "Tractors & SUVs",
+              "business_rationale": "Rural income & monsoon second-order beneficiary",
+              "raw_materials": [
+                "Steel",
+                "Aluminium",
+                "Castings",
+                "Semiconductors"
+              ]
+            },
+            {
+              "symbol": "SBIN",
+              "exposure_order": "SECOND_ORDER_POSITIVE",
+              "sector": "NIFTY PSU BANK",
+              "sub_sector": "Public Sector Banking",
+              "business_rationale": "Domestic rate & bond-yield MTM beneficiary on rate cuts",
+              "raw_materials": [
+                "Retail CASA deposits",
+                "Govt treasury"
+              ]
+            },
+            {
+              "symbol": "HDFCBANK",
+              "exposure_order": "SECOND_ORDER_POSITIVE",
+              "sector": "NIFTY BANK",
+              "sub_sector": "Private Banking",
+              "business_rationale": "Domestic liquidity & RBI rate-cycle sensitive",
+              "raw_materials": [
+                "Wholesale & CASA funding"
+              ]
+            }
+          ],
+          "negative_exposures": [],
+          "supporting_evidence": [
+            "Primary event source: LiveMint Markets & Economy RSS (Reliability S3; 1 independent source(s) across 1 article(s)).",
+            "Economic variable: Soil Moisture, Rural Disposable Income & Agri Input Demand \u2014 Irrigation & favourable monsoon -> 1st-order fertilisers & agri inputs -> 2nd-order tractors, farm equipment, rural credit & consumer demand"
+          ],
+          "contradicting_evidence": [
+            "COROMANDEL: expected positive beneficiary showing DISTRIBUTION warning."
+          ],
+          "outstanding_questions": [
+            "Are fertiliser NBS subsidy allocations & phosphoric acid costs supportive?",
+            "Does reservoir/rainfall spread match key agricultural belts (South, Central, North India)?"
+          ],
+          "market_validation": {
+            "COROMANDEL": {
+              "classification": "DISTRIBUTION WARNING",
+              "ret_1d_pct": -0.23,
+              "ret_5d_pct": -1.11,
+              "vol_ratio_1d": 1.94,
+              "delivery_pct": 25.67,
+              "rs_sector_5d": null
+            },
+            "FACT": {
+              "classification": "INSUFFICIENT EVIDENCE",
+              "ret_1d_pct": -1.1,
+              "ret_5d_pct": 2.41,
+              "vol_ratio_1d": 0.17,
+              "delivery_pct": 20.28,
+              "rs_sector_5d": 4.65
+            },
+            "M&M": {
+              "classification": "INSUFFICIENT EVIDENCE",
+              "ret_1d_pct": -1.79,
+              "ret_5d_pct": -1.44,
+              "vol_ratio_1d": 0.87,
+              "delivery_pct": 52.81,
+              "rs_sector_5d": 0.37
+            },
+            "SBIN": {
+              "classification": "INSUFFICIENT EVIDENCE",
+              "ret_1d_pct": 0.02,
+              "ret_5d_pct": 0.85,
+              "vol_ratio_1d": 0.6,
+              "delivery_pct": 48.06,
+              "rs_sector_5d": 1.46
+            },
+            "HDFCBANK": {
+              "classification": "INSUFFICIENT EVIDENCE",
+              "ret_1d_pct": -0.6,
+              "ret_5d_pct": -2.02,
+              "vol_ratio_1d": 0.56,
+              "delivery_pct": 54.89,
+              "rs_sector_5d": -1.07
             }
           }
         },
@@ -5372,7 +6012,7 @@
             "Irrigation Programme, Normal Monsoon & Rural/Agri Stimulus"
           ],
           "outcome_label": "OPPORTUNITY UNDER INVESTIGATION",
-          "created_at": "2026-12-24 22:54 IST",
+          "created_at": "2026-12-25 16:19 IST",
           "data_as_of": "2026-12-24",
           "first_order_winners": [
             {
@@ -5499,7 +6139,7 @@
             "International/Domestic Drought, El Nino or Crop Stress"
           ],
           "outcome_label": "NEGATIVE EVIDENCE DEVELOPING",
-          "created_at": "2026-12-24 22:54 IST",
+          "created_at": "2026-12-25 16:19 IST",
           "data_as_of": "2026-12-24",
           "first_order_winners": [],
           "second_order_winners": [],
@@ -5579,163 +6219,14 @@
           }
         },
         {
-          "case_id": "CASE-EC3933F7",
-          "title": "Third Vande Bharat for Kashmir! Train crosses Chenab Bridge ahead of flag-off",
-          "event_id": "EVT-58887C45B9",
-          "relationship_titles": [
-            "Defence Acquisition, Indigenisation & Railway Capex"
-          ],
-          "outcome_label": "OPPORTUNITY UNDER INVESTIGATION",
-          "created_at": "2026-12-24 22:54 IST",
-          "data_as_of": "2026-12-24",
-          "first_order_winners": [
-            {
-              "symbol": "BEL",
-              "exposure_order": "FIRST_ORDER_POSITIVE",
-              "sector": "NIFTY INFRA",
-              "sub_sector": "Defence Electronics & Radars",
-              "business_rationale": "Import substitution beneficiary; semiconductor supply sensitive",
-              "raw_materials": [
-                "Semiconductors",
-                "Speciality electronics",
-                "Rare metals"
-              ]
-            },
-            {
-              "symbol": "HAL",
-              "exposure_order": "FIRST_ORDER_POSITIVE",
-              "sector": "NIFTY INFRA",
-              "sub_sector": "Aerospace & Defence Manufacturing",
-              "business_rationale": "Engine supply-chain exposed",
-              "raw_materials": [
-                "Aero alloys",
-                "Avionics",
-                "Jet engines (GE)"
-              ]
-            },
-            {
-              "symbol": "RVNL",
-              "exposure_order": "FIRST_ORDER_POSITIVE",
-              "sector": "NIFTY INFRA",
-              "sub_sector": "Railways & Metro EPC",
-              "business_rationale": "Steel cost sensitive on fixed-price bids",
-              "raw_materials": [
-                "Steel",
-                "Cement",
-                "Signalling systems"
-              ]
-            },
-            {
-              "symbol": "SIEMENS",
-              "exposure_order": "FIRST_ORDER_POSITIVE",
-              "sector": "NIFTY INFRA",
-              "sub_sector": "Power Transmission, Grid & Industrial Automation",
-              "business_rationale": "Technology parent exports + CRGO steel import sensitive",
-              "raw_materials": [
-                "CRGO electrical steel",
-                "Copper",
-                "Electronic components"
-              ]
-            }
-          ],
-          "second_order_winners": [
-            {
-              "symbol": "POLYCAB",
-              "exposure_order": "SECOND_ORDER_POSITIVE",
-              "sector": "NIFTY INFRA",
-              "sub_sector": "Wires, Cables & FMEG",
-              "business_rationale": "Commodity consumer (margin sensitivity if copper spikes rapidly before pass-through)",
-              "raw_materials": [
-                "Copper",
-                "Aluminium",
-                "PVC resin"
-              ]
-            },
-            {
-              "symbol": "DIXON",
-              "exposure_order": "SECOND_ORDER_POSITIVE",
-              "sector": "NIFTY IT",
-              "sub_sector": "Electronics Manufacturing Services (EMS)",
-              "business_rationale": "Benefits from China+1 EMS & PLI; hurt by import duty cuts or chip shortage",
-              "raw_materials": [
-                "Semiconductors",
-                "Display panels",
-                "PCB components"
-              ]
-            }
-          ],
-          "negative_exposures": [],
-          "supporting_evidence": [
-            "Primary event source: Economic Times Economy & Policy RSS (Reliability S3; 1 independent source(s) across 1 article(s)).",
-            "Economic variable: Defence AoN Pipeline & Rail Capex Visibility \u2014 DAC AoN / Railway tender -> Defence electronics, aerospace & Rail EPC backlog growth -> Domestic MSME/cable sub-suppliers gain 2nd-order orders"
-          ],
-          "contradicting_evidence": [
-            "BEL: expected positive beneficiary showing DISTRIBUTION warning."
-          ],
-          "outstanding_questions": [
-            "Is the announcement only an AoN/proposed tender or an executable work order?",
-            "Are key foreign subsystems (engines, semiconductors) available on schedule?"
-          ],
-          "market_validation": {
-            "BEL": {
-              "classification": "DISTRIBUTION WARNING",
-              "ret_1d_pct": -2.72,
-              "ret_5d_pct": -2.51,
-              "vol_ratio_1d": 1.5,
-              "delivery_pct": 45.02,
-              "rs_sector_5d": -0.27
-            },
-            "HAL": {
-              "classification": "INSUFFICIENT EVIDENCE",
-              "ret_1d_pct": -0.86,
-              "ret_5d_pct": 4.64,
-              "vol_ratio_1d": 0.53,
-              "delivery_pct": 44.4,
-              "rs_sector_5d": 6.88
-            },
-            "RVNL": {
-              "classification": "PRE-CATALYST WATCH",
-              "ret_1d_pct": -0.32,
-              "ret_5d_pct": -0.92,
-              "vol_ratio_1d": 1.04,
-              "delivery_pct": 17.96,
-              "rs_sector_5d": 1.32
-            },
-            "SIEMENS": {
-              "classification": "INSUFFICIENT EVIDENCE",
-              "ret_1d_pct": -1.39,
-              "ret_5d_pct": -2.15,
-              "vol_ratio_1d": 0.55,
-              "delivery_pct": 45.96,
-              "rs_sector_5d": 0.09
-            },
-            "POLYCAB": {
-              "classification": "INSUFFICIENT EVIDENCE",
-              "ret_1d_pct": -0.84,
-              "ret_5d_pct": -4.66,
-              "vol_ratio_1d": 0.68,
-              "delivery_pct": 39.19,
-              "rs_sector_5d": null
-            },
-            "DIXON": {
-              "classification": "INSUFFICIENT EVIDENCE",
-              "ret_1d_pct": -0.29,
-              "ret_5d_pct": -2.33,
-              "vol_ratio_1d": 0.89,
-              "delivery_pct": 54.21,
-              "rs_sector_5d": null
-            }
-          }
-        },
-        {
-          "case_id": "CASE-2A196326",
-          "title": "India targets 24x7 affordable power in 2027, but Rs 7 lakh cr discoms' losses pose hurdle",
-          "event_id": "EVT-9D3AD9B40A",
+          "case_id": "CASE-CCD22412",
+          "title": "Energy storage may be part of PM rooftop solar scheme if rolled out in second phase",
+          "event_id": "EVT-B430910DD8",
           "relationship_titles": [
             "Power Transmission, Grid & Renewable BESS Capex Push"
           ],
           "outcome_label": "OPPORTUNITY UNDER INVESTIGATION",
-          "created_at": "2026-12-24 22:54 IST",
+          "created_at": "2026-12-25 16:19 IST",
           "data_as_of": "2026-12-24",
           "first_order_winners": [
             {
@@ -5901,118 +6392,118 @@
         {
           "source_id": "pib_india",
           "status": "OK",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 20,
           "error_message": ""
         },
         {
           "source_id": "rbi_press",
           "status": "OK",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 10,
           "error_message": ""
         },
         {
           "source_id": "fed_reserve",
           "status": "OK",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 20,
           "error_message": ""
         },
         {
           "source_id": "ecb_press",
           "status": "OK",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 15,
           "error_message": ""
         },
         {
           "source_id": "imf_news",
           "status": "HTTP_ERROR",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 0,
           "error_message": "HTTP 403"
         },
         {
           "source_id": "eia_energy",
           "status": "HTTP_ERROR",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 0,
           "error_message": "HTTP 403"
         },
         {
           "source_id": "reuters_world_business",
           "status": "DISABLED_POLICY",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 0,
           "error_message": "Requires licensed feed or permitted endpoint; never bypass paywall"
         },
         {
           "source_id": "livemint_markets",
           "status": "OK",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 25,
           "error_message": ""
         },
         {
           "source_id": "et_economy",
           "status": "OK",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 25,
           "error_message": ""
         },
         {
           "source_id": "et_industry",
           "status": "OK",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 25,
           "error_message": ""
         },
         {
           "source_id": "nse_corporate",
           "status": "MANAGED_ELSEWHERE",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 0,
           "error_message": ""
         },
         {
           "source_id": "nse_mcp_bhavcopy",
           "status": "MANUAL_PORTAL",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 0,
           "error_message": ""
         },
         {
           "source_id": "nse_mcp_cmmkt",
           "status": "MANUAL_PORTAL",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 0,
           "error_message": ""
         },
         {
           "source_id": "cppp_tenders",
           "status": "DISABLED_POLICY",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 0,
           "error_message": "Official government procurement portal; parse permitted feeds/notices only"
         },
         {
           "source_id": "state_portals_india",
           "status": "DISABLED_POLICY",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 0,
           "error_message": "Official state portals + regional press corroboration"
         },
         {
           "source_id": "global_commodities_fx",
           "status": "MANAGED_ELSEWHERE",
-          "last_collected_at": "2026-12-24T22:52:46.268904+05:30",
+          "last_collected_at": "2026-12-25T16:18:38.024316+05:30",
           "articles_fetched": 0,
           "error_message": ""
         }
       ],
       "learning_review": {
-        "total_cases": 6,
+        "total_cases": 8,
         "total_outcomes": 0,
         "breakdown": {}
       }
@@ -6020,8 +6511,8 @@
   },
   "coverage": {
     "universe_name": "Configured Multi-Sector NSE Watchlist (78 symbols)",
-    "total_targeted": 97,
-    "total_scanned": 96,
+    "total_targeted": 98,
+    "total_scanned": 97,
     "excluded_count": 0,
     "is_full_universe_scan": false,
     "data_source": "Official NSE Bhavcopy MCP + Yahoo Finance (1Y OHLCV) + NSE Public Filings/Delivery",
@@ -6296,65 +6787,6 @@
       "liquidity_gate_ok": true
     },
     {
-      "symbol": "ANGELONE",
-      "cap_tier": "LARGE",
-      "sector_name": "UNMAPPED / NSE CASH",
-      "classification": "PRE-CATALYST WATCH",
-      "evidence_quality": "Low",
-      "latest_price": 375.65,
-      "latest_date": "2026-12-24",
-      "ret_1d_pct": -0.88,
-      "ret_3d_pct": -5.47,
-      "ret_5d_pct": -5.76,
-      "ret_10d_pct": -2.81,
-      "vol_ratio_1d": 0.39,
-      "vol_ratio_3d": 0.57,
-      "vol_ratio_5d": 0.6,
-      "vol_ratio_10d": 0.8,
-      "turnover_1d_cr": 159.45,
-      "avg_turnover_20d_cr": 418.69,
-      "participation_tier": "Normal",
-      "delivery_pct": 43.73,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-24",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 0.6,
-      "close_location_in_range": 0.16,
-      "gap_pct": 0.09,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": 0.08,
-      "rs_nifty_5d": -4.28,
-      "rs_nifty_10d": -1.1,
-      "rs_sector_1d": null,
-      "rs_sector_5d": null,
-      "rs_sector_10d": null,
-      "support_20d": 359.75,
-      "resistance_20d": 410.85,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "2026-12-14",
-      "first_delivery_signal_date": "",
-      "first_rs_signal_date": "2026-12-14",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-24",
-      "earliest_signal_date": "2026-12-14",
-      "sessions_observed": 9,
-      "move_since_first_signal_pct": -7.48,
-      "participation_preceded_news": true,
-      "dist_200dma_pct": null,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 359.75 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
-      "price_volume_hypothesis": "ORDINARY",
-      "cap_verified": true,
-      "index_memberships": [],
-      "dma_structure_ok": true,
-      "liquidity_gate_ok": true
-    },
-    {
       "symbol": "APLAPOLLO",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY METAL",
@@ -6463,11 +6895,11 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-14",
       "first_deal_date": "",
-      "first_news_date": "2026-12-23",
+      "first_news_date": "",
       "earliest_signal_date": "2026-12-14",
       "sessions_observed": 9,
       "move_since_first_signal_pct": -4.15,
-      "participation_preceded_news": true,
+      "participation_preceded_news": null,
       "dist_200dma_pct": null,
       "consecutive_vol_rising": false,
       "supporting_evidence": [],
@@ -6483,6 +6915,67 @@
         "NIFTY AUTO"
       ],
       "dma_structure_ok": false,
+      "liquidity_gate_ok": true
+    },
+    {
+      "symbol": "ASIANPAINT",
+      "cap_tier": "LARGE",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "DISTRIBUTION WARNING",
+      "evidence_quality": "Low",
+      "latest_price": 2470.0,
+      "latest_date": "2026-12-24",
+      "ret_1d_pct": -1.79,
+      "ret_3d_pct": -3.14,
+      "ret_5d_pct": -3.49,
+      "ret_10d_pct": -3.99,
+      "vol_ratio_1d": 0.32,
+      "vol_ratio_3d": 0.83,
+      "vol_ratio_5d": 0.87,
+      "vol_ratio_10d": 0.81,
+      "turnover_1d_cr": 67.02,
+      "avg_turnover_20d_cr": 218.72,
+      "participation_tier": "Normal",
+      "delivery_pct": 41.42,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "2026-12-24",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 1.2,
+      "close_location_in_range": 0.09,
+      "gap_pct": 0.17,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": -0.83,
+      "rs_nifty_5d": -2.01,
+      "rs_nifty_10d": -2.28,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 2452.2,
+      "resistance_20d": 2655.0,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "2026-12-23",
+      "first_delivery_signal_date": "",
+      "first_rs_signal_date": "2026-12-21",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-25",
+      "earliest_signal_date": "2026-12-21",
+      "sessions_observed": 4,
+      "move_since_first_signal_pct": -3.14,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": null,
+      "consecutive_vol_rising": false,
+      "supporting_evidence": [],
+      "contradicting_evidence": [
+        "High-volume weakness / distribution signature: 1D -1.79%, Vol 0.32x."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 2452.20 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [],
+      "dma_structure_ok": true,
       "liquidity_gate_ok": true
     },
     {
@@ -6681,6 +7174,70 @@
       "liquidity_gate_ok": true
     },
     {
+      "symbol": "BASF",
+      "cap_tier": "MID",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "PRE-CATALYST WATCH",
+      "evidence_quality": "Moderate",
+      "latest_price": 2894.4,
+      "latest_date": "2026-12-24",
+      "ret_1d_pct": -0.18,
+      "ret_3d_pct": -3.13,
+      "ret_5d_pct": -3.4,
+      "ret_10d_pct": -2.57,
+      "vol_ratio_1d": 1.57,
+      "vol_ratio_3d": 0.89,
+      "vol_ratio_5d": 1.58,
+      "vol_ratio_10d": 1.09,
+      "turnover_1d_cr": 11.49,
+      "avg_turnover_20d_cr": 7.62,
+      "participation_tier": "1.5x+",
+      "delivery_pct": 64.13,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "2026-12-24",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 0.0,
+      "close_location_in_range": 0.6,
+      "gap_pct": 0.01,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": 0.78,
+      "rs_nifty_5d": -1.92,
+      "rs_nifty_10d": -0.86,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 2864.1,
+      "resistance_20d": 3164.2,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "2026-12-15",
+      "first_delivery_signal_date": "2026-12-24",
+      "first_rs_signal_date": "2026-12-15",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-25",
+      "earliest_signal_date": "2026-12-15",
+      "sessions_observed": 8,
+      "move_since_first_signal_pct": -4.83,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": null,
+      "consecutive_vol_rising": false,
+      "supporting_evidence": [
+        "Volume 1.57x 20D avg (Turnover Rs 11.49 Cr vs avg Rs 7.62 Cr).",
+        "Delivery 64.1% >= 55% MID threshold (indirect indicator only)."
+      ],
+      "contradicting_evidence": [
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 2864.10 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
+    },
+    {
       "symbol": "BEL",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY INFRA",
@@ -6723,7 +7280,7 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-21",
       "first_deal_date": "",
-      "first_news_date": "2026-12-24",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-21",
       "sessions_observed": 4,
       "move_since_first_signal_pct": -3.23,
@@ -6880,6 +7437,70 @@
       "liquidity_gate_ok": true
     },
     {
+      "symbol": "BPCL",
+      "cap_tier": "LARGE",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "DISTRIBUTION WARNING",
+      "evidence_quality": "Moderate",
+      "latest_price": 291.8,
+      "latest_date": "2026-12-24",
+      "ret_1d_pct": -0.6,
+      "ret_3d_pct": -1.75,
+      "ret_5d_pct": -1.19,
+      "ret_10d_pct": -1.35,
+      "vol_ratio_1d": 0.67,
+      "vol_ratio_3d": 0.67,
+      "vol_ratio_5d": 1.07,
+      "vol_ratio_10d": 1.07,
+      "turnover_1d_cr": 105.41,
+      "avg_turnover_20d_cr": 162.22,
+      "participation_tier": "Normal",
+      "delivery_pct": 54.91,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "2026-12-24",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 0.51,
+      "close_location_in_range": 0.07,
+      "gap_pct": 0.15,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": 0.36,
+      "rs_nifty_5d": 0.29,
+      "rs_nifty_10d": 0.36,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 288.05,
+      "resistance_20d": 312.5,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "2026-12-11",
+      "first_delivery_signal_date": "2026-12-24",
+      "first_rs_signal_date": "2026-12-11",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-25",
+      "earliest_signal_date": "2026-12-11",
+      "sessions_observed": 10,
+      "move_since_first_signal_pct": -4.33,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": null,
+      "consecutive_vol_rising": false,
+      "supporting_evidence": [
+        "Delivery 54.9% >= 50% LARGE threshold (indirect indicator only).",
+        "5D Relative Strength vs NIFTY: +0.29%."
+      ],
+      "contradicting_evidence": [
+        "High-volume weakness / distribution signature: 1D -0.6%, Vol 0.67x."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 288.05 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
+    },
+    {
       "symbol": "CARTRADE",
       "cap_tier": "MID",
       "sector_name": "NIFTY IT",
@@ -7008,68 +7629,6 @@
         "NIFTY INFRA"
       ],
       "dma_structure_ok": false,
-      "liquidity_gate_ok": true
-    },
-    {
-      "symbol": "CHOLAFIN",
-      "cap_tier": "LARGE",
-      "sector_name": "UNMAPPED / NSE CASH",
-      "classification": "PRE-CATALYST WATCH",
-      "evidence_quality": "Moderate",
-      "latest_price": 1743.1,
-      "latest_date": "2026-12-24",
-      "ret_1d_pct": 0.52,
-      "ret_3d_pct": 0.01,
-      "ret_5d_pct": 0.07,
-      "ret_10d_pct": -1.35,
-      "vol_ratio_1d": 0.98,
-      "vol_ratio_3d": 0.78,
-      "vol_ratio_5d": 0.85,
-      "vol_ratio_10d": 0.85,
-      "turnover_1d_cr": 240.98,
-      "avg_turnover_20d_cr": 248.32,
-      "participation_tier": "Normal",
-      "delivery_pct": 53.74,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-24",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 2.39,
-      "close_location_in_range": 0.49,
-      "gap_pct": 0.15,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": 1.48,
-      "rs_nifty_5d": 1.55,
-      "rs_nifty_10d": 0.36,
-      "rs_sector_1d": null,
-      "rs_sector_5d": null,
-      "rs_sector_10d": null,
-      "support_20d": 1700.1,
-      "resistance_20d": 1851.3,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "",
-      "first_delivery_signal_date": "2026-12-24",
-      "first_rs_signal_date": "2026-12-24",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-24",
-      "earliest_signal_date": "2026-12-24",
-      "sessions_observed": 1,
-      "move_since_first_signal_pct": 0.0,
-      "participation_preceded_news": false,
-      "dist_200dma_pct": null,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [
-        "Delivery 53.7% >= 50% LARGE threshold (indirect indicator only).",
-        "5D Relative Strength vs NIFTY: +1.55%."
-      ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1700.10 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
-      "price_volume_hypothesis": "ORDINARY",
-      "cap_verified": true,
-      "index_memberships": [],
-      "dma_structure_ok": true,
       "liquidity_gate_ok": true
     },
     {
@@ -7246,7 +7805,7 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-14",
       "first_deal_date": "",
-      "first_news_date": "2026-12-20",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-14",
       "sessions_observed": 9,
       "move_since_first_signal_pct": 1.11,
@@ -7265,67 +7824,6 @@
       "cap_verified": true,
       "index_memberships": [],
       "dma_structure_ok": true,
-      "liquidity_gate_ok": true
-    },
-    {
-      "symbol": "CRAMC",
-      "cap_tier": "SMALL",
-      "sector_name": "UNMAPPED / NSE CASH",
-      "classification": "PRE-CATALYST WATCH",
-      "evidence_quality": "Low",
-      "latest_price": 209.03,
-      "latest_date": "2026-12-24",
-      "ret_1d_pct": 0.08,
-      "ret_3d_pct": -0.66,
-      "ret_5d_pct": -1.61,
-      "ret_10d_pct": -2.76,
-      "vol_ratio_1d": 0.38,
-      "vol_ratio_3d": 0.65,
-      "vol_ratio_5d": 0.81,
-      "vol_ratio_10d": 0.87,
-      "turnover_1d_cr": 1.71,
-      "avg_turnover_20d_cr": 4.69,
-      "participation_tier": "Normal",
-      "delivery_pct": 58.94,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-24",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 0.1,
-      "close_location_in_range": 0.54,
-      "gap_pct": 0.0,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": 1.04,
-      "rs_nifty_5d": -0.13,
-      "rs_nifty_10d": -1.05,
-      "rs_sector_1d": null,
-      "rs_sector_5d": null,
-      "rs_sector_10d": null,
-      "support_20d": 207.5,
-      "resistance_20d": 231.04,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "",
-      "first_delivery_signal_date": "",
-      "first_rs_signal_date": "2026-12-11",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-24",
-      "earliest_signal_date": "2026-12-11",
-      "sessions_observed": 10,
-      "move_since_first_signal_pct": -5.12,
-      "participation_preceded_news": true,
-      "dist_200dma_pct": null,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [],
-      "contradicting_evidence": [
-        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
-      ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 207.50 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
-      "price_volume_hypothesis": "ORDINARY",
-      "cap_verified": true,
-      "index_memberships": [],
-      "dma_structure_ok": false,
       "liquidity_gate_ok": true
     },
     {
@@ -7702,7 +8200,7 @@
       "first_delivery_signal_date": "2026-12-24",
       "first_rs_signal_date": "2026-12-14",
       "first_deal_date": "",
-      "first_news_date": "2026-12-24",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-14",
       "sessions_observed": 9,
       "move_since_first_signal_pct": -1.48,
@@ -7854,6 +8352,65 @@
       "liquidity_gate_ok": true
     },
     {
+      "symbol": "ENDURANCE",
+      "cap_tier": "LARGE",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "PRE-CATALYST WATCH",
+      "evidence_quality": "Low",
+      "latest_price": 2856.7,
+      "latest_date": "2026-12-24",
+      "ret_1d_pct": -1.85,
+      "ret_3d_pct": -0.17,
+      "ret_5d_pct": -1.98,
+      "ret_10d_pct": 7.19,
+      "vol_ratio_1d": 0.15,
+      "vol_ratio_3d": 0.22,
+      "vol_ratio_5d": 0.24,
+      "vol_ratio_10d": 1.52,
+      "turnover_1d_cr": 12.66,
+      "avg_turnover_20d_cr": 87.47,
+      "participation_tier": "Normal",
+      "delivery_pct": 48.03,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "2026-12-24",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 1.16,
+      "close_location_in_range": 0.08,
+      "gap_pct": 0.41,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": -0.89,
+      "rs_nifty_5d": -0.5,
+      "rs_nifty_10d": 8.9,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 2487.0,
+      "resistance_20d": 3067.4,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "2026-12-14",
+      "first_delivery_signal_date": "",
+      "first_rs_signal_date": "2026-12-11",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-25",
+      "earliest_signal_date": "2026-12-11",
+      "sessions_observed": 10,
+      "move_since_first_signal_pct": 3.59,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": null,
+      "consecutive_vol_rising": false,
+      "supporting_evidence": [],
+      "contradicting_evidence": [],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 2487.00 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
+    },
+    {
       "symbol": "EXIDEIND",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY AUTO",
@@ -7896,7 +8453,7 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-14",
       "first_deal_date": "",
-      "first_news_date": "2026-12-23",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-14",
       "sessions_observed": 9,
       "move_since_first_signal_pct": 3.24,
@@ -7962,7 +8519,7 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-14",
       "first_deal_date": "",
-      "first_news_date": "2026-12-20",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-14",
       "sessions_observed": 9,
       "move_since_first_signal_pct": 1.19,
@@ -8052,69 +8609,6 @@
       "liquidity_gate_ok": true
     },
     {
-      "symbol": "GABRIEL",
-      "cap_tier": "LARGE",
-      "sector_name": "UNMAPPED / NSE CASH",
-      "classification": "PRE-CATALYST WATCH",
-      "evidence_quality": "Low",
-      "latest_price": 1413.1,
-      "latest_date": "2026-12-24",
-      "ret_1d_pct": -2.04,
-      "ret_3d_pct": -4.35,
-      "ret_5d_pct": -6.21,
-      "ret_10d_pct": -3.17,
-      "vol_ratio_1d": 0.45,
-      "vol_ratio_3d": 0.62,
-      "vol_ratio_5d": 0.95,
-      "vol_ratio_10d": 0.93,
-      "turnover_1d_cr": 15.41,
-      "avg_turnover_20d_cr": 35.87,
-      "participation_tier": "Normal",
-      "delivery_pct": 52.49,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-24",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 0.95,
-      "close_location_in_range": 0.15,
-      "gap_pct": 0.36,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": -1.08,
-      "rs_nifty_5d": -4.73,
-      "rs_nifty_10d": -1.46,
-      "rs_sector_1d": null,
-      "rs_sector_5d": null,
-      "rs_sector_10d": null,
-      "support_20d": 1398.2,
-      "resistance_20d": 1584.0,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "2026-12-18",
-      "first_delivery_signal_date": "2026-12-24",
-      "first_rs_signal_date": "2026-12-16",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-24",
-      "earliest_signal_date": "2026-12-16",
-      "sessions_observed": 7,
-      "move_since_first_signal_pct": -4.39,
-      "participation_preceded_news": true,
-      "dist_200dma_pct": null,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [
-        "Delivery 52.5% >= 50% LARGE threshold (indirect indicator only)."
-      ],
-      "contradicting_evidence": [
-        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
-      ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1398.20 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
-      "price_volume_hypothesis": "ORDINARY",
-      "cap_verified": true,
-      "index_memberships": [],
-      "dma_structure_ok": false,
-      "liquidity_gate_ok": true
-    },
-    {
       "symbol": "GILLETTE",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY FMCG",
@@ -8177,6 +8671,74 @@
       "index_memberships": [
         "NIFTY FMCG"
       ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": false
+    },
+    {
+      "symbol": "GODIGIT",
+      "cap_tier": "LARGE",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "DISTRIBUTION WARNING",
+      "evidence_quality": "High",
+      "latest_price": 251.4,
+      "latest_date": "2026-12-24",
+      "ret_1d_pct": 2.36,
+      "ret_3d_pct": 1.29,
+      "ret_5d_pct": 0.38,
+      "ret_10d_pct": 4.25,
+      "vol_ratio_1d": 2.56,
+      "vol_ratio_3d": 1.88,
+      "vol_ratio_5d": 1.63,
+      "vol_ratio_10d": 1.66,
+      "turnover_1d_cr": 23.34,
+      "avg_turnover_20d_cr": 8.99,
+      "participation_tier": "2x+",
+      "delivery_pct": 51.33,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "2026-12-24",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 0.46,
+      "close_location_in_range": 0.68,
+      "gap_pct": -0.04,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": 3.32,
+      "rs_nifty_5d": 1.86,
+      "rs_nifty_10d": 5.96,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 232.2,
+      "resistance_20d": 254.3,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "2026-12-15",
+      "first_delivery_signal_date": "2026-12-24",
+      "first_rs_signal_date": "2026-12-15",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-25",
+      "earliest_signal_date": "2026-12-15",
+      "sessions_observed": 8,
+      "move_since_first_signal_pct": 0.3,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": null,
+      "consecutive_vol_rising": true,
+      "supporting_evidence": [
+        "Volume 2.56x 20D avg (Turnover Rs 23.34 Cr vs avg Rs 8.99 Cr).",
+        "Volume rose over 2-3 consecutive sessions.",
+        "Delivery 51.3% >= 50% LARGE threshold (indirect indicator only).",
+        "5D Relative Strength vs NIFTY: +1.86%.",
+        "Constructive demand hypothesis: 2.56x volume, positive close (+2.36%), 3D 1.29%."
+      ],
+      "contradicting_evidence": [
+        "20D avg turnover Rs 8.99 Cr < LARGE gate (Rs 15.0 Cr).",
+        "High-volume weakness / distribution signature: 1D 2.36%, Vol 2.56x."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 232.20 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DEMAND",
+      "cap_verified": true,
+      "index_memberships": [],
       "dma_structure_ok": true,
       "liquidity_gate_ok": false
     },
@@ -8315,7 +8877,7 @@
       "symbol": "HAL",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY INFRA",
-      "classification": "INSUFFICIENT EVIDENCE",
+      "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "Low",
       "latest_price": 5678.0,
       "latest_date": "2026-12-24",
@@ -8354,7 +8916,7 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-18",
       "first_deal_date": "",
-      "first_news_date": "2026-12-24",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-18",
       "sessions_observed": 5,
       "move_since_first_signal_pct": 2.09,
@@ -8364,10 +8926,7 @@
       "supporting_evidence": [
         "5D Relative Strength vs NIFTY: +6.12%."
       ],
-      "contradicting_evidence": [
-        "Delivery 44.4% is below LARGE tier threshold (50%).",
-        "No 2-3 session consecutive rising volume buildup."
-      ],
+      "contradicting_evidence": [],
       "invalidation_condition": "Invalidated on close below 20D support Rs 4905.00 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
       "price_volume_hypothesis": "ORDINARY",
       "cap_verified": true,
@@ -8484,7 +9043,7 @@
       "first_delivery_signal_date": "2026-12-24",
       "first_rs_signal_date": "2026-12-16",
       "first_deal_date": "",
-      "first_news_date": "2026-12-20",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-16",
       "sessions_observed": 7,
       "move_since_first_signal_pct": -2.18,
@@ -8549,7 +9108,7 @@
       "first_delivery_signal_date": "2026-12-24",
       "first_rs_signal_date": "2026-12-14",
       "first_deal_date": "",
-      "first_news_date": "2026-12-23",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-14",
       "sessions_observed": 9,
       "move_since_first_signal_pct": -0.56,
@@ -8641,7 +9200,7 @@
       "symbol": "HOMEFIRST",
       "cap_tier": "MID",
       "sector_name": "NIFTY BANK",
-      "classification": "PRE-CATALYST WATCH",
+      "classification": "CONFIRMED MOMENTUM",
       "evidence_quality": "Moderate",
       "latest_price": 963.0,
       "latest_date": "2026-12-24",
@@ -8680,21 +9239,19 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-18",
       "first_deal_date": "",
-      "first_news_date": "",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-15",
       "sessions_observed": 8,
       "move_since_first_signal_pct": 6.26,
-      "participation_preceded_news": null,
+      "participation_preceded_news": true,
       "dist_200dma_pct": null,
       "consecutive_vol_rising": false,
       "supporting_evidence": [
         "Volume 7.38x 20D avg (Turnover Rs 199.59 Cr vs avg Rs 26.27 Cr).",
-        "5D Relative Strength vs NIFTY: +8.46%."
-      ],
-      "contradicting_evidence": [
-        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation.",
+        "5D Relative Strength vs NIFTY: +8.46%.",
         "Intraday churn hypothesis: 7.38x volume with only 15.5% delivery (<25%)."
       ],
+      "contradicting_evidence": [],
       "invalidation_condition": "Invalidated on close below 20D support Rs 888.25 on rising volume, RS breakdown vs NIFTY/NIFTY BANK, or negative catalyst contradiction.",
       "price_volume_hypothesis": "CHURN",
       "cap_verified": true,
@@ -8747,7 +9304,7 @@
       "first_delivery_signal_date": "2026-12-24",
       "first_rs_signal_date": "2026-12-17",
       "first_deal_date": "",
-      "first_news_date": "2026-12-24",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-17",
       "sessions_observed": 6,
       "move_since_first_signal_pct": -1.78,
@@ -8764,6 +9321,69 @@
       "index_memberships": [
         "NIFTY BANK"
       ],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
+    },
+    {
+      "symbol": "INDIGO",
+      "cap_tier": "LARGE",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "DISTRIBUTION WARNING",
+      "evidence_quality": "Low",
+      "latest_price": 5300.0,
+      "latest_date": "2026-12-24",
+      "ret_1d_pct": -2.08,
+      "ret_3d_pct": -4.42,
+      "ret_5d_pct": -7.18,
+      "ret_10d_pct": -6.43,
+      "vol_ratio_1d": 1.69,
+      "vol_ratio_3d": 1.73,
+      "vol_ratio_5d": 1.67,
+      "vol_ratio_10d": 1.3,
+      "turnover_1d_cr": 777.73,
+      "avg_turnover_20d_cr": 485.99,
+      "participation_tier": "1.5x+",
+      "delivery_pct": 41.29,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "2026-12-24",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 0.0,
+      "close_location_in_range": 0.1,
+      "gap_pct": 0.42,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": -1.12,
+      "rs_nifty_5d": -5.7,
+      "rs_nifty_10d": -4.72,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 5277.0,
+      "resistance_20d": 5822.0,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "2026-12-11",
+      "first_delivery_signal_date": "",
+      "first_rs_signal_date": "2026-12-11",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-25",
+      "earliest_signal_date": "2026-12-11",
+      "sessions_observed": 10,
+      "move_since_first_signal_pct": -8.93,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": null,
+      "consecutive_vol_rising": false,
+      "supporting_evidence": [
+        "Volume 1.69x 20D avg (Turnover Rs 777.73 Cr vs avg Rs 485.99 Cr)."
+      ],
+      "contradicting_evidence": [
+        "High-volume weakness / distribution signature: 1D -2.08%, Vol 1.69x."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 5277.00 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "DISTRIBUTION",
+      "cap_verified": true,
+      "index_memberships": [],
       "dma_structure_ok": true,
       "liquidity_gate_ok": true
     },
@@ -8832,6 +9452,70 @@
         "NIFTY IT"
       ],
       "dma_structure_ok": false,
+      "liquidity_gate_ok": true
+    },
+    {
+      "symbol": "IOC",
+      "cap_tier": "LARGE",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "DISTRIBUTION WARNING",
+      "evidence_quality": "Moderate",
+      "latest_price": 146.69,
+      "latest_date": "2026-12-24",
+      "ret_1d_pct": 0.38,
+      "ret_3d_pct": 1.87,
+      "ret_5d_pct": 3.0,
+      "ret_10d_pct": 0.56,
+      "vol_ratio_1d": 0.83,
+      "vol_ratio_3d": 0.76,
+      "vol_ratio_5d": 0.9,
+      "vol_ratio_10d": 0.96,
+      "turnover_1d_cr": 128.79,
+      "avg_turnover_20d_cr": 153.16,
+      "participation_tier": "Normal",
+      "delivery_pct": 56.21,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "2026-12-24",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 3.14,
+      "close_location_in_range": 0.86,
+      "gap_pct": 0.38,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": 1.34,
+      "rs_nifty_5d": 4.48,
+      "rs_nifty_10d": 2.27,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 140.51,
+      "resistance_20d": 149.7,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "",
+      "first_delivery_signal_date": "2026-12-24",
+      "first_rs_signal_date": "2026-12-18",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-25",
+      "earliest_signal_date": "2026-12-18",
+      "sessions_observed": 5,
+      "move_since_first_signal_pct": 1.17,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": null,
+      "consecutive_vol_rising": false,
+      "supporting_evidence": [
+        "Delivery 56.2% >= 50% LARGE threshold (indirect indicator only).",
+        "5D Relative Strength vs NIFTY: +4.48%."
+      ],
+      "contradicting_evidence": [
+        "High-volume weakness / distribution signature: 1D 0.38%, Vol 0.83x."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 140.51 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [],
+      "dma_structure_ok": true,
       "liquidity_gate_ok": true
     },
     {
@@ -9093,67 +9777,6 @@
       "liquidity_gate_ok": true
     },
     {
-      "symbol": "LALPATHLAB",
-      "cap_tier": "LARGE",
-      "sector_name": "UNMAPPED / NSE CASH",
-      "classification": "PRE-CATALYST WATCH",
-      "evidence_quality": "Low",
-      "latest_price": 1941.2,
-      "latest_date": "2026-12-24",
-      "ret_1d_pct": 0.07,
-      "ret_3d_pct": -0.75,
-      "ret_5d_pct": -3.61,
-      "ret_10d_pct": -3.58,
-      "vol_ratio_1d": 0.37,
-      "vol_ratio_3d": 0.47,
-      "vol_ratio_5d": 0.68,
-      "vol_ratio_10d": 0.79,
-      "turnover_1d_cr": 25.54,
-      "avg_turnover_20d_cr": 72.08,
-      "participation_tier": "Normal",
-      "delivery_pct": 55.1,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-24",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 0.32,
-      "close_location_in_range": 0.77,
-      "gap_pct": -0.2,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": 1.03,
-      "rs_nifty_5d": -2.13,
-      "rs_nifty_10d": -1.87,
-      "rs_sector_1d": null,
-      "rs_sector_5d": null,
-      "rs_sector_10d": null,
-      "support_20d": 1911.0,
-      "resistance_20d": 2073.2,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "2026-12-15",
-      "first_delivery_signal_date": "2026-12-24",
-      "first_rs_signal_date": "2026-12-15",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-24",
-      "earliest_signal_date": "2026-12-15",
-      "sessions_observed": 8,
-      "move_since_first_signal_pct": -4.95,
-      "participation_preceded_news": true,
-      "dist_200dma_pct": null,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [
-        "Delivery 55.1% >= 50% LARGE threshold (indirect indicator only)."
-      ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1911.00 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
-      "price_volume_hypothesis": "ORDINARY",
-      "cap_verified": true,
-      "index_memberships": [],
-      "dma_structure_ok": true,
-      "liquidity_gate_ok": true
-    },
-    {
       "symbol": "LCCPROJECT",
       "cap_tier": "SMALL",
       "sector_name": "NIFTY INFRA",
@@ -9391,7 +10014,7 @@
       "first_delivery_signal_date": "2026-12-24",
       "first_rs_signal_date": "2026-12-11",
       "first_deal_date": "",
-      "first_news_date": "2026-12-20",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-11",
       "sessions_observed": 10,
       "move_since_first_signal_pct": -1.09,
@@ -9543,6 +10166,69 @@
       "liquidity_gate_ok": true
     },
     {
+      "symbol": "MGEL",
+      "cap_tier": "SMALL",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "PRE-CATALYST WATCH",
+      "evidence_quality": "Low",
+      "latest_price": 20.42,
+      "latest_date": "2026-12-24",
+      "ret_1d_pct": -1.11,
+      "ret_3d_pct": -3.27,
+      "ret_5d_pct": -3.13,
+      "ret_10d_pct": -1.54,
+      "vol_ratio_1d": 0.27,
+      "vol_ratio_3d": 0.39,
+      "vol_ratio_5d": 0.5,
+      "vol_ratio_10d": 0.75,
+      "turnover_1d_cr": 0.44,
+      "avg_turnover_20d_cr": 1.6,
+      "participation_tier": "Normal",
+      "delivery_pct": 63.69,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "2026-12-24",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 0.39,
+      "close_location_in_range": 0.21,
+      "gap_pct": 0.0,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": -0.15,
+      "rs_nifty_5d": -1.65,
+      "rs_nifty_10d": 0.17,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 18.07,
+      "resistance_20d": 22.3,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "2026-12-11",
+      "first_delivery_signal_date": "2026-12-24",
+      "first_rs_signal_date": "2026-12-14",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-25",
+      "earliest_signal_date": "2026-12-11",
+      "sessions_observed": 10,
+      "move_since_first_signal_pct": 1.69,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": null,
+      "consecutive_vol_rising": false,
+      "supporting_evidence": [
+        "Delivery 63.7% >= 60% SMALL threshold (indirect indicator only)."
+      ],
+      "contradicting_evidence": [
+        "20D avg turnover Rs 1.60 Cr < SMALL gate (Rs 2.0 Cr)."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 18.07 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": false
+    },
+    {
       "symbol": "MGL",
       "cap_tier": "MID",
       "sector_name": "NIFTY ENERGY",
@@ -9609,6 +10295,69 @@
       "liquidity_gate_ok": true
     },
     {
+      "symbol": "MONOMARK",
+      "cap_tier": "UNVERIFIED",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "LATE DISCOVERY",
+      "evidence_quality": "Low",
+      "latest_price": 96.8,
+      "latest_date": "2026-12-24",
+      "ret_1d_pct": 2.24,
+      "ret_3d_pct": 11.25,
+      "ret_5d_pct": 19.37,
+      "ret_10d_pct": 24.76,
+      "vol_ratio_1d": 0.73,
+      "vol_ratio_3d": 0.8,
+      "vol_ratio_5d": 0.61,
+      "vol_ratio_10d": 0.6,
+      "turnover_1d_cr": 19.19,
+      "avg_turnover_20d_cr": 22.09,
+      "participation_tier": "Normal",
+      "delivery_pct": 37.81,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "2026-12-24",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 3.03,
+      "close_location_in_range": 0.49,
+      "gap_pct": 2.43,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": 3.2,
+      "rs_nifty_5d": 20.85,
+      "rs_nifty_10d": 26.47,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 73.72,
+      "resistance_20d": 99.49,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "2026-12-11",
+      "first_delivery_signal_date": "",
+      "first_rs_signal_date": "2026-12-11",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-25",
+      "earliest_signal_date": "2026-12-11",
+      "sessions_observed": 10,
+      "move_since_first_signal_pct": 18.83,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": null,
+      "consecutive_vol_rising": false,
+      "supporting_evidence": [
+        "5D Relative Strength vs NIFTY: +20.85%."
+      ],
+      "contradicting_evidence": [
+        "Substantial prior expansion already occurred (5D 19.37%, 10D 24.76%)."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 73.72 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": false,
+      "index_memberships": [],
+      "dma_structure_ok": true,
+      "liquidity_gate_ok": true
+    },
+    {
       "symbol": "NTPC",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY ENERGY",
@@ -9651,7 +10400,7 @@
       "first_delivery_signal_date": "2026-12-24",
       "first_rs_signal_date": "2026-12-18",
       "first_deal_date": "",
-      "first_news_date": "2026-12-23",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-18",
       "sessions_observed": 5,
       "move_since_first_signal_pct": -1.97,
@@ -9675,62 +10424,64 @@
       "liquidity_gate_ok": true
     },
     {
-      "symbol": "ONESOURCE",
-      "cap_tier": "MID",
+      "symbol": "ONGC",
+      "cap_tier": "LARGE",
       "sector_name": "UNMAPPED / NSE CASH",
-      "classification": "PRE-CATALYST WATCH",
-      "evidence_quality": "Low",
-      "latest_price": 1325.3,
+      "classification": "INSUFFICIENT EVIDENCE",
+      "evidence_quality": "Moderate",
+      "latest_price": 216.54,
       "latest_date": "2026-12-24",
-      "ret_1d_pct": -1.31,
-      "ret_3d_pct": -2.0,
-      "ret_5d_pct": -3.6,
-      "ret_10d_pct": -6.63,
-      "vol_ratio_1d": 0.6,
-      "vol_ratio_3d": 0.7,
-      "vol_ratio_5d": 0.83,
-      "vol_ratio_10d": 1.04,
-      "turnover_1d_cr": 28.06,
-      "avg_turnover_20d_cr": 50.58,
+      "ret_1d_pct": -0.62,
+      "ret_3d_pct": -0.15,
+      "ret_5d_pct": 0.48,
+      "ret_10d_pct": -2.2,
+      "vol_ratio_1d": 0.58,
+      "vol_ratio_3d": 0.57,
+      "vol_ratio_5d": 0.67,
+      "vol_ratio_10d": 0.76,
+      "turnover_1d_cr": 122.68,
+      "avg_turnover_20d_cr": 217.03,
       "participation_tier": "Normal",
-      "delivery_pct": 60.42,
+      "delivery_pct": 50.43,
       "delivery_baseline_pct": null,
       "delivery_qty_ratio": null,
       "delivery_date": "2026-12-24",
       "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 0.92,
-      "close_location_in_range": 0.15,
-      "gap_pct": 0.15,
+      "up_down_vol_ratio_5d": 1.65,
+      "close_location_in_range": 0.65,
+      "gap_pct": -0.22,
       "absorption_hypothesis": false,
-      "rs_nifty_1d": -0.35,
-      "rs_nifty_5d": -2.12,
-      "rs_nifty_10d": -4.92,
+      "rs_nifty_1d": 0.34,
+      "rs_nifty_5d": 1.96,
+      "rs_nifty_10d": -0.49,
       "rs_sector_1d": null,
       "rs_sector_5d": null,
       "rs_sector_10d": null,
-      "support_20d": 1305.9,
-      "resistance_20d": 1599.0,
+      "support_20d": 214.18,
+      "resistance_20d": 226.2,
       "fno_oi_buildup": "N/A (F&O OI unavailable)",
       "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
       "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "2026-12-11",
+      "first_volume_signal_date": "",
       "first_delivery_signal_date": "2026-12-24",
-      "first_rs_signal_date": "2026-12-23",
+      "first_rs_signal_date": "",
       "first_deal_date": "",
-      "first_news_date": "2026-12-24",
-      "earliest_signal_date": "2026-12-11",
-      "sessions_observed": 10,
-      "move_since_first_signal_pct": -6.12,
+      "first_news_date": "2026-12-25",
+      "earliest_signal_date": "2026-12-24",
+      "sessions_observed": 1,
+      "move_since_first_signal_pct": 0.0,
       "participation_preceded_news": true,
       "dist_200dma_pct": null,
       "consecutive_vol_rising": false,
       "supporting_evidence": [
-        "Delivery 60.4% >= 55% MID threshold (indirect indicator only)."
+        "Delivery 50.4% >= 50% LARGE threshold (indirect indicator only).",
+        "5D Relative Strength vs NIFTY: +1.96%."
       ],
       "contradicting_evidence": [
-        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
+        "Price structure below 50/200 DMA support zone.",
+        "No 2-3 session consecutive rising volume buildup."
       ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 1305.90 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "invalidation_condition": "Invalidated on close below 20D support Rs 214.18 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
       "price_volume_hypothesis": "ORDINARY",
       "cap_verified": true,
       "index_memberships": [],
@@ -9865,72 +10616,6 @@
       "index_memberships": [
         "NIFTY ENERGY"
       ],
-      "dma_structure_ok": true,
-      "liquidity_gate_ok": true
-    },
-    {
-      "symbol": "PANACEABIO",
-      "cap_tier": "SMALL",
-      "sector_name": "UNMAPPED / NSE CASH",
-      "classification": "DISTRIBUTION WARNING",
-      "evidence_quality": "Moderate",
-      "latest_price": 370.45,
-      "latest_date": "2026-12-24",
-      "ret_1d_pct": 8.0,
-      "ret_3d_pct": 8.13,
-      "ret_5d_pct": 4.85,
-      "ret_10d_pct": 3.87,
-      "vol_ratio_1d": 36.71,
-      "vol_ratio_3d": 12.47,
-      "vol_ratio_5d": 7.62,
-      "vol_ratio_10d": 4.42,
-      "turnover_1d_cr": 184.46,
-      "avg_turnover_20d_cr": 4.82,
-      "participation_tier": "3x+",
-      "delivery_pct": 3.45,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-24",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 33.77,
-      "close_location_in_range": 0.62,
-      "gap_pct": 0.0,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": 8.96,
-      "rs_nifty_5d": 6.33,
-      "rs_nifty_10d": 5.58,
-      "rs_sector_1d": null,
-      "rs_sector_5d": null,
-      "rs_sector_10d": null,
-      "support_20d": 328.0,
-      "resistance_20d": 388.75,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "MICROCURVES TRADING PRIVATE LIMITED bought 325,329 @ Rs 376.62 (~Rs 12.25 Cr) and sold 325,329 @ Rs 376.69 (~Rs 12.25 Cr) (Nearly matched two-sided activity; NOT evidence of net institutional accumulation)",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "2026-12-16",
-      "first_delivery_signal_date": "",
-      "first_rs_signal_date": "2026-12-15",
-      "first_deal_date": "24-Dec-2026",
-      "first_news_date": "2026-12-24",
-      "earliest_signal_date": "2026-12-15",
-      "sessions_observed": 8,
-      "move_since_first_signal_pct": 8.78,
-      "participation_preceded_news": true,
-      "dist_200dma_pct": null,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [
-        "Volume 36.71x 20D avg (Turnover Rs 184.46 Cr vs avg Rs 4.82 Cr).",
-        "5D Relative Strength vs NIFTY: +6.33%.",
-        "Disclosed deal check: MICROCURVES TRADING PRIVATE LIMITED bought 325,329 @ Rs 376.62 (~Rs 12.25 Cr) and sold 325,329 @ Rs 376.69 (~Rs 12.25 Cr) (Nearly matched two-sided activity; NOT evidence of net institutional accumulation)",
-        "Intraday churn hypothesis: 36.71x volume with only 3.5% delivery (<25%)."
-      ],
-      "contradicting_evidence": [
-        "High-volume weakness / distribution signature: 1D 8.0%, Vol 36.71x."
-      ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 328.00 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
-      "price_volume_hypothesis": "CHURN",
-      "cap_verified": true,
-      "index_memberships": [],
       "dma_structure_ok": true,
       "liquidity_gate_ok": true
     },
@@ -10172,7 +10857,7 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "",
       "first_deal_date": "",
-      "first_news_date": "2026-12-24",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "",
       "sessions_observed": 0,
       "move_since_first_signal_pct": null,
@@ -10235,11 +10920,11 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-14",
       "first_deal_date": "",
-      "first_news_date": "2026-12-24",
+      "first_news_date": "",
       "earliest_signal_date": "2026-12-11",
       "sessions_observed": 10,
       "move_since_first_signal_pct": 27.21,
-      "participation_preceded_news": true,
+      "participation_preceded_news": null,
       "dist_200dma_pct": null,
       "consecutive_vol_rising": false,
       "supporting_evidence": [
@@ -10300,7 +10985,7 @@
       "first_delivery_signal_date": "2026-12-24",
       "first_rs_signal_date": "2026-12-14",
       "first_deal_date": "",
-      "first_news_date": "2026-12-23",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-14",
       "sessions_observed": 9,
       "move_since_first_signal_pct": -0.17,
@@ -10390,7 +11075,7 @@
       "symbol": "RAMCOCEM",
       "cap_tier": "MID",
       "sector_name": "NIFTY INFRA",
-      "classification": "INSUFFICIENT EVIDENCE",
+      "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "Low",
       "latest_price": 709.25,
       "latest_date": "2026-12-24",
@@ -10429,19 +11114,18 @@
       "first_delivery_signal_date": "2026-12-24",
       "first_rs_signal_date": "",
       "first_deal_date": "",
-      "first_news_date": "",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-11",
       "sessions_observed": 10,
       "move_since_first_signal_pct": -9.53,
-      "participation_preceded_news": null,
+      "participation_preceded_news": true,
       "dist_200dma_pct": null,
       "consecutive_vol_rising": false,
       "supporting_evidence": [
         "Delivery 59.1% >= 55% MID threshold (indirect indicator only)."
       ],
       "contradicting_evidence": [
-        "Price structure below 50/200 DMA support zone.",
-        "No 2-3 session consecutive rising volume buildup."
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
       ],
       "invalidation_condition": "Invalidated on close below 20D support Rs 658.80 on rising volume, RS breakdown vs NIFTY/NIFTY INFRA, or negative catalyst contradiction.",
       "price_volume_hypothesis": "ORDINARY",
@@ -10825,7 +11509,7 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-17",
       "first_deal_date": "",
-      "first_news_date": "2026-12-24",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-17",
       "sessions_observed": 6,
       "move_since_first_signal_pct": -0.92,
@@ -10956,7 +11640,7 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-18",
       "first_deal_date": "",
-      "first_news_date": "2026-12-20",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-16",
       "sessions_observed": 7,
       "move_since_first_signal_pct": 1.68,
@@ -11219,7 +11903,7 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-14",
       "first_deal_date": "",
-      "first_news_date": "2026-12-24",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-14",
       "sessions_observed": 9,
       "move_since_first_signal_pct": 0.77,
@@ -11238,69 +11922,6 @@
         "NIFTY INFRA"
       ],
       "dma_structure_ok": true,
-      "liquidity_gate_ok": true
-    },
-    {
-      "symbol": "SOMANYCERA",
-      "cap_tier": "SMALL",
-      "sector_name": "UNMAPPED / NSE CASH",
-      "classification": "PRE-CATALYST WATCH",
-      "evidence_quality": "Low",
-      "latest_price": 493.25,
-      "latest_date": "2026-12-24",
-      "ret_1d_pct": -1.67,
-      "ret_3d_pct": -0.58,
-      "ret_5d_pct": -2.82,
-      "ret_10d_pct": -2.3,
-      "vol_ratio_1d": 0.25,
-      "vol_ratio_3d": 0.31,
-      "vol_ratio_5d": 0.35,
-      "vol_ratio_10d": 0.57,
-      "turnover_1d_cr": 1.34,
-      "avg_turnover_20d_cr": 5.8,
-      "participation_tier": "Normal",
-      "delivery_pct": 68.11,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-24",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 0.14,
-      "close_location_in_range": 0.22,
-      "gap_pct": -0.33,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": -0.71,
-      "rs_nifty_5d": -1.34,
-      "rs_nifty_10d": -0.59,
-      "rs_sector_1d": null,
-      "rs_sector_5d": null,
-      "rs_sector_10d": null,
-      "support_20d": 483.95,
-      "resistance_20d": 581.7,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "",
-      "first_delivery_signal_date": "2026-12-24",
-      "first_rs_signal_date": "2026-12-16",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-24",
-      "earliest_signal_date": "2026-12-16",
-      "sessions_observed": 7,
-      "move_since_first_signal_pct": -1.37,
-      "participation_preceded_news": true,
-      "dist_200dma_pct": null,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [
-        "Delivery 68.1% >= 60% SMALL threshold (indirect indicator only)."
-      ],
-      "contradicting_evidence": [
-        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
-      ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 483.95 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
-      "price_volume_hypothesis": "ORDINARY",
-      "cap_verified": true,
-      "index_memberships": [],
-      "dma_structure_ok": false,
       "liquidity_gate_ok": true
     },
     {
@@ -11366,69 +11987,6 @@
       "index_memberships": [],
       "dma_structure_ok": false,
       "liquidity_gate_ok": false
-    },
-    {
-      "symbol": "SRIT",
-      "cap_tier": "SMALL",
-      "sector_name": "UNMAPPED / NSE CASH",
-      "classification": "DISTRIBUTION WARNING",
-      "evidence_quality": "Low",
-      "latest_price": 100.98,
-      "latest_date": "2026-12-24",
-      "ret_1d_pct": 0.08,
-      "ret_3d_pct": -1.12,
-      "ret_5d_pct": -0.82,
-      "ret_10d_pct": -4.27,
-      "vol_ratio_1d": 0.17,
-      "vol_ratio_3d": 0.29,
-      "vol_ratio_5d": 0.47,
-      "vol_ratio_10d": 0.51,
-      "turnover_1d_cr": 0.41,
-      "avg_turnover_20d_cr": 2.64,
-      "participation_tier": "Normal",
-      "delivery_pct": 52.88,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-24",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 2.34,
-      "close_location_in_range": 0.36,
-      "gap_pct": 0.0,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": 1.04,
-      "rs_nifty_5d": 0.66,
-      "rs_nifty_10d": -2.56,
-      "rs_sector_1d": null,
-      "rs_sector_5d": null,
-      "rs_sector_10d": null,
-      "support_20d": 100.0,
-      "resistance_20d": 132.5,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "",
-      "first_delivery_signal_date": "",
-      "first_rs_signal_date": "2026-12-16",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-24",
-      "earliest_signal_date": "2026-12-16",
-      "sessions_observed": 7,
-      "move_since_first_signal_pct": -1.15,
-      "participation_preceded_news": true,
-      "dist_200dma_pct": null,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [
-        "5D Relative Strength vs NIFTY: +0.66%."
-      ],
-      "contradicting_evidence": [
-        "High-volume weakness / distribution signature: 1D 0.08%, Vol 0.17x."
-      ],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 100.00 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
-      "price_volume_hypothesis": "ORDINARY",
-      "cap_verified": true,
-      "index_memberships": [],
-      "dma_structure_ok": false,
-      "liquidity_gate_ok": true
     },
     {
       "symbol": "SUNPHARMA",
@@ -11566,7 +12124,7 @@
       "symbol": "TATASTEEL",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY METAL",
-      "classification": "INSUFFICIENT EVIDENCE",
+      "classification": "PRE-CATALYST WATCH",
       "evidence_quality": "Low",
       "latest_price": 158.41,
       "latest_date": "2026-12-24",
@@ -11605,18 +12163,16 @@
       "first_delivery_signal_date": "",
       "first_rs_signal_date": "2026-12-16",
       "first_deal_date": "",
-      "first_news_date": "",
+      "first_news_date": "2026-12-25",
       "earliest_signal_date": "2026-12-16",
       "sessions_observed": 7,
       "move_since_first_signal_pct": -2.37,
-      "participation_preceded_news": null,
+      "participation_preceded_news": true,
       "dist_200dma_pct": null,
       "consecutive_vol_rising": false,
       "supporting_evidence": [],
       "contradicting_evidence": [
-        "Price structure below 50/200 DMA support zone.",
-        "Delivery 37.7% is below LARGE tier threshold (50%).",
-        "No 2-3 session consecutive rising volume buildup."
+        "DMA structure gate failed for EARLY ACCUMULATION (extended or below 50/200 DMA zone); routed to investigation."
       ],
       "invalidation_condition": "Invalidated on close below 20D support Rs 157.76 on rising volume, RS breakdown vs NIFTY/NIFTY METAL, or negative catalyst contradiction.",
       "price_volume_hypothesis": "ORDINARY",
@@ -11759,67 +12315,6 @@
       "liquidity_gate_ok": true
     },
     {
-      "symbol": "THOMASCOOK",
-      "cap_tier": "MID",
-      "sector_name": "UNMAPPED / NSE CASH",
-      "classification": "PRE-CATALYST WATCH",
-      "evidence_quality": "Low",
-      "latest_price": 119.96,
-      "latest_date": "2026-12-24",
-      "ret_1d_pct": -3.79,
-      "ret_3d_pct": -6.11,
-      "ret_5d_pct": -11.0,
-      "ret_10d_pct": -8.76,
-      "vol_ratio_1d": 0.92,
-      "vol_ratio_3d": 0.66,
-      "vol_ratio_5d": 0.78,
-      "vol_ratio_10d": 0.61,
-      "turnover_1d_cr": 33.85,
-      "avg_turnover_20d_cr": 40.21,
-      "participation_tier": "Normal",
-      "delivery_pct": 56.35,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-24",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 0.0,
-      "close_location_in_range": 0.18,
-      "gap_pct": -0.39,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": -2.83,
-      "rs_nifty_5d": -9.52,
-      "rs_nifty_10d": -7.05,
-      "rs_sector_1d": null,
-      "rs_sector_5d": null,
-      "rs_sector_10d": null,
-      "support_20d": 118.69,
-      "resistance_20d": 140.59,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "",
-      "first_delivery_signal_date": "2026-12-24",
-      "first_rs_signal_date": "2026-12-15",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-24",
-      "earliest_signal_date": "2026-12-15",
-      "sessions_observed": 8,
-      "move_since_first_signal_pct": -12.57,
-      "participation_preceded_news": true,
-      "dist_200dma_pct": null,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [
-        "Delivery 56.4% >= 55% MID threshold (indirect indicator only)."
-      ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 118.69 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
-      "price_volume_hypothesis": "ORDINARY",
-      "cap_verified": true,
-      "index_memberships": [],
-      "dma_structure_ok": true,
-      "liquidity_gate_ok": true
-    },
-    {
       "symbol": "TIMKEN",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY INFRA",
@@ -11952,6 +12447,69 @@
       "liquidity_gate_ok": true
     },
     {
+      "symbol": "TVVISION",
+      "cap_tier": "MICRO",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "DISTRIBUTION WARNING",
+      "evidence_quality": "Low",
+      "latest_price": 1.18,
+      "latest_date": "2026-12-24",
+      "ret_1d_pct": -4.84,
+      "ret_3d_pct": -13.24,
+      "ret_5d_pct": -21.33,
+      "ret_10d_pct": -34.81,
+      "vol_ratio_1d": 0.36,
+      "vol_ratio_3d": 1.24,
+      "vol_ratio_5d": 1.21,
+      "vol_ratio_10d": 1.08,
+      "turnover_1d_cr": 0.0,
+      "avg_turnover_20d_cr": 0.02,
+      "participation_tier": "Normal",
+      "delivery_pct": null,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 0.0,
+      "close_location_in_range": 0.5,
+      "gap_pct": -4.84,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": -3.88,
+      "rs_nifty_5d": -19.85,
+      "rs_nifty_10d": -33.1,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 1.18,
+      "resistance_20d": 2.29,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "2026-12-14",
+      "first_delivery_signal_date": "",
+      "first_rs_signal_date": "",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-25",
+      "earliest_signal_date": "2026-12-14",
+      "sessions_observed": 9,
+      "move_since_first_signal_pct": -31.79,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": null,
+      "consecutive_vol_rising": false,
+      "supporting_evidence": [],
+      "contradicting_evidence": [
+        "20D avg turnover Rs 0.02 Cr < MICRO gate (Rs 1.0 Cr).",
+        "High-volume weakness / distribution signature: 1D -4.84%, Vol 0.36x.",
+        "Official daily delivery % unavailable in current feed."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 1.18 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": false
+    },
+    {
       "symbol": "UBL",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY FMCG",
@@ -12013,67 +12571,6 @@
       "index_memberships": [
         "NIFTY FMCG"
       ],
-      "dma_structure_ok": true,
-      "liquidity_gate_ok": true
-    },
-    {
-      "symbol": "UDS",
-      "cap_tier": "SMALL",
-      "sector_name": "UNMAPPED / NSE CASH",
-      "classification": "PRE-CATALYST WATCH",
-      "evidence_quality": "Low",
-      "latest_price": 216.49,
-      "latest_date": "2026-12-24",
-      "ret_1d_pct": -0.53,
-      "ret_3d_pct": -1.68,
-      "ret_5d_pct": -2.28,
-      "ret_10d_pct": -4.67,
-      "vol_ratio_1d": 0.69,
-      "vol_ratio_3d": 0.57,
-      "vol_ratio_5d": 0.75,
-      "vol_ratio_10d": 0.85,
-      "turnover_1d_cr": 2.11,
-      "avg_turnover_20d_cr": 3.16,
-      "participation_tier": "Normal",
-      "delivery_pct": 62.83,
-      "delivery_baseline_pct": null,
-      "delivery_qty_ratio": null,
-      "delivery_date": "2026-12-24",
-      "delivery_stale_sessions": 0,
-      "up_down_vol_ratio_5d": 0.6,
-      "close_location_in_range": 0.56,
-      "gap_pct": 0.73,
-      "absorption_hypothesis": false,
-      "rs_nifty_1d": 0.43,
-      "rs_nifty_5d": -0.8,
-      "rs_nifty_10d": -2.96,
-      "rs_sector_1d": null,
-      "rs_sector_5d": null,
-      "rs_sector_10d": null,
-      "support_20d": 209.79,
-      "resistance_20d": 232.0,
-      "fno_oi_buildup": "N/A (F&O OI unavailable)",
-      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
-      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
-      "first_volume_signal_date": "",
-      "first_delivery_signal_date": "2026-12-24",
-      "first_rs_signal_date": "2026-12-15",
-      "first_deal_date": "",
-      "first_news_date": "2026-12-24",
-      "earliest_signal_date": "2026-12-15",
-      "sessions_observed": 8,
-      "move_since_first_signal_pct": -3.96,
-      "participation_preceded_news": true,
-      "dist_200dma_pct": null,
-      "consecutive_vol_rising": false,
-      "supporting_evidence": [
-        "Delivery 62.8% >= 60% SMALL threshold (indirect indicator only)."
-      ],
-      "contradicting_evidence": [],
-      "invalidation_condition": "Invalidated on close below 20D support Rs 209.79 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
-      "price_volume_hypothesis": "ORDINARY",
-      "cap_verified": true,
-      "index_memberships": [],
       "dma_structure_ok": true,
       "liquidity_gate_ok": true
     },
@@ -12204,6 +12701,69 @@
       "liquidity_gate_ok": true
     },
     {
+      "symbol": "VEDL",
+      "cap_tier": "LARGE",
+      "sector_name": "UNMAPPED / NSE CASH",
+      "classification": "INSUFFICIENT EVIDENCE",
+      "evidence_quality": "Low",
+      "latest_price": 222.0,
+      "latest_date": "2026-12-24",
+      "ret_1d_pct": -0.36,
+      "ret_3d_pct": -1.44,
+      "ret_5d_pct": -1.93,
+      "ret_10d_pct": -6.44,
+      "vol_ratio_1d": 0.45,
+      "vol_ratio_3d": 0.6,
+      "vol_ratio_5d": 0.8,
+      "vol_ratio_10d": 0.9,
+      "turnover_1d_cr": 94.31,
+      "avg_turnover_20d_cr": 220.38,
+      "participation_tier": "Normal",
+      "delivery_pct": 36.5,
+      "delivery_baseline_pct": null,
+      "delivery_qty_ratio": null,
+      "delivery_date": "2026-12-24",
+      "delivery_stale_sessions": 0,
+      "up_down_vol_ratio_5d": 0.6,
+      "close_location_in_range": 0.1,
+      "gap_pct": 0.0,
+      "absorption_hypothesis": false,
+      "rs_nifty_1d": 0.6,
+      "rs_nifty_5d": -0.45,
+      "rs_nifty_10d": -4.73,
+      "rs_sector_1d": null,
+      "rs_sector_5d": null,
+      "rs_sector_10d": null,
+      "support_20d": 221.12,
+      "resistance_20d": 248.88,
+      "fno_oi_buildup": "N/A (F&O OI unavailable)",
+      "disclosed_deal_note": "No disclosed bulk/block deals in current exchange feed.",
+      "quarterly_holding_note": "Quarterly FII/MF holding changes unavailable (lagging evidence, not daily flow).",
+      "first_volume_signal_date": "2026-12-16",
+      "first_delivery_signal_date": "",
+      "first_rs_signal_date": "2026-12-18",
+      "first_deal_date": "",
+      "first_news_date": "2026-12-25",
+      "earliest_signal_date": "2026-12-16",
+      "sessions_observed": 7,
+      "move_since_first_signal_pct": -2.11,
+      "participation_preceded_news": true,
+      "dist_200dma_pct": null,
+      "consecutive_vol_rising": false,
+      "supporting_evidence": [],
+      "contradicting_evidence": [
+        "Price structure below 50/200 DMA support zone.",
+        "Delivery 36.5% is below LARGE tier threshold (50%).",
+        "No 2-3 session consecutive rising volume buildup."
+      ],
+      "invalidation_condition": "Invalidated on close below 20D support Rs 221.12 on rising volume, RS breakdown vs NIFTY/UNMAPPED / NSE CASH, or negative catalyst contradiction.",
+      "price_volume_hypothesis": "ORDINARY",
+      "cap_verified": true,
+      "index_memberships": [],
+      "dma_structure_ok": false,
+      "liquidity_gate_ok": true
+    },
+    {
       "symbol": "WIPRO",
       "cap_tier": "LARGE",
       "sector_name": "NIFTY IT",
@@ -12270,28 +12830,25 @@
     }
   ],
   "stage_buckets": {
+    "CONFIRMED_MOMENTUM": [
+      "HOMEFIRST"
+    ],
     "CATALYST_EMERGING": [
-      "CHOLAFIN",
-      "GABRIEL",
       "KOTAKBANK",
-      "ANGELONE",
-      "LALPATHLAB",
-      "THOMASCOOK",
+      "ENDURANCE",
       "AMBUJACEM",
       "KIRLOSENG",
       "RVNL",
       "AXISBANK",
       "ICICIBANK",
-      "HOMEFIRST",
+      "TATASTEEL",
+      "HAL",
+      "RAMCOCEM",
       "PACEDIGITK",
-      "SOMANYCERA",
-      "UDS",
-      "CRAMC",
+      "BASF",
       "SHREDIGCEM",
+      "MGEL",
       "SRGHFL"
-    ],
-    "PROCEDURAL_FILING": [
-      "ONESOURCE"
     ],
     "INSUFFICIENT": [
       "EXIDEIND",
@@ -12301,12 +12858,12 @@
       "POLYCAB",
       "HDFCBANK",
       "SBIN",
+      "ONGC",
       "HINDALCO",
       "SIEMENS",
-      "HAL",
       "POWERGRID",
-      "FACT",
-      "ARE&M"
+      "VEDL",
+      "FACT"
     ],
     "LATE_MOMENTUM": [
       "BELRISE",
@@ -12315,8 +12872,12 @@
     "DISTRIBUTION_CHURN": [
       "COROMANDEL",
       "BEL",
-      "PANACEABIO",
-      "SRIT"
+      "INDIGO",
+      "IOC",
+      "BPCL",
+      "ASIANPAINT",
+      "GODIGIT",
+      "TVVISION"
     ]
   },
   "index_memberships": {
@@ -13653,16 +14214,16 @@
       "symbol": "THOMASCOOK",
       "first_signal_date": "2026-12-15",
       "original_classification": "PRE-CATALYST WATCH",
-      "sessions_elapsed": 7,
-      "ret_1d_pct": 0.68,
-      "ret_3d_pct": -6.34,
-      "ret_5d_pct": -8.13,
+      "sessions_elapsed": 0,
+      "ret_1d_pct": null,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
       "ret_10d_pct": null,
-      "mfe_pct": 1.68,
-      "mae_pct": -13.49,
-      "outcome_status": "REVERSED",
-      "note": "Observed 7 session(s) post-signal (-12.57% cumulative).",
-      "ret_2d_pct": -1.76
+      "mfe_pct": null,
+      "mae_pct": null,
+      "outcome_status": "UNRESOLVED",
+      "note": "Comparable post-signal daily price series unavailable; no follow-through win/loss assigned.",
+      "ret_2d_pct": null
     },
     {
       "symbol": "IZMO",
@@ -13908,16 +14469,16 @@
       "symbol": "PANACEABIO",
       "first_signal_date": "2026-12-15",
       "original_classification": "DISTRIBUTION WARNING",
-      "sessions_elapsed": 7,
-      "ret_1d_pct": 4.3,
-      "ret_3d_pct": 3.04,
-      "ret_5d_pct": 0.31,
+      "sessions_elapsed": 0,
+      "ret_1d_pct": null,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
       "ret_10d_pct": null,
-      "mfe_pct": 14.15,
-      "mae_pct": -1.06,
-      "outcome_status": "PERSISTED",
-      "note": "Observed 7 session(s) post-signal (+8.78% cumulative).",
-      "ret_2d_pct": 3.74
+      "mfe_pct": null,
+      "mae_pct": null,
+      "outcome_status": "UNRESOLVED",
+      "note": "Comparable post-signal daily price series unavailable; no follow-through win/loss assigned.",
+      "ret_2d_pct": null
     },
     {
       "symbol": "HINDALCO",
@@ -13953,16 +14514,16 @@
       "symbol": "ONESOURCE",
       "first_signal_date": "2026-12-11",
       "original_classification": "PRE-CATALYST WATCH",
-      "sessions_elapsed": 9,
-      "ret_1d_pct": -0.08,
-      "ret_3d_pct": -1.22,
-      "ret_5d_pct": -2.44,
+      "sessions_elapsed": 0,
+      "ret_1d_pct": null,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
       "ret_10d_pct": null,
-      "mfe_pct": 1.65,
-      "mae_pct": -7.49,
-      "outcome_status": "REVERSED",
-      "note": "Observed 9 session(s) post-signal (-6.12% cumulative).",
-      "ret_2d_pct": -0.85
+      "mfe_pct": null,
+      "mae_pct": null,
+      "outcome_status": "UNRESOLVED",
+      "note": "Comparable post-signal daily price series unavailable; no follow-through win/loss assigned.",
+      "ret_2d_pct": null
     },
     {
       "symbol": "CANFINHOME",
@@ -14598,16 +15159,16 @@
       "symbol": "VEDL",
       "first_signal_date": "2026-12-16",
       "original_classification": "INSUFFICIENT EVIDENCE",
-      "sessions_elapsed": 0,
-      "ret_1d_pct": null,
-      "ret_3d_pct": null,
-      "ret_5d_pct": null,
+      "sessions_elapsed": 6,
+      "ret_1d_pct": -0.19,
+      "ret_3d_pct": -0.67,
+      "ret_5d_pct": -1.76,
       "ret_10d_pct": null,
-      "mfe_pct": null,
-      "mae_pct": null,
-      "outcome_status": "UNRESOLVED",
-      "note": "Comparable post-signal daily price series unavailable; no follow-through win/loss assigned.",
-      "ret_2d_pct": null
+      "mfe_pct": 2.08,
+      "mae_pct": -2.5,
+      "outcome_status": "REVERSED",
+      "note": "Observed 6 session(s) post-signal (-2.11% cumulative).",
+      "ret_2d_pct": 1.75
     },
     {
       "symbol": "BOSCHLTD",
@@ -14808,31 +15369,31 @@
       "symbol": "ANGELONE",
       "first_signal_date": "2026-12-14",
       "original_classification": "PRE-CATALYST WATCH",
-      "sessions_elapsed": 8,
-      "ret_1d_pct": -0.99,
-      "ret_3d_pct": -1.82,
-      "ret_5d_pct": -2.12,
+      "sessions_elapsed": 0,
+      "ret_1d_pct": null,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
       "ret_10d_pct": null,
-      "mfe_pct": 1.11,
-      "mae_pct": -7.87,
-      "outcome_status": "REVERSED",
-      "note": "Observed 8 session(s) post-signal (-7.48% cumulative).",
-      "ret_2d_pct": -3.08
+      "mfe_pct": null,
+      "mae_pct": null,
+      "outcome_status": "UNRESOLVED",
+      "note": "Comparable post-signal daily price series unavailable; no follow-through win/loss assigned.",
+      "ret_2d_pct": null
     },
     {
       "symbol": "LALPATHLAB",
       "first_signal_date": "2026-12-15",
       "original_classification": "PRE-CATALYST WATCH",
-      "sessions_elapsed": 7,
-      "ret_1d_pct": -1.11,
-      "ret_3d_pct": -2.77,
-      "ret_5d_pct": -5.15,
+      "sessions_elapsed": 0,
+      "ret_1d_pct": null,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
       "ret_10d_pct": null,
-      "mfe_pct": 1.35,
-      "mae_pct": -6.43,
-      "outcome_status": "REVERSED",
-      "note": "Observed 7 session(s) post-signal (-4.95% cumulative).",
-      "ret_2d_pct": -1.4
+      "mfe_pct": null,
+      "mae_pct": null,
+      "outcome_status": "UNRESOLVED",
+      "note": "Comparable post-signal daily price series unavailable; no follow-through win/loss assigned.",
+      "ret_2d_pct": null
     },
     {
       "symbol": "CESC",
@@ -14898,31 +15459,31 @@
       "symbol": "SOMANYCERA",
       "first_signal_date": "2026-12-16",
       "original_classification": "PRE-CATALYST WATCH",
-      "sessions_elapsed": 6,
-      "ret_1d_pct": 1.49,
-      "ret_3d_pct": -0.79,
-      "ret_5d_pct": 0.31,
+      "sessions_elapsed": 0,
+      "ret_1d_pct": null,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
       "ret_10d_pct": null,
-      "mfe_pct": 4.3,
-      "mae_pct": -3.23,
+      "mfe_pct": null,
+      "mae_pct": null,
       "outcome_status": "UNRESOLVED",
-      "note": "Observed 6 session(s) post-signal (-1.37% cumulative).",
-      "ret_2d_pct": 1.03
+      "note": "Comparable post-signal daily price series unavailable; no follow-through win/loss assigned.",
+      "ret_2d_pct": null
     },
     {
       "symbol": "CRAMC",
       "first_signal_date": "2026-12-11",
       "original_classification": "PRE-CATALYST WATCH",
-      "sessions_elapsed": 9,
-      "ret_1d_pct": 0.26,
-      "ret_3d_pct": -2.69,
-      "ret_5d_pct": -3.83,
+      "sessions_elapsed": 0,
+      "ret_1d_pct": null,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
       "ret_10d_pct": null,
-      "mfe_pct": 1.21,
-      "mae_pct": -5.82,
-      "outcome_status": "REVERSED",
-      "note": "Observed 9 session(s) post-signal (-5.12% cumulative).",
-      "ret_2d_pct": -0.88
+      "mfe_pct": null,
+      "mae_pct": null,
+      "outcome_status": "UNRESOLVED",
+      "note": "Comparable post-signal daily price series unavailable; no follow-through win/loss assigned.",
+      "ret_2d_pct": null
     },
     {
       "symbol": "MAXESTATES",
@@ -14973,6 +15534,66 @@
       "symbol": "HORIZONIND",
       "first_signal_date": "2026-12-18",
       "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 0,
+      "ret_1d_pct": null,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
+      "ret_10d_pct": null,
+      "mfe_pct": null,
+      "mae_pct": null,
+      "outcome_status": "UNRESOLVED",
+      "note": "Comparable post-signal daily price series unavailable; no follow-through win/loss assigned.",
+      "ret_2d_pct": null
+    },
+    {
+      "symbol": "CHOLAFIN",
+      "first_signal_date": "2026-12-24",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 0,
+      "ret_1d_pct": null,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
+      "ret_10d_pct": null,
+      "mfe_pct": null,
+      "mae_pct": null,
+      "outcome_status": "UNRESOLVED",
+      "note": "Comparable post-signal daily price series unavailable; no follow-through win/loss assigned.",
+      "ret_2d_pct": null
+    },
+    {
+      "symbol": "GABRIEL",
+      "first_signal_date": "2026-12-16",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 0,
+      "ret_1d_pct": null,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
+      "ret_10d_pct": null,
+      "mfe_pct": null,
+      "mae_pct": null,
+      "outcome_status": "UNRESOLVED",
+      "note": "Comparable post-signal daily price series unavailable; no follow-through win/loss assigned.",
+      "ret_2d_pct": null
+    },
+    {
+      "symbol": "UDS",
+      "first_signal_date": "2026-12-15",
+      "original_classification": "PRE-CATALYST WATCH",
+      "sessions_elapsed": 0,
+      "ret_1d_pct": null,
+      "ret_3d_pct": null,
+      "ret_5d_pct": null,
+      "ret_10d_pct": null,
+      "mfe_pct": null,
+      "mae_pct": null,
+      "outcome_status": "UNRESOLVED",
+      "note": "Comparable post-signal daily price series unavailable; no follow-through win/loss assigned.",
+      "ret_2d_pct": null
+    },
+    {
+      "symbol": "SRIT",
+      "first_signal_date": "2026-12-16",
+      "original_classification": "DISTRIBUTION WARNING",
       "sessions_elapsed": 0,
       "ret_1d_pct": null,
       "ret_3d_pct": null,
